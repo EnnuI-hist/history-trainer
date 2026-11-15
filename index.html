@@ -751,6 +751,151 @@ header p {
 .quiz-next.hidden { display: none; }
 
 /* =========================================================
+   SNIPER (TRUE / FALSE RAPID MODE)
+   ========================================================= */
+.sniper-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  text-align: center;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.sniper-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sniper-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(235, 115, 45, 0.15);
+  border: 1px solid rgba(235, 115, 45, 0.4);
+  color: #ff9d5c;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.sniper-statement-box {
+  background: rgba(14, 20, 38, 0.6);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 26px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sniper-statement-text {
+  font-family: var(--ff-serif);
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: #f1ede4;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+.sniper-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.snp-btn {
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-family: var(--ff-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: .04em;
+  user-select: none;
+}
+.snp-btn-false {
+  background: linear-gradient(135deg, rgba(240, 112, 112, 0.14), rgba(240, 112, 112, 0.05));
+  border: 1.5px solid rgba(240, 112, 112, 0.4);
+  color: #ff8b8b;
+  box-shadow: 0 4px 14px rgba(240, 112, 112, 0.1);
+}
+.snp-btn-false:hover:not(.disabled) {
+  background: linear-gradient(135deg, rgba(240, 112, 112, 0.28), rgba(240, 112, 112, 0.12));
+  border-color: #ff6e6e;
+  box-shadow: 0 0 20px rgba(240, 112, 112, 0.35);
+  transform: translateY(-2px);
+}
+.snp-btn-true {
+  background: linear-gradient(135deg, rgba(95, 216, 124, 0.14), rgba(212, 168, 83, 0.1));
+  border: 1.5px solid rgba(95, 216, 124, 0.4);
+  color: #79f09e;
+  box-shadow: 0 4px 14px rgba(95, 216, 124, 0.1);
+}
+.snp-btn-true:hover:not(.disabled) {
+  background: linear-gradient(135deg, rgba(95, 216, 124, 0.28), rgba(212, 168, 83, 0.2));
+  border-color: #5fd87c;
+  box-shadow: 0 0 20px rgba(95, 216, 124, 0.35);
+  transform: translateY(-2px);
+}
+.snp-btn.disabled {
+  pointer-events: none;
+  opacity: 0.65;
+}
+.snp-btn.correct-choice {
+  border-color: #5fd87c !important;
+  background: rgba(95, 216, 124, 0.3) !important;
+  color: #fff !important;
+  box-shadow: 0 0 24px rgba(95, 216, 124, 0.6) !important;
+  transform: scale(1.02);
+}
+.snp-btn.wrong-choice {
+  border-color: #f07070 !important;
+  background: rgba(240, 112, 112, 0.3) !important;
+  color: #fff !important;
+  box-shadow: 0 0 24px rgba(240, 112, 112, 0.6) !important;
+  transform: scale(1.02);
+}
+.sniper-feedback {
+  margin-top: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  font-size: .92rem;
+  line-height: 1.55;
+  text-align: left;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}
+.sniper-feedback.show {
+  display: block;
+  animation: fadeUp .25s ease;
+}
+.sniper-feedback.ok {
+  background: rgba(95, 216, 124, 0.1);
+  border: 1px solid rgba(95, 216, 124, 0.4);
+  color: #e2fbe8;
+}
+.sniper-feedback.err {
+  background: rgba(240, 112, 112, 0.1);
+  border: 1px solid rgba(240, 112, 112, 0.4);
+  color: #fde8e8;
+}
+.sniper-next-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* =========================================================
    SORT
    ========================================================= */
 .sort-instructions {
@@ -3538,6 +3683,7 @@ body.zen-mode .section.active {
   <div class="tabs">
     <button class="tab-btn active" data-tab="cards">📇 Карточки</button>
     <button class="tab-btn" data-tab="quiz">❓ Тест</button>
+    <button class="tab-btn" data-tab="sniper">🎯 Снайпер</button>
     <button class="tab-btn" data-tab="sort">📜 Хронология</button>
     <button class="tab-btn" data-tab="match" style="display:none">🔗 Сопоставление</button>
     <button class="tab-btn" data-tab="input">✍️ Письменный ввод</button>
@@ -3740,6 +3886,40 @@ body.zen-mode .section.active {
     <div class="quiz-options" id="qz-options"></div>
     <div class="quiz-feedback" id="qz-feedback"></div>
     <button class="quiz-next hidden" id="qz-next" onclick="nextQuiz()">Следующий вопрос →</button>
+  </div>
+
+  <!-- ========== SNIPER (TRUE / FALSE) ========== -->
+  <div class="section" id="sec-sniper">
+    <div class="sniper-card glass" id="sniper-card">
+      <div class="sniper-meta">
+        <div class="sniper-streak-pill" title="Серия верных ответов подряд">
+          🔥 Серия снайпера: <strong id="snp-streak">0</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="theme-badge" id="snp-badge">Древняя Русь</span>
+          <span class="olymp-badge" id="snp-level-badge" style="display:none">🏆 Олимп</span>
+        </div>
+      </div>
+
+      <div class="sniper-statement-box">
+        <div class="sniper-statement-text" id="snp-statement">Утверждение загружается...</div>
+      </div>
+
+      <div class="sniper-actions">
+        <button class="snp-btn snp-btn-false" id="snp-btn-false" onclick="answerSniper(false)" title="Стрелка влево (←) или свайп влево">
+          ✕ ЛОЖЬ (←)
+        </button>
+        <button class="snp-btn snp-btn-true" id="snp-btn-true" onclick="answerSniper(true)" title="Стрелка вправо (→) или свайп вправо">
+          ✓ ВЕРНО (→)
+        </button>
+      </div>
+
+      <div class="sniper-feedback hidden" id="snp-feedback"></div>
+
+      <div class="sniper-next-wrap">
+        <button class="quiz-next hidden" id="snp-btn-next" onclick="nextSniperQuestion()">Дальше (Пробел / Enter) →</button>
+      </div>
+    </div>
   </div>
 
   <!-- ========== SORT ========== -->
@@ -8019,6 +8199,143 @@ const ALL_SOURCES = Object.entries(DATA_SOURCES).flatMap(([epoch, arr]) =>
 );
 
 // =====================================================================
+//  SNIPER TRAPS DATABASE (16 Starter Traps: 8 EGE + 8 Olympiad)
+// =====================================================================
+const DATA_SNIPER_TRAPS = [
+  // --- ЕГЭ ('ege') ---
+  {
+    id: 'trap_ege_1',
+    epoch: 'ancient',
+    level: 'ege',
+    statement: 'Князь Святослав Игоревич разгромил Волжскую Булгарию и Хазарский каганат, но погиб в бою с половцами на днепровских порогах.',
+    isTrue: false,
+    explanation: 'Ложь: Святослав погиб в 972 г. от рук печенегов (хана Кури), а половцы подошли к границам Руси только в середине XI века.'
+  },
+  {
+    id: 'trap_ege_2',
+    epoch: 'ancient',
+    level: 'ege',
+    statement: 'Первым русским по происхождению митрополитом Киевским стал Иларион, поставленный в 1051 г. при Ярославе Мудром без предварительной санкции Константинополя.',
+    isTrue: true,
+    explanation: 'Верно: Иларион был избран собором русских епископов по инициативе Ярослава Мудрого.'
+  },
+  {
+    id: 'trap_ege_3',
+    epoch: 'razdro',
+    level: 'ege',
+    statement: 'Первое столкновение русских дружин с монгольскими войсками произошло в 1223 г. на реке Сити.',
+    isTrue: false,
+    explanation: 'Ложь: в 1223 г. была битва на реке Калке, а битва на реке Сити произошла в марте 1238 г. в ходе нашествия Батыя.'
+  },
+  {
+    id: 'trap_ege_4',
+    epoch: 'razdro',
+    level: 'ege',
+    statement: 'В период политической раздробленности в Великом Новгороде боярское вече имело право приглашать и изгонять князя, который выполнял преимущественно функции военачальника.',
+    isTrue: true,
+    explanation: 'Верно: в Новгородской республике князь не владел землёй и подписывал договор («ряд») с вечем.'
+  },
+  {
+    id: 'trap_ege_5',
+    epoch: 'moscow',
+    level: 'ege',
+    statement: 'В походах московского князя Дмитрия Донского против Золотой Орды важную роль сыграли стрелецкие полки.',
+    isTrue: false,
+    explanation: 'Ложь (классическая ловушка ЕГЭ): стрелецкое войско было создано Иваном IV только в 1550 г.'
+  },
+  {
+    id: 'trap_ege_6',
+    epoch: 'tsardom',
+    level: 'ege',
+    statement: 'Деулинское перемирие 1618 г. завершило русско-шведскую интервенцию и вернуло России Великий Новгород.',
+    isTrue: false,
+    explanation: 'Ложь: со Швецией в 1617 г. был заключён Столбовский мир, а Деулинское перемирие 1618 г. было подписано с Речью Посполитой (Россия уступила Смоленск и Чернигов).'
+  },
+  {
+    id: 'trap_ege_7',
+    epoch: 'empire',
+    level: 'ege',
+    statement: 'Успенский собор во Владимире послужил архитектурным образцом при строительстве Архангельского собора Московского Кремля зодчим Алевизом Новым.',
+    isTrue: false,
+    explanation: 'Ложь: он служил образцом для Успенского собора Московского Кремля (арх. Аристотель Фиораванти).'
+  },
+  {
+    id: 'trap_ege_8',
+    epoch: 'soviet',
+    level: 'ege',
+    statement: 'Коренной перелом в Великой Отечественной войне начался с контрнаступления под Сталинградом в ноябре 1942 г. и завершился после Курской битвы и битвы за Днепр в конце 1943 г.',
+    isTrue: true,
+    explanation: 'Верно: это строгая периодизация коренного перелома в ЕГЭ.'
+  },
+
+  // --- Олимпиада ('olymp') ---
+  {
+    id: 'trap_olymp_9',
+    epoch: 'ancient',
+    level: 'olymp',
+    statement: 'Кровная месть на Руси была полностью и окончательно отменена уже в "Древнейшей Правде" Ярослава Мудрого.',
+    isTrue: false,
+    explanation: 'Ложь: Правда Ярослава лишь ограничила круг мстителей близкими родственниками, а полностью отменили кровную месть сыновья Ярослава («Правда Ярославичей»), заменив её вирой.'
+  },
+  {
+    id: 'trap_olymp_10',
+    epoch: 'ancient',
+    level: 'olymp',
+    statement: 'В современной учебной литературе и источниках встречаются расхождения в точной датировке начала единоличного княжения Владимира Святославича в Киеве (978 г. по Иакову Мниху и современному учебнику В.Р. Мединского против летописного 980 г. в ПВЛ).',
+    isTrue: true,
+    explanation: 'Верно: в олимпиадах учитываются обе источниковые традиции (978 г. и 980 г.).'
+  },
+  {
+    id: 'trap_olymp_11',
+    epoch: 'razdro',
+    level: 'olymp',
+    statement: 'Согласно официальному школьному стандарту (Артасов), "Слово о погибели Русской земли" было создано в конце XII века одновременно со "Словом о полку Игореве".',
+    isTrue: false,
+    explanation: 'Ложь: «Слово о погибели Русской земли» создано в XIII веке (после начала Батыева нашествия, ок. 1238–1246 гг.).'
+  },
+  {
+    id: 'trap_olymp_12',
+    epoch: 'moscow',
+    level: 'olymp',
+    statement: 'Памятник Куликовского цикла "Задонщина", приписываемый рязанцу Софонию, сознательно выстроен как идейно-художественный ответ ("антипод") на плач "Слова о полку Игореве".',
+    isTrue: true,
+    explanation: 'Верно: автор напрямую использует образы «Слова», меняя мотив поражения на торжество победы.'
+  },
+  {
+    id: 'trap_olymp_13',
+    epoch: 'tsardom',
+    level: 'olymp',
+    statement: 'Историк С.Ф. Платонов считал опричнину Ивана Грозного бессмысленным проявлением личной паранойи царя, лишённым какой-либо социальной направленности.',
+    isTrue: false,
+    explanation: 'Ложь: это позиция Н.М. Карамзина и отчасти В.О. Ключевского, тогда как С.Ф. Платонов видел в опричнине продуманный удар по землевладению удельно-княжеской аристократии.'
+  },
+  {
+    id: 'trap_olymp_14',
+    epoch: 'empire',
+    level: 'olymp',
+    statement: 'По Указу о единонаследии Петра I 1714 года дворянское недвижимое имение в обязательном порядке переходило исключительно к старшему сыну.',
+    isTrue: false,
+    explanation: 'Ложь (частая олимпиадная ловушка): дворянин имел право завещать недвижимость любому ОДНОМУ из сыновей по своему выбору; старшему оно шло лишь при отсутствии завещания.'
+  },
+  {
+    id: 'trap_olymp_15',
+    epoch: 'empire',
+    level: 'olymp',
+    statement: 'В ходе Крестьянской реформы 1861 года отрезки от крестьянских наделов преобладали преимущественно в плодородных чернозёмных губерниях, где помещикам было выгодно сохранить землю за собой.',
+    isTrue: true,
+    explanation: 'Верно: в нечернозёмных губерниях помещики, напротив, ценили оброк и промыслы, а иногда даже шли прирезки.'
+  },
+  {
+    id: 'trap_olymp_16',
+    epoch: 'soviet',
+    level: 'olymp',
+    statement: 'Декрет о земле, принятый II Всероссийским съездом Советов в октябре 1917 года, был составлен В.И. Лениным на основе аграрной программы большевиков о национализации и создании совхозов.',
+    isTrue: false,
+    explanation: 'Ложь: в основу Декрета о земле был положен эсеровский «Крестьянский наказ о земле» (242 местных крестьянских наказа об уравнительном землепользовании).'
+  }
+];
+
+// =====================================================================
 //  STATE
 // =====================================================================
 let currentEpoch = 'all';
@@ -9027,6 +9344,7 @@ function applyTheme(theme){
   if (activeTab === 'sort') newSort();
   if (activeTab === 'match') newMatch();
   if (activeTab === 'input') initInputQuestion(true);
+  if (activeTab === 'sniper') initSniperQuestion();
 }
 
 function buildDisplayEvents() {
@@ -9085,6 +9403,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
       if (btn.dataset.tab==='sort' && sortEvents.length===0) newSort();
       if (btn.dataset.tab==='match') newMatch();
       if (btn.dataset.tab==='input') initInputQuestion(false);
+      if (btn.dataset.tab==='sniper') initSniperQuestion();
     }
     flashProgress();
   });
@@ -10672,6 +10991,407 @@ function clearCustomBg() {
 }
 
 // =====================================================================
+//  SNIPER (TRUE / FALSE RAPID MODE) ENGINE
+// =====================================================================
+let sniperStreak = 0;
+let currentSniperQuestion = null;
+let sniperAnswered = false;
+let seenSniperTraps = new Set();
+
+function generateAutoSniperQuestion(epoch) {
+  const ep = (epoch && epoch !== 'all') ? epoch : 'ancient';
+  const isTrue = Math.random() < 0.5;
+
+  // Pools
+  let datesPool = (DATA_DATES[ep] || []).slice();
+  if (currentSubPeriod && currentSubPeriod !== 'all' && Boolean(SUB_PERIODS[ep])) {
+    const spFiltered = datesPool.filter(it => itemMatchesSubPeriod(it, ep, currentSubPeriod));
+    if (spFiltered.length >= 2) datesPool = spFiltered;
+  }
+  if (currentTrack === 'ege') {
+    const f = datesPool.filter(it => !it.level || it.level === 'ege');
+    if (f.length >= 2) datesPool = f;
+  } else if (currentTrack === 'olymp') {
+    const f = datesPool.filter(it => it.level === 'olymp');
+    if (f.length >= 2) datesPool = f;
+  }
+
+  let cultPool = DATA_CULTURE.filter(c => c.epoch === ep);
+  if (currentTrack === 'ege') {
+    const f = cultPool.filter(it => !it.level || it.level === 'ege');
+    if (f.length >= 2) cultPool = f;
+  } else if (currentTrack === 'olymp') {
+    const f = cultPool.filter(it => it.level === 'olymp');
+    if (f.length >= 2) cultPool = f;
+  }
+
+  let figPool = (DATA_FIGURES[ep] || []).slice();
+  if (currentTrack === 'ege') {
+    const f = figPool.filter(it => !it.level || it.level === 'ege');
+    if (f.length >= 2) figPool = f;
+  } else if (currentTrack === 'olymp') {
+    const f = figPool.filter(it => it.level === 'olymp');
+    if (f.length >= 2) figPool = f;
+  }
+
+  let histPool = (DATA_HISTORIOGRAPHY[ep] || []).slice();
+  if (currentTrack === 'ege') {
+    histPool = histPool.filter(it => !it.level || it.level === 'ege');
+  }
+
+  const categories = [];
+  if (datesPool.length >= 2) categories.push('dates');
+  if (cultPool.length >= 2) categories.push('culture');
+  if (figPool.length >= 2) categories.push('figures');
+  if (histPool.length >= 2) categories.push('historiography');
+
+  const cat = categories.length > 0
+    ? categories[Math.floor(Math.random() * categories.length)]
+    : 'dates';
+
+  // 1. CULTURE
+  if (cat === 'culture' && cultPool.length >= 2) {
+    const idx = Math.floor(Math.random() * cultPool.length);
+    const item = cultPool[idx];
+    if (isTrue) {
+      if (item.author && item.author !== 'Неизвестен' && item.author !== '—') {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Создателем (зодчим/автором) памятника культуры «${item.title}» является ${item.author}.`,
+          isTrue: true,
+          explanation: `Верно: создателем памятника «${item.title}» действительно является ${item.author} (${item.year}).`
+        };
+      } else if (item.ruler && item.ruler !== '—') {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Памятник культуры «${item.title}» был создан в период правления: ${item.ruler}.`,
+          isTrue: true,
+          explanation: `Верно: памятник «${item.title}» действительно был возведён в правление: ${item.ruler} (${item.year}).`
+        };
+      } else {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Памятник культуры «${item.title}» относится к следующей датировке: ${item.year}.`,
+          isTrue: true,
+          explanation: `Верно: памятник культуры «${item.title}» относится к периоду: ${item.year}.`
+        };
+      }
+    } else {
+      const others = cultPool.filter((_, i) => i !== idx);
+      const other = others[Math.floor(Math.random() * others.length)];
+      if (item.author && other.author && item.author !== other.author && other.author !== 'Неизвестен') {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Создателем (зодчим/автором) памятника культуры «${item.title}» является ${other.author}.`,
+          isTrue: false,
+          explanation: `Ложь: создателем памятника «${item.title}» является ${item.author || 'неизвестный мастер'} (а ${other.author} — создатель «${other.title}»).`
+        };
+      } else if (item.ruler && other.ruler && item.ruler !== other.ruler && other.ruler !== '—') {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Памятник культуры «${item.title}» был создан в период правления: ${other.ruler}.`,
+          isTrue: false,
+          explanation: `Ложь: памятник «${item.title}» был создан при правителе: ${item.ruler} (а не при ${other.ruler}).`
+        };
+      } else {
+        return {
+          id: `auto_cult_${Date.now()}_${Math.random()}`,
+          epoch: ep,
+          level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+          statement: `Памятник культуры «${item.title}» был создан в ${other.year}.`,
+          isTrue: false,
+          explanation: `Ложь: памятник «${item.title}» был создан в ${item.year} (а не в ${other.year}).`
+        };
+      }
+    }
+  }
+
+  // 2. FIGURES
+  if (cat === 'figures' && figPool.length >= 2) {
+    const idx = Math.floor(Math.random() * figPool.length);
+    const item = figPool[idx];
+    const fact = item.facts ? item.facts.split(';')[0].trim() : (item.role || '');
+    if (isTrue) {
+      return {
+        id: `auto_fig_${Date.now()}_${Math.random()}`,
+        epoch: ep,
+        level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+        statement: `Исторический деятель ${item.name} (${item.years}) связан со следующим событием / деятельностью: ${fact}.`,
+        isTrue: true,
+        explanation: `Верно: ${item.name} (${item.years}) действительно связан с указанными фактами.`
+      };
+    } else {
+      const others = figPool.filter((_, i) => i !== idx);
+      const other = others[Math.floor(Math.random() * others.length)];
+      const otherFact = other.facts ? other.facts.split(';')[0].trim() : (other.role || '');
+      return {
+        id: `auto_fig_${Date.now()}_${Math.random()}`,
+        epoch: ep,
+        level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+        statement: `Исторический деятель ${item.name} известен тем, что: ${otherFact}.`,
+        isTrue: false,
+        explanation: `Ложь: это относится к деятелю ${other.name}, тогда как ключевые деяния деятеля ${item.name}: ${fact}.`
+      };
+    }
+  }
+
+  // 3. HISTORIOGRAPHY
+  if (cat === 'historiography' && histPool.length >= 2) {
+    const idx = Math.floor(Math.random() * histPool.length);
+    const item = histPool[idx];
+    if (isTrue) {
+      return {
+        id: `auto_hist_${Date.now()}_${Math.random()}`,
+        epoch: ep,
+        level: 'olymp',
+        statement: `Историк ${item.historian} в труде «${item.work}» отстаивал концепцию: ${item.thesis}.`,
+        isTrue: true,
+        explanation: `Верно: именно ${item.historian} в труде «${item.work}» выдвинул данный тезис.`
+      };
+    } else {
+      const others = histPool.filter((_, i) => i !== idx);
+      const other = others[Math.floor(Math.random() * others.length)];
+      return {
+        id: `auto_hist_${Date.now()}_${Math.random()}`,
+        epoch: ep,
+        level: 'olymp',
+        statement: `Историк ${item.historian} является автором следующей концепции: ${other.thesis}.`,
+        isTrue: false,
+        explanation: `Ложь: концепцию «${other.thesis}» выдвинул историк ${other.historian} (в труде «${other.work}»), а не ${item.historian}.`
+      };
+    }
+  }
+
+  // 4. DATES (Default)
+  if (!datesPool || datesPool.length === 0) {
+    datesPool = (DATA_DATES['ancient'] || []).slice();
+  }
+  const idx = Math.floor(Math.random() * datesPool.length);
+  const item = datesPool[idx];
+
+  if (isTrue) {
+    return {
+      id: `auto_date_${Date.now()}_${Math.random()}`,
+      epoch: ep,
+      level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+      statement: `Историческое событие «${item.event}» произошло в ${item.year} году.`,
+      isTrue: true,
+      explanation: `Верно: событие «${item.event}» действительно произошло в ${item.year} году.`
+    };
+  } else {
+    const sYear = item.sortYear || parseInt(item.year, 10) || 1000;
+    const candidates = datesPool.filter(d => {
+      const dYear = d.sortYear || parseInt(d.year, 10) || 1000;
+      const diff = Math.abs(dYear - sYear);
+      return diff >= 3 && diff <= 25 && d.year !== item.year;
+    });
+
+    let fakeYear = '';
+    if (candidates.length > 0) {
+      const fake = candidates[Math.floor(Math.random() * candidates.length)];
+      fakeYear = fake.year;
+    } else {
+      const others = datesPool.filter(d => d.year !== item.year);
+      if (others.length > 0) {
+        fakeYear = others[Math.floor(Math.random() * others.length)].year;
+      } else {
+        const offset = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 8) + 4);
+        fakeYear = (sYear + offset) + ' г.';
+      }
+    }
+
+    return {
+      id: `auto_date_${Date.now()}_${Math.random()}`,
+      epoch: ep,
+      level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+      statement: `Историческое событие «${item.event}» произошло в ${fakeYear} году.`,
+      isTrue: false,
+      explanation: `Ложь: событие «${item.event}» произошло в ${item.year} году (а не в ${fakeYear}).`
+    };
+  }
+}
+
+function getRandomSniperEpoch() {
+  const epochs = ['ancient', 'razdro', 'moscow', 'tsardom', 'empire', 'soviet', 'rf'];
+  return epochs[Math.floor(Math.random() * epochs.length)];
+}
+
+function getSniperQuestion() {
+  const epoch = (currentEpoch === 'all' || !currentEpoch) ? getRandomSniperEpoch() : currentEpoch;
+
+  const eligibleTraps = DATA_SNIPER_TRAPS.filter(t => {
+    const epochMatch = (currentEpoch === 'all' || t.epoch === currentEpoch);
+    let trackMatch = true;
+    if (currentTrack === 'ege') trackMatch = (!t.level || t.level === 'ege');
+    else if (currentTrack === 'olymp') trackMatch = (t.level === 'olymp');
+    return epochMatch && trackMatch;
+  });
+
+  const unseenTraps = eligibleTraps.filter(t => !seenSniperTraps.has(t.id));
+
+  // ~40% manual traps if unseen traps available, otherwise auto-questions
+  const shouldPickManual = (unseenTraps.length > 0) && (Math.random() < 0.4);
+
+  if (shouldPickManual) {
+    const trap = unseenTraps[Math.floor(Math.random() * unseenTraps.length)];
+    seenSniperTraps.add(trap.id);
+    return trap;
+  }
+
+  // Try auto-generation
+  const autoQ = generateAutoSniperQuestion(epoch);
+  if (autoQ) return autoQ;
+
+  // Fallbacks
+  if (unseenTraps.length > 0) {
+    const trap = unseenTraps[Math.floor(Math.random() * unseenTraps.length)];
+    seenSniperTraps.add(trap.id);
+    return trap;
+  }
+  if (eligibleTraps.length > 0) {
+    return eligibleTraps[Math.floor(Math.random() * eligibleTraps.length)];
+  }
+
+  return {
+    id: 'fallback_ancient_1',
+    epoch: 'ancient',
+    level: currentTrack === 'olymp' ? 'olymp' : 'ege',
+    statement: 'Первое летописное упоминание Москвы датируется 1147 годом (князь Юрий Долгорукий).',
+    isTrue: true,
+    explanation: 'Верно: первое упоминание Москвы в Ипатьевской летописи произошло под 1147 г. в связи с приглашением князя Святослава Ольговича: «Приди ко мне, брате, в Москов».'
+  };
+}
+
+function initSniperQuestion() {
+  const sec = document.getElementById('sec-sniper');
+  if (!sec) return;
+
+  sniperAnswered = false;
+  currentSniperQuestion = getSniperQuestion();
+  if (!currentSniperQuestion) return;
+
+  const streakEl = document.getElementById('snp-streak');
+  if (streakEl) streakEl.textContent = sniperStreak;
+
+  const badgeEl = document.getElementById('snp-badge');
+  if (badgeEl) badgeEl.textContent = EPOCH_NAMES[currentSniperQuestion.epoch] || currentSniperQuestion.epoch;
+
+  const lvlBadge = document.getElementById('snp-level-badge');
+  if (lvlBadge) lvlBadge.style.display = (currentSniperQuestion.level === 'olymp') ? '' : 'none';
+
+  const stmtEl = document.getElementById('snp-statement');
+  if (stmtEl) stmtEl.textContent = currentSniperQuestion.statement;
+
+  const btnFalse = document.getElementById('snp-btn-false');
+  const btnTrue  = document.getElementById('snp-btn-true');
+  if (btnFalse) btnFalse.className = 'snp-btn snp-btn-false';
+  if (btnTrue)  btnTrue.className  = 'snp-btn snp-btn-true';
+
+  const fbEl = document.getElementById('snp-feedback');
+  if (fbEl) {
+    fbEl.className = 'sniper-feedback hidden';
+    fbEl.innerHTML = '';
+  }
+
+  const btnNext = document.getElementById('snp-btn-next');
+  if (btnNext) btnNext.classList.add('hidden');
+}
+
+function answerSniper(userChoice) {
+  if (sniperAnswered || !currentSniperQuestion) return;
+  sniperAnswered = true;
+
+  const isCorrect = (userChoice === Boolean(currentSniperQuestion.isTrue));
+  const btnFalse = document.getElementById('snp-btn-false');
+  const btnTrue  = document.getElementById('snp-btn-true');
+  const fbEl     = document.getElementById('snp-feedback');
+
+  if (btnFalse) btnFalse.classList.add('disabled');
+  if (btnTrue)  btnTrue.classList.add('disabled');
+
+  const chosenBtn = userChoice ? btnTrue : btnFalse;
+  const otherBtn  = userChoice ? btnFalse : btnTrue;
+
+  const correctStr = currentSniperQuestion.isTrue ? 'Верно' : 'Ложь';
+  const userStr    = userChoice ? 'Верно' : 'Ложь';
+
+  if (isCorrect) {
+    sniperStreak++;
+    addCorrect();
+    registerDailyAction();
+    soundCorrect();
+    if (chosenBtn) chosenBtn.classList.add('correct-choice');
+    if (fbEl) {
+      fbEl.className = 'sniper-feedback show ok';
+      fbEl.innerHTML = `✅ <strong>В яблочко!</strong> ${escHtml(currentSniperQuestion.explanation)}`;
+    }
+  } else {
+    sniperStreak = 0;
+    addWrong(currentSniperQuestion.statement, userStr, correctStr);
+    soundWrong();
+    if (chosenBtn) chosenBtn.classList.add('wrong-choice');
+    if (otherBtn)  otherBtn.classList.add('correct-choice');
+    if (fbEl) {
+      fbEl.className = 'sniper-feedback show err';
+      fbEl.innerHTML = `❌ <strong>Промах!</strong> Правильный ответ: <strong>${correctStr}</strong>.<br>${escHtml(currentSniperQuestion.explanation)}`;
+    }
+  }
+
+  const streakEl = document.getElementById('snp-streak');
+  if (streakEl) streakEl.textContent = sniperStreak;
+
+  const btnNext = document.getElementById('snp-btn-next');
+  if (btnNext) btnNext.classList.remove('hidden');
+}
+
+function nextSniperQuestion() {
+  initSniperQuestion();
+}
+
+function initSniperSwipe() {
+  const card = document.getElementById('sniper-card');
+  if (!card) return;
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+
+  card.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchStartTime = Date.now();
+  }, { passive: true });
+
+  card.addEventListener('touchend', e => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const dx = endX - touchStartX;
+    const dy = endY - touchStartY;
+    const dt = Date.now() - touchStartTime;
+
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 800) {
+      if (dx < 0) {
+        if (!sniperAnswered) answerSniper(false);
+      } else {
+        if (!sniperAnswered) answerSniper(true);
+      }
+    }
+  }, { passive: true });
+}
+
+// =====================================================================
 //  TACTILE ASMR AUDIO SYSTEM (Web Audio API)
 // =====================================================================
 const SOUND_LS_KEY = 'rus-trainer-sound-v1';
@@ -11153,6 +11873,19 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && inputAnswered) {
       e.preventDefault();
       nextInputQuestion();
+    }
+  } else if (t === 'sniper') {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (!sniperAnswered) answerSniper(false);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (!sniperAnswered) answerSniper(true);
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      if (sniperAnswered) {
+        e.preventDefault();
+        nextSniperQuestion();
+      }
     }
   }
 });
@@ -12895,8 +13628,11 @@ let CUSTOM_DATES = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], so
 let CUSTOM_TERMS = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
 let CUSTOM_FIGURES = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
 let CUSTOM_MAPS = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
+  CUSTOM_SNIPER_TRAPS = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
 let CUSTOM_HISTORIOGRAPHY = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
 let CUSTOM_SOURCES = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
+    CUSTOM_SNIPER_TRAPS = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
+let CUSTOM_SNIPER_TRAPS = { ancient:[], razdro:[], moscow:[], tsardom:[], empire:[], soviet:[], rf:[] };
 let CUSTOM_CULTURE = [];
 
 function loadCustomCards() {
@@ -12910,6 +13646,7 @@ function loadCustomCards() {
       CUSTOM_MAPS[ep] = (saved.maps && saved.maps[ep]) ? saved.maps[ep] : [];
       CUSTOM_HISTORIOGRAPHY[ep] = (saved.historiography && saved.historiography[ep]) ? saved.historiography[ep] : [];
       CUSTOM_SOURCES[ep] = (saved.sources && saved.sources[ep]) ? saved.sources[ep] : [];
+      CUSTOM_SNIPER_TRAPS[ep] = (saved.sniper && saved.sniper[ep]) ? saved.sniper[ep] : [];
     });
     CUSTOM_CULTURE = Array.isArray(saved.culture) ? saved.culture : [];
   } catch(e) {
@@ -12939,6 +13676,12 @@ function _mergeCustomIntoData() {
     (CUSTOM_MAPS[ep] || []).forEach(c => DATA_MAPS[ep].push({ ...c, _custom: true }));
     (CUSTOM_HISTORIOGRAPHY[ep] || []).forEach(c => DATA_HISTORIOGRAPHY[ep].push({ ...c, _custom: true }));
     (CUSTOM_SOURCES[ep] || []).forEach(c => DATA_SOURCES[ep].push({ ...c, _custom: true }));
+  });
+  for (let i = DATA_SNIPER_TRAPS.length - 1; i >= 0; i--) {
+    if (DATA_SNIPER_TRAPS[i]._custom) DATA_SNIPER_TRAPS.splice(i, 1);
+  }
+  epochs.forEach(ep => {
+    (CUSTOM_SNIPER_TRAPS[ep] || []).forEach(c => DATA_SNIPER_TRAPS.push({ ...c, epoch: ep, _custom: true }));
   });
   for (let i = DATA_CULTURE.length - 1; i >= 0; i--) {
     if (DATA_CULTURE[i]._custom) DATA_CULTURE.splice(i, 1);
@@ -12986,6 +13729,8 @@ function saveCustomCards() {
     data.maps[ep] = CUSTOM_MAPS[ep];
     data.historiography[ep] = CUSTOM_HISTORIOGRAPHY[ep];
     data.sources[ep] = CUSTOM_SOURCES[ep];
+    if (!data.sniper) data.sniper = {};
+    data.sniper[ep] = CUSTOM_SNIPER_TRAPS[ep];
   });
   localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify(data));
 }
@@ -13031,12 +13776,14 @@ function setEdMode(mode) {
   const mapFields = document.getElementById('ed-maps-fields');
   const histFields = document.getElementById('ed-historiography-fields');
   const srcFields = document.getElementById('ed-sources-fields');
-  if (bulkWrap) bulkWrap.style.display = (mode === 'culture' || mode === 'figures' || mode === 'maps' || mode === 'historiography' || mode === 'sources') ? 'none' : 'flex';
+  const snpFields = document.getElementById('ed-sniper-fields');
+  if (bulkWrap) bulkWrap.style.display = (mode === 'culture' || mode === 'figures' || mode === 'maps' || mode === 'historiography' || mode === 'sources' || mode === 'sniper') ? 'none' : 'flex';
   if (cultFields) cultFields.style.display = mode === 'culture' ? 'flex' : 'none';
   if (figFields) figFields.style.display = mode === 'figures' ? 'flex' : 'none';
   if (mapFields) mapFields.style.display = mode === 'maps' ? 'flex' : 'none';
   if (histFields) histFields.style.display = mode === 'historiography' ? 'flex' : 'none';
   if (srcFields) srcFields.style.display = mode === 'sources' ? 'flex' : 'none';
+  if (snpFields) snpFields.style.display = mode === 'sniper' ? 'flex' : 'none';
 
   if (mode === 'dates' || mode === 'terms') {
     const label = document.getElementById('ed-textarea-label');
@@ -13222,6 +13969,31 @@ function parseAndAddCards() {
     return;
   }
 
+  if (edMode === 'sniper') {
+    const statement = document.getElementById('ed-snp-statement').value.trim();
+    const isTrue = document.getElementById('ed-snp-istrue').value === 'true';
+    const explanation = document.getElementById('ed-snp-explanation').value.trim();
+    if (!statement || !explanation) {
+      showEdStatus(statusEl, 'err', 'Укажите текст утверждения и объяснение.');
+      return;
+    }
+    if (editKey) _removeCustomByKey(editKey);
+    CUSTOM_SNIPER_TRAPS[epoch].push({
+      id: `trap_custom_${Date.now()}`,
+      epoch,
+      theme,
+      level: edCurrentLevel,
+      statement,
+      isTrue,
+      explanation
+    });
+    saveCustomCards();
+    rebuildAndRefresh();
+    cancelEditCard();
+    showEdStatus(statusEl, 'ok', editKey ? 'Ловушка обновлена!' : 'Ловушка сохранена в базу!');
+    return;
+  }
+
   if (edMode === 'sources') {
     const title = document.getElementById('ed-src-title').value.trim();
     const dating = document.getElementById('ed-src-dating').value.trim();
@@ -13366,7 +14138,7 @@ function cancelEditCard() {
    'ed-fig-name','ed-fig-years','ed-fig-role','ed-fig-facts',
    'ed-map-title','ed-map-period','ed-map-markers',
    'ed-hist-historian','ed-hist-work','ed-hist-thesis','ed-hist-quote',
-   'ed-src-title','ed-src-dating','ed-src-excerpt','ed-src-markers'].forEach(id => {
+   'ed-src-title','ed-src-dating','ed-src-excerpt','ed-src-markers','ed-snp-statement','ed-snp-explanation'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -13395,6 +14167,7 @@ function renderMyCards() {
     (CUSTOM_MAPS[ep] || []).forEach((c, i) => items.push({ type:'maps', epoch:ep, idx:i, ...c }));
     (CUSTOM_HISTORIOGRAPHY[ep] || []).forEach((c, i) => items.push({ type:'historiography', epoch:ep, idx:i, ...c }));
     (CUSTOM_SOURCES[ep] || []).forEach((c, i) => items.push({ type:'sources', epoch:ep, idx:i, ...c }));
+    (CUSTOM_SNIPER_TRAPS[ep] || []).forEach((c, i) => items.push({ type:'sniper', epoch:ep, idx:i, ...c }));
   });
   CUSTOM_CULTURE.forEach((c, i) => items.push({ type:'culture', idx:i, ...c }));
 
@@ -13414,20 +14187,22 @@ function renderMyCards() {
                   ? `map::${item.id || item.title}::${item.epoch}`
                   : (item.type === 'historiography'
                       ? `hist::${item.id || item.historian}::${item.epoch}`
-                      : (item.type === 'sources'
-                          ? `src::${item.id || item.title}::${item.epoch}`
-                          : `cult::${item.id}`)))));
+                      : (item.type === 'sniper'
+                          ? `snp::${item.id || item.statement.slice(0, 30)}::${item.epoch}`
+                          : (item.type === 'sources'
+                              ? `src::${item.id || item.title}::${item.epoch}`
+                              : `cult::${item.id}`))))));
     const keyEnc = encodeURIComponent(keyStr);
     const left  = item.type === 'dates'
       ? item.year
       : (item.type === 'terms'
           ? item.term
-          : (item.type === 'figures' ? `👑 ${item.name}` : (item.type === 'maps' ? `🗺 ${item.title}` : (item.type === 'historiography' ? `🎓 ${item.historian}` : (item.type === 'sources' ? `📜 ${item.title}` : `${getCultureCategoryIcon(item.category)} ${item.title}`)))));
+          : (item.type === 'figures' ? `👑 ${item.name}` : (item.type === 'maps' ? `🗺 ${item.title}` : (item.type === 'historiography' ? `🎓 ${item.historian}` : (item.type === 'sniper' ? (item.isTrue ? '✓ Верно' : '❌ Ложь') : (item.type === 'sources' ? `📜 ${item.title}` : `${getCultureCategoryIcon(item.category)} ${item.title}`))))));
     const right = item.type === 'dates'
       ? item.event
       : (item.type === 'terms'
           ? item.def
-          : (item.type === 'figures' ? `${item.years} — ${item.facts}` : (item.type === 'maps' ? `${item.period} · ${item.markers}` : (item.type === 'historiography' ? `${item.work} — ${item.thesis}` : (item.type === 'sources' ? `${item.dating} — ${item.markers}` : `${item.year} · ${item.ruler}`)))));
+          : (item.type === 'figures' ? `${item.years} — ${item.facts}` : (item.type === 'maps' ? `${item.period} · ${item.markers}` : (item.type === 'historiography' ? `${item.work} — ${item.thesis}` : (item.type === 'sniper' ? item.statement : (item.type === 'sources' ? `${item.dating} — ${item.markers}` : `${item.year} · ${item.ruler}`))))));
     const meta = item.type === 'culture'
       ? `${EPOCH_NAMES[item.epoch] || item.epoch} · ${getCultureCategoryLabel(item.category)}`
       : `${EPOCH_NAMES[item.epoch] || item.epoch} · ${THEME_NAMES[item.theme] || item.theme}`;
@@ -13467,7 +14242,28 @@ function _removeCustomByKey(keyEncoded) {
     if (CUSTOM_HISTORIOGRAPHY[epoch]) {
       CUSTOM_HISTORIOGRAPHY[epoch] = CUSTOM_HISTORIOGRAPHY[epoch].filter(c => (c.id || c.historian) !== idOrHistorian);
     }
-  } else if (key.startsWith('src::')) {
+  } else if (key.startsWith('snp::')) {
+    const [, idOrStmt, epoch] = key.split('::');
+    if (CUSTOM_SNIPER_TRAPS[epoch]) {
+      CUSTOM_SNIPER_TRAPS[epoch] = CUSTOM_SNIPER_TRAPS[epoch].filter(c => (c.id || c.statement.slice(0, 30)) !== idOrStmt);
+    }
+  } else if (key.startsWith('snp::')) {
+    const [, idOrStmt, epoch] = key.split('::');
+    const item = (CUSTOM_SNIPER_TRAPS[epoch] || []).find(c => (c.id || c.statement.slice(0, 30)) === idOrStmt);
+    if (!item) return;
+    switchEditorTab('add');
+    setEdMode('sniper');
+    document.getElementById('ed-epoch').value = item.epoch || epoch;
+    document.getElementById('ed-theme').value = item.theme || 'culture';
+    document.getElementById('ed-snp-statement').value = item.statement || '';
+    document.getElementById('ed-snp-istrue').value = item.isTrue ? 'true' : 'false';
+    document.getElementById('ed-snp-explanation').value = item.explanation || '';
+    if (item.level) setEdLevel(item.level);
+    document.getElementById('ed-edit-key').value = keyEncoded;
+    document.getElementById('ed-cancel-edit-btn').style.display = '';
+    return;
+  }
+  if (key.startsWith('src::')) {
     const [, idOrTitle, epoch] = key.split('::');
     if (CUSTOM_SOURCES[epoch]) {
       CUSTOM_SOURCES[epoch] = CUSTOM_SOURCES[epoch].filter(c => (c.id || c.title) !== idOrTitle);
@@ -13784,6 +14580,7 @@ updateEdThemeAutocomplete();
 initCultureGalleryFromStorage();
 initMapsStorage();
 applyTrack(currentTrack);
+initSniperSwipe();
 </script>
 
 <!-- ============================================================
@@ -13823,6 +14620,7 @@ applyTrack(currentTrack);
           <button class="ed-seg-btn"        data-edmode="maps"    onclick="setEdMode('maps')">🗺 Карты</button>
           <button class="ed-seg-btn"        data-edmode="historiography" onclick="setEdMode('historiography')">🎓 Историография</button>
           <button class="ed-seg-btn"        data-edmode="sources" onclick="setEdMode('sources')">📜 Источники</button>
+          <button class="ed-seg-btn"        data-edmode="sniper"  onclick="setEdMode('sniper')">🎯 Ловушки</button>
         </div>
       </div>
 
@@ -13993,6 +14791,25 @@ applyTrack(currentTrack);
         <div class="ed-field">
           <div class="ed-label">Опорные маркеры и слова-триггеры *</div>
           <input id="ed-src-markers" class="ed-input" placeholder="напр. руская земля, нестор, поляне, древляне...">
+        </div>
+      </div>
+
+      <!-- Sniper dedicated fields -->
+      <div id="ed-sniper-fields" style="display:none;flex-direction:column;gap:10px">
+        <div class="ed-field">
+          <div class="ed-label">Утверждение (исторический факт или ловушка) *</div>
+          <textarea id="ed-snp-statement" class="ed-textarea" style="min-height:72px" placeholder="Князь Святослав разгромил Хазарский каганат, но погиб в бою с половцами..."></textarea>
+        </div>
+        <div class="ed-field">
+          <div class="ed-label">Истинность утверждения *</div>
+          <select id="ed-snp-istrue" class="ed-select">
+            <option value="false">❌ Ложь (ловушка)</option>
+            <option value="true">✓ Верно (истинный факт)</option>
+          </select>
+        </div>
+        <div class="ed-field">
+          <div class="ed-label">Объяснение / разбор подмены *</div>
+          <textarea id="ed-snp-explanation" class="ed-textarea" style="min-height:72px" placeholder="Ложь: Святослав погиб в 972 г. от рук печенегов, а половцы подошли к Руси только в XI веке..."></textarea>
         </div>
       </div>
 
