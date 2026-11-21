@@ -1,4 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+src
+package*.json
+vite.config.ts
+tsconfig*.json
+tailwind.config.js
+postcss.config.js
 index_backup*.html
+index.history-backup.html
 *.bak
 *.tmp
 .DS_Store
