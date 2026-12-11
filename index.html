@@ -46,6 +46,7 @@
   --t-econ:    #4ade80;
   --t-cult:    #2dd4bf;
   --t-mil:     #fb7185;
+  --t-for:     #38bdf8;
   --t-slavs:   #38bdf8;
   /* misc */
   --radius:    14px;
@@ -452,6 +453,8 @@ header p {
 .theme-btn[data-theme="cult"].active   { background: var(--t-cult); border-color: var(--t-cult); }
 .theme-btn[data-theme="mil"]     { color: var(--t-mil); }
 .theme-btn[data-theme="mil"].active    { background: var(--t-mil); border-color: var(--t-mil); }
+.theme-btn[data-theme="for"]     { color: var(--t-for); }
+.theme-btn[data-theme="for"].active    { background: #0284c7; border-color: var(--t-for); }
 .theme-btn[data-theme="slavs"]         { color: var(--t-slavs); border-color: rgba(56, 189, 248, 0.55); }
 .theme-btn[data-theme="slavs"]:hover   { color: #e8f5f0; border-color: var(--t-slavs); box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
 .theme-btn[data-theme="slavs"].active  { background: linear-gradient(135deg, #0369a1, #0284c7); border-color: #38bdf8; color: #e8f5f0 !important; font-weight: 700; box-shadow: 0 0 20px rgba(56, 189, 248, 0.6); }
@@ -479,6 +482,7 @@ header p {
 .theme-badge.econ    { color: var(--t-econ);    background: rgba(52,211,153,.12); }
 .theme-badge.cult    { color: var(--t-cult);    background: rgba(20,184,166,.12); }
 .theme-badge.mil     { color: var(--t-mil);     background: rgba(248,113,113,.12); }
+.theme-badge.for     { color: var(--t-for);     background: rgba(56,189,248,.14); }
 .theme-badge.slavs   { color: var(--t-slavs);   background: rgba(56,189,248,.18); border-color: rgba(56,189,248,.5); box-shadow: 0 0 8px rgba(56,189,248,.25); }
 
 .event-count {
@@ -3579,6 +3583,520 @@ body.zen-mode .section.active {
   border-color: var(--gold);
   color: #fff;
 }
+
+/* =========================================================
+   COMPACT FIRST-SCREEN UX (2K / DESKTOP / LAPTOP / MOBILE)
+   ========================================================= */
+.app {
+  max-width: 1180px;
+  padding: 10px 16px 40px;
+}
+
+/* 1. Single-row Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  background: rgba(13, 18, 34, 0.82);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 50;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.brand-emblem {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(201,168,76,.45));
+}
+.brand-title {
+  font-family: var(--ff-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 55%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+.brand-dot {
+  opacity: .65;
+  margin: 0 2px;
+}
+
+/* Center Workspace Switch: Trainer vs Bestiary */
+.topbar-ws-switch {
+  display: inline-flex;
+  gap: 3px;
+  background: rgba(8, 12, 24, 0.75);
+  border: 1px solid var(--border2);
+  border-radius: 99px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.ws-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #c8c0b0;
+  padding: 5px 15px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: var(--ff-sans);
+  font-size: .80rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+.ws-btn:hover {
+  color: #fff;
+}
+.ws-btn.active {
+  background: linear-gradient(135deg, rgba(201,168,76,.34), rgba(123,164,245,.22));
+  border-color: var(--gold2);
+  color: var(--gold2);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+/* Right cluster: Stats + Streak + Action buttons */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.topbar .score-bar {
+  margin: 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.topbar .score-pill {
+  padding: 4px 10px;
+  font-size: .73rem;
+  height: 30px;
+  gap: 5px;
+  white-space: nowrap;
+}
+.topbar .score-pill strong {
+  font-size: .92rem;
+}
+.topbar .sp-lbl {
+  color: var(--muted);
+  font-size: .71rem;
+}
+
+/* Inline bg-panel-wrap inside topbar */
+.topbar #bg-panel-wrap {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: 80;
+  flex-direction: row;
+  align-items: center;
+}
+.topbar #bg-panel-wrap .top-btns {
+  gap: 5px;
+}
+.topbar .top-streak-pill {
+  height: 30px;
+  padding: 0 10px;
+  font-size: .74rem;
+}
+.topbar .top-streak-pill strong {
+  font-size: .88rem;
+}
+.topbar #sound-toggle-btn,
+.topbar #editor-toggle-btn,
+.topbar #bg-toggle-btn {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: .86rem !important;
+}
+.topbar #zen-toggle-btn {
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: .75rem !important;
+}
+.topbar #bg-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+}
+
+/* 2. Unified Compact Control Panel */
+.control-panel {
+  background: rgba(14, 20, 38, 0.72);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Row 1: Level + Section + Training Mode in one clean horizontal flow */
+.cp-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cp-left-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.cp-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(201, 168, 76, 0.25);
+  flex-shrink: 0;
+}
+
+.control-panel .track-bar-wrap {
+  margin: 0;
+}
+.control-panel .track-bar {
+  padding: 2px;
+  gap: 2px;
+  box-shadow: none;
+}
+.control-panel .track-btn {
+  padding: 4px 10px;
+  font-size: .76rem;
+}
+
+.control-panel .mode-bar-wrap {
+  margin: 0;
+  min-width: 0;
+}
+.control-panel .mode-bar {
+  margin: 0;
+  padding: 2px;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.control-panel .mode-bar::-webkit-scrollbar { display: none; }
+.control-panel .mode-btn {
+  padding: 4px 11px;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+
+/* Training tabs: strictly 1 straight horizontal line, never orphaning "Ошибки"! */
+.control-panel .tabs {
+  margin: 0;
+  gap: 4px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(10, 15, 28, 0.65);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 99px;
+  padding: 2px;
+}
+.control-panel .tabs::-webkit-scrollbar { display: none; }
+.control-panel .tab-btn {
+  padding: 4px 11px;
+  font-size: .77rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: transparent;
+  flex-shrink: 0;
+}
+.control-panel .tab-btn.active {
+  background: linear-gradient(135deg, rgba(201,168,76,.30), rgba(123,164,245,.22));
+  border-color: var(--gold2);
+  color: var(--gold2);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+/* Row 2: Epochs strip (1 clean horizontal row) */
+.control-panel .epoch-bar {
+  margin: 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+.control-panel .epoch-bar::-webkit-scrollbar { display: none; }
+.control-panel .epoch-btn {
+  padding: 5px 12px;
+  font-size: .78rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Row 2b: Sub-periods strip */
+.control-panel .subperiod-bar-wrap {
+  margin: 0;
+  justify-content: flex-start;
+}
+.control-panel .subperiod-bar {
+  padding: 3px 5px;
+  gap: 4px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  width: 100%;
+  border-radius: 10px;
+  background: rgba(10, 15, 28, 0.55);
+}
+.control-panel .subperiod-bar::-webkit-scrollbar { display: none; }
+.control-panel .subperiod-btn {
+  padding: 4px 11px;
+  font-size: .75rem;
+  flex-shrink: 0;
+}
+.subperiod-count {
+  opacity: .7;
+  font-size: .69rem;
+  font-weight: 500;
+  margin-left: 3px;
+}
+.subperiod-btn.active .subperiod-count {
+  opacity: .85;
+}
+
+/* Row 2c: Culture genres subnav */
+.control-panel .culture-subnav-wrap {
+  margin: 0;
+  justify-content: flex-start;
+}
+.control-panel .culture-subnav {
+  padding: 3px 5px;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 10px;
+}
+.control-panel .culture-subnav::-webkit-scrollbar { display: none; }
+.control-panel .cult-subnav-btn {
+  padding: 4px 12px;
+  font-size: .76rem;
+}
+
+/* Row 3: Meta bar (card count + collapsible life-spheres filter toggle) */
+.cp-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+  border-top: 1px solid rgba(201, 168, 76, 0.12);
+}
+.cp-meta-row .event-count {
+  margin: 0;
+  text-align: left;
+  font-size: .74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sphere-toggle-btn {
+  background: rgba(18, 26, 48, 0.75);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 3px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: var(--ff-sans);
+  font-size: .74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all .2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sphere-toggle-btn:hover,
+.sphere-toggle-btn.has-active {
+  border-color: var(--gold2);
+  color: var(--gold2);
+}
+.sphere-toggle-btn.has-active {
+  background: rgba(201, 168, 76, 0.16);
+}
+
+/* Collapsible 1-row Life-Sphere ribbon */
+.sphere-drawer {
+  display: none;
+}
+.sphere-drawer.open {
+  display: block;
+}
+.control-panel .theme-bar {
+  margin: 2px 0 0;
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+.control-panel .theme-bar::-webkit-scrollbar { display: none; }
+.control-panel .theme-btn {
+  padding: 4px 12px;
+  font-size: .75rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 3. Compact Flashcard Workspace — Guaranteed Full Fit on First Screen */
+.fc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 680px;
+  margin: 0 auto 8px;
+  flex-wrap: wrap;
+}
+.fc-toolbar .card-hint {
+  margin: 0;
+  font-size: .75rem;
+  color: var(--muted);
+  text-align: left;
+}
+.fc-toolbar .card-controls {
+  margin: 0 !important;
+  gap: 6px !important;
+}
+.fc-toolbar .ctrl-btn {
+  padding: 4px 11px !important;
+  font-size: .75rem !important;
+}
+.fc-toolbar .ctrl-label {
+  font-size: .75rem !important;
+}
+
+#sec-cards .card-container {
+  height: clamp(240px, 39vh, 330px);
+  margin: 0 auto 12px;
+}
+#sec-cards .card-container.culture-card {
+  height: clamp(300px, 46vh, 410px);
+}
+
+.fc-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.fc-bottom-bar .card-nav {
+  margin: 0;
+  gap: 8px;
+}
+.fc-bottom-bar .card-nav button {
+  padding: 7px 18px;
+  font-size: .80rem;
+}
+.fc-bottom-bar .card-known-row {
+  margin: 0 !important;
+}
+
+/* Zen Mode overrides for new Topbar & Control Panel */
+body.zen-mode .control-panel,
+body.zen-mode .topbar-brand,
+body.zen-mode .topbar-ws-switch,
+body.zen-mode .topbar .score-bar {
+  display: none !important;
+}
+body.zen-mode .topbar {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  justify-content: flex-end;
+  position: fixed;
+  top: 8px;
+  right: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile responsiveness for compact Topbar & Control Panel */
+@media (max-width: 820px) {
+  .app {
+    padding: 8px 10px 44px;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+  }
+  .ws-btn {
+    padding: 4px 10px;
+    font-size: .75rem;
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .topbar .sp-lbl {
+    display: none;
+  }
+  .cp-divider {
+    display: none;
+  }
+  .cp-row-main {
+    gap: 6px;
+  }
+  .cp-left-cluster,
+  .control-panel .tabs {
+    width: 100%;
+  }
+  .fc-toolbar .card-hint {
+    display: none;
+  }
+  .fc-toolbar {
+    justify-content: center;
+  }
+  .fc-bottom-bar {
+    justify-content: center;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3592,140 +4110,150 @@ body.zen-mode .section.active {
 <!-- Progress bar -->
 <div id="progress-bar"></div>
 
-<!-- BG settings panel -->
-<div id="bg-panel-wrap">
-  <div class="top-btns">
-    <div class="top-streak-pill" id="daily-goal-pill" onclick="cycleDailyGoal(event)" title="Ударный режим (клик для смены цели: 15 → 25 → 50 → 100)">
-      <span class="streak-flame" id="streak-flame-icon">🔥</span>
-      <strong id="streak-days-count">0</strong>&nbsp;дн. · <span id="goal-progress-text">0/25</span>
-    </div>
-    <button id="sound-toggle-btn" onclick="toggleSound()" title="Звуки ASMR (вкл/выкл)" aria-label="Звуковые эффекты">🔊</button>
-    <button id="zen-toggle-btn" onclick="toggleZenMode()" title="Режим фокуса / Дзен (F)" aria-label="Режим фокуса"><span class="zen-icon">🧘</span><span class="zen-label">Фокус</span></button>
-    <button id="editor-toggle-btn" onclick="openEditor()" title="Редактор карточек">➕</button>
-    <button id="bg-toggle-btn" onclick="toggleBgPanel()" title="Настройки фона">🎨</button>
-  </div>
-  <div id="bg-panel">
-    <div>
-      <div class="bg-panel-label">Пресет фона</div>
-      <div class="bg-presets" id="bg-presets-row"></div>
-    </div>
-    <div>
-      <div class="bg-panel-label">Свой фон</div>
-      <div class="bg-upload-row">
-        <label class="bg-upload-btn" for="bg-file-input">📂 Выбрать фото…</label>
-        <input type="file" id="bg-file-input" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleBgUpload(event)">
-        <button class="bg-clear-btn" id="bg-clear-btn" onclick="clearCustomBg()">✕ Убрать</button>
-      </div>
-    </div>
-    <div class="bg-slider-row">
-      <div class="bg-slider-top">
-        <span>Затемнение</span>
-        <span class="bg-dim-val" id="bg-dim-val">55%</span>
-      </div>
-      <input type="range" id="bg-dim-slider" min="10" max="90" value="55" oninput="updateDim(this.value)">
-    </div>
-  </div>
-</div>
-
 <div class="app">
 
-  <header>
-    <span class="header-emblem">⚔</span>
-    <h1>История России: Тренажёр EnnuI</h1>
-    <p>Полный курс истории &nbsp;·&nbsp; IX–XX вв.</p>
-    <div class="header-rule">
-      <span></span><i>✦</i><span></span>
+  <!-- Single-Row Compact Topbar -->
+  <header class="topbar" id="app-topbar">
+    <div class="topbar-brand">
+      <span class="brand-emblem">⚔</span>
+      <span class="brand-title">История России <span class="brand-dot">·</span> EnnuI</span>
+    </div>
+
+    <div class="topbar-ws-switch" role="tablist" aria-label="Режим работы">
+      <button class="ws-btn active" id="ws-btn-trainer" onclick="switchWorkspace('trainer')">⚔ Тренажёр</button>
+      <button class="ws-btn" id="ws-btn-bestiary" onclick="switchWorkspace('bestiary')">📚 Бестиарий (Справочник)</button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="score-bar">
+        <div class="score-pill" title="Верные ответы"><span class="dot dot-correct"></span><span class="sp-lbl">Верно</span><strong id="s-correct">0</strong></div>
+        <div class="score-pill" title="Ошибки"><span class="dot dot-wrong"></span><span class="sp-lbl">Ошибки</span><strong id="s-wrong">0</strong></div>
+        <div class="score-pill" title="Серия верных ответов"><span class="dot dot-streak"></span><span class="sp-lbl">Серия</span><strong id="s-streak">0</strong></div>
+        <div class="score-pill" style="display:none"><span class="dot dot-total"></span><strong id="s-total">0</strong></div>
+      </div>
+
+      <div id="bg-panel-wrap">
+        <div class="top-btns">
+          <div class="top-streak-pill" id="daily-goal-pill" onclick="cycleDailyGoal(event)" title="Ударный режим (клик для смены цели: 15 → 25 → 50 → 100)">
+            <span class="streak-flame" id="streak-flame-icon">🔥</span>
+            <strong id="streak-days-count">0</strong>&nbsp;дн. · <span id="goal-progress-text">0/25</span>
+          </div>
+          <button id="sound-toggle-btn" onclick="toggleSound()" title="Звуки ASMR (вкл/выкл)" aria-label="Звуковые эффекты">🔊</button>
+          <button id="zen-toggle-btn" onclick="toggleZenMode()" title="Режим фокуса / Дзен (F)" aria-label="Режим фокуса"><span class="zen-icon">🧘</span><span class="zen-label">Фокус</span></button>
+          <button id="editor-toggle-btn" onclick="openEditor()" title="Редактор карточек">➕</button>
+          <button id="bg-toggle-btn" onclick="toggleBgPanel()" title="Настройки фона">🎨</button>
+        </div>
+        <div id="bg-panel">
+          <div>
+            <div class="bg-panel-label">Пресет фона</div>
+            <div class="bg-presets" id="bg-presets-row"></div>
+          </div>
+          <div>
+            <div class="bg-panel-label">Свой фон</div>
+            <div class="bg-upload-row">
+              <label class="bg-upload-btn" for="bg-file-input">📂 Выбрать фото…</label>
+              <input type="file" id="bg-file-input" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleBgUpload(event)">
+              <button class="bg-clear-btn" id="bg-clear-btn" onclick="clearCustomBg()">✕ Убрать</button>
+            </div>
+          </div>
+          <div class="bg-slider-row">
+            <div class="bg-slider-top">
+              <span>Затемнение</span>
+              <span class="bg-dim-val" id="bg-dim-val">55%</span>
+            </div>
+            <input type="range" id="bg-dim-slider" min="10" max="90" value="55" oninput="updateDim(this.value)">
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Score Bar -->
-  <div class="score-bar">
-    <div class="score-pill"><span class="dot dot-correct"></span>Верно:&nbsp;<strong id="s-correct">0</strong></div>
-    <div class="score-pill"><span class="dot dot-wrong"></span>Ошибки:&nbsp;<strong id="s-wrong">0</strong></div>
-    <div class="score-pill"><span class="dot dot-streak"></span>Серия:&nbsp;<strong id="s-streak">0</strong></div>
-    <div class="score-pill"><span class="dot dot-total"></span>Очки:&nbsp;<strong id="s-total">0</strong></div>
-  </div>
+  <!-- Unified Compact Control Panel -->
+  <div class="control-panel" id="control-panel">
+    <!-- Row 1: Track (ЕГЭ/Олимпиада/Всё) + Section + Training Mode -->
+    <div class="cp-row-main">
+      <div class="cp-left-cluster">
+        <div class="track-bar-wrap" id="track-bar-wrap">
+          <div class="track-bar" id="track-bar">
+            <button class="track-btn active" data-track="ege" onclick="applyTrack('ege')">🎓 ЕГЭ</button>
+            <button class="track-btn" data-track="olymp" onclick="applyTrack('olymp')">🏆 Олимпиада</button>
+            <button class="track-btn" data-track="all" onclick="applyTrack('all')">🔥 Всё</button>
+          </div>
+        </div>
+        <div class="cp-divider" id="cp-mode-divider"></div>
+        <div class="mode-bar-wrap" id="mode-bar-wrap">
+          <div class="mode-bar" id="mode-bar">
+            <button class="mode-btn active" data-mode="dates">📅 Даты</button>
+            <button class="mode-btn" data-mode="terms">📖 Термины</button>
+            <button class="mode-btn" data-mode="culture">🏛 Культура</button>
+            <button class="mode-btn" data-mode="figures">👑 Деятели</button>
+            <button class="mode-btn" data-mode="maps">🗺 Карты</button>
+            <button class="mode-btn" id="btn-mode-historiography" data-mode="historiography" style="display:none">🎓 Историография</button>
+            <button class="mode-btn" id="btn-mode-sources" data-mode="sources" style="display:none">📜 Источники</button>
+            <button class="mode-btn" data-mode="bestiary" style="display:none">📚 Бестиарий</button>
+          </div>
+        </div>
+      </div>
 
-  <!-- Track Selector: EGE / Olympiad / All -->
-  <div class="track-bar-wrap" id="track-bar-wrap">
-    <div class="track-bar" id="track-bar">
-      <button class="track-btn active" data-track="ege" onclick="applyTrack('ege')">🎓 ЕГЭ</button>
-      <button class="track-btn" data-track="olymp" onclick="applyTrack('olymp')">🏆 Олимпиада</button>
-      <button class="track-btn" data-track="all" onclick="applyTrack('all')">🔥 Всё вместе</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="cards">📇 Карточки</button>
+        <button class="tab-btn" data-tab="quiz">❓ Тест</button>
+        <button class="tab-btn" data-tab="sniper">🎯 Снайпер</button>
+        <button class="tab-btn" data-tab="sort">📜 Хронология</button>
+        <button class="tab-btn" data-tab="match" style="display:none">🔗 Сопоставление</button>
+        <button class="tab-btn" data-tab="input">✍️ Ввод</button>
+        <button class="tab-btn" data-tab="review">📋 Ошибки</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Compact Epochs Bar -->
+    <div class="epoch-bar" id="epoch-bar">
+      <button class="epoch-btn active" data-epoch="all">✦ Все эпохи</button>
+      <button class="epoch-btn" data-epoch="ancient">Древняя Русь</button>
+      <button class="epoch-btn" data-epoch="razdro">Раздробленность</button>
+      <button class="epoch-btn" data-epoch="moscow">Московское княжество</button>
+      <button class="epoch-btn" data-epoch="tsardom">Русское царство</button>
+      <button class="epoch-btn" data-epoch="empire">Российская империя</button>
+      <button class="epoch-btn" data-epoch="soviet">Советский период</button>
+      <button class="epoch-btn" data-epoch="rf">🇷🇺 РФ</button>
+    </div>
+
+    <!-- Row 2b: Sub-periods / Rulers (shown when specific epoch is selected) -->
+    <div class="subperiod-bar-wrap" id="subperiod-bar-wrap" style="display:none">
+      <div class="subperiod-bar" id="subperiod-bar"></div>
+    </div>
+
+    <!-- Row 2c: Culture Genres (shown when currentMode === 'culture') -->
+    <div class="culture-subnav-wrap" id="culture-subnav-wrap" style="display:none">
+      <div class="culture-subnav" id="culture-subnav">
+        <button class="cult-subnav-btn active" data-cat="arch" onclick="applyCultCategory('arch')">🏰 Архитектура</button>
+        <button class="cult-subnav-btn" data-cat="paint" onclick="applyCultCategory('paint')">🎨 Живопись</button>
+        <button class="cult-subnav-btn" data-cat="sculp" onclick="applyCultCategory('sculp')">🗿 Скульптура</button>
+        <button class="cult-subnav-btn" data-cat="lit" onclick="applyCultCategory('lit')">📜 Литература</button>
+        <button class="cult-subnav-btn" data-cat="music" onclick="applyCultCategory('music')">🎭 Музыка</button>
+      </div>
+    </div>
+
+    <!-- Row 3: Active Context Counter + Collapsible Thematic Spheres Filter -->
+    <div class="cp-meta-row" id="cp-meta-row">
+      <div class="event-count" id="event-count"></div>
+      <button class="sphere-toggle-btn" id="sphere-toggle-btn" onclick="toggleSphereDrawer()">
+        🏷 <span id="sphere-toggle-label">Сферы жизни</span> <span id="sphere-toggle-caret">▾</span>
+      </button>
+    </div>
+
+    <div class="sphere-drawer" id="sphere-drawer">
+      <div class="theme-bar" id="theme-bar">
+        <button class="theme-btn active" data-theme="all">✦ Все сферы</button>
+        <button class="theme-btn" data-theme="mil">⚔ Войны и военное дело</button>
+        <button class="theme-btn" data-theme="gov">⚖ Управление и право</button>
+        <button class="theme-btn" data-theme="econ">🌾 Экономика и быт</button>
+        <button class="theme-btn" data-theme="soc">👥 Общество и сословия</button>
+        <button class="theme-btn" data-theme="cult">⛪ Культура и религия</button>
+        <button class="theme-btn" data-theme="for">🌍 Внешняя политика</button>
+      </div>
     </div>
   </div>
-
-  <!-- Top-level navigation: Epochs -->
-  <div class="epoch-bar" id="epoch-bar">
-    <button class="epoch-btn" data-epoch="ancient">Древняя Русь</button>
-    <button class="epoch-btn" data-epoch="razdro">Раздробленность</button>
-    <button class="epoch-btn" data-epoch="moscow">Московское княжество</button>
-    <button class="epoch-btn" data-epoch="tsardom">Русское царство</button>
-    <button class="epoch-btn" data-epoch="empire">Российская империя</button>
-    <button class="epoch-btn" data-epoch="soviet">Советский период (1917–1991)</button>
-    <button class="epoch-btn" data-epoch="rf">🇷🇺 Российская Федерация</button>
-    <button class="epoch-btn active" data-epoch="all">✦ Все эпохи</button>
-  </div>
-
-  <!-- Sub-periods navigation (shown when SUB_PERIODS[currentEpoch]) -->
-  <div class="subperiod-bar-wrap" id="subperiod-bar-wrap" style="display:none">
-    <div class="subperiod-bar" id="subperiod-bar"></div>
-  </div>
-
-  <!-- Second-level navigation: Dates / Terms / Culture / Figures / Bestiary -->
-  <div class="mode-bar-wrap">
-    <div class="mode-bar" id="mode-bar">
-      <button class="mode-btn active" data-mode="dates">📅 Даты</button>
-      <button class="mode-btn" data-mode="terms">📖 Термины</button>
-      <button class="mode-btn" data-mode="culture">🏛 Культура</button>
-      <button class="mode-btn" data-mode="figures">👑 Деятели</button>
-      <button class="mode-btn" data-mode="maps">🗺 Карты</button>
-      <button class="mode-btn" id="btn-mode-historiography" data-mode="historiography" style="display:none">🎓 Историография</button>
-      <button class="mode-btn" id="btn-mode-sources" data-mode="sources" style="display:none">📜 Источники</button>
-      <button class="mode-btn" data-mode="bestiary">📚 Бестиарий</button>
-    </div>
-  </div>
-
-  <!-- Culture Subsections Navigation (shown when currentMode === 'culture') -->
-  <div class="culture-subnav-wrap" id="culture-subnav-wrap" style="display:none">
-    <div class="culture-subnav" id="culture-subnav">
-      <button class="cult-subnav-btn active" data-cat="arch" onclick="applyCultCategory('arch')">🏰 Архитектура</button>
-      <button class="cult-subnav-btn" data-cat="paint" onclick="applyCultCategory('paint')">🎨 Живопись</button>
-      <button class="cult-subnav-btn" data-cat="sculp" onclick="applyCultCategory('sculp')">🗿 Скульптура</button>
-      <button class="cult-subnav-btn" data-cat="lit" onclick="applyCultCategory('lit')">📜 Литература</button>
-      <button class="cult-subnav-btn" data-cat="music" onclick="applyCultCategory('music')">🎭 Музыка</button>
-    </div>
-  </div>
-
-  <!-- Tabs -->
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="cards">📇 Карточки</button>
-    <button class="tab-btn" data-tab="quiz">❓ Тест</button>
-    <button class="tab-btn" data-tab="sniper">🎯 Снайпер</button>
-    <button class="tab-btn" data-tab="sort">📜 Хронология</button>
-    <button class="tab-btn" data-tab="match" style="display:none">🔗 Сопоставление</button>
-    <button class="tab-btn" data-tab="input">✍️ Письменный ввод</button>
-    <button class="tab-btn" data-tab="review">📋 Ошибки</button>
-  </div>
-
-  <!-- Theme filter -->
-  <div class="theme-bar" id="theme-bar">
-    <button class="theme-btn active" data-theme="all">✦ Все темы</button>
-    <button class="theme-btn" data-theme="rurik">👑 Первые Рюриковичи</button>
-    <button class="theme-btn" data-theme="razdro">🏰 Раздробленность</button>
-    <button class="theme-btn" data-theme="mongol">🏹 Монгольское нашествие</button>
-    <button class="theme-btn" data-theme="moscow">🦅 Возвышение Москвы</button>
-    <button class="theme-btn" data-theme="culture">📖 Культура</button>
-    <button class="theme-btn" data-theme="soc" style="display:none">👥 Общество и сословия</button>
-    <button class="theme-btn" data-theme="gov" style="display:none">⚖ Управление и право</button>
-    <button class="theme-btn" data-theme="econ" style="display:none">🌾 Экономика и быт</button>
-    <button class="theme-btn" data-theme="cult" style="display:none">⛪ Культура и религия</button>
-    <button class="theme-btn" data-theme="mil" style="display:none">⚔ Войны и военное дело</button>
-    <button class="theme-btn" data-theme="slavs" style="display:none">🗺 Расселение славян</button>
-  </div>
-
-
-  <div class="event-count" id="event-count"></div>
 
   <!-- Empty section placeholder -->
   <div class="empty-placeholder" id="empty-placeholder">
@@ -3736,20 +4264,20 @@ body.zen-mode .section.active {
 
   <!-- ========== FLASHCARDS ========== -->
   <div class="section active" id="sec-cards">
-    <div class="card-hint">Нажмите на карточку, чтобы перевернуть &nbsp;|&nbsp; ← → пробел</div>
-
-    <!-- Controls bar -->
-    <div class="card-controls">
-      <button class="ctrl-btn" id="btn-flip-mode" onclick="toggleFlipMode()" title="Поменять стороны карточки">
-        📖 Событие → Дата
-      </button>
-      <button class="ctrl-btn" id="btn-shuffle" onclick="shuffleCards()" title="Перемешать колоду">
-        🔀 Перемешать
-      </button>
-      <label class="ctrl-label" title="Скрывать карточки с отметкой «Знаю»">
-        <input type="checkbox" id="chk-hide-learned" onchange="toggleHideLearned()">
-        Скрывать выученные (<span id="learned-count">0</span>)
-      </label>
+    <div class="fc-toolbar">
+      <div class="card-hint">Клик / Пробел — переворот · ← → навигация</div>
+      <div class="card-controls">
+        <button class="ctrl-btn" id="btn-flip-mode" onclick="toggleFlipMode()" title="Поменять стороны карточки">
+          📖 Событие → Дата
+        </button>
+        <button class="ctrl-btn" id="btn-shuffle" onclick="shuffleCards()" title="Перемешать колоду">
+          🔀 Перемешать
+        </button>
+        <label class="ctrl-label" title="Скрывать карточки с отметкой «Знаю»">
+          <input type="checkbox" id="chk-hide-learned" onchange="toggleHideLearned()">
+          Скрывать выученные (<span id="learned-count">0</span>)
+        </label>
+      </div>
     </div>
 
     <div class="card-container" id="flashcard" onclick="flipCard()">
@@ -3867,15 +4395,16 @@ body.zen-mode .section.active {
       </div>
     </div>
 
-    <div class="card-nav">
-      <button onclick="prevCard()">← Назад</button>
-      <span class="card-counter" id="fc-counter"></span>
-      <button onclick="nextCard()">Далее →</button>
-    </div>
-
-    <div class="card-known-row">
-      <button class="btn-known" id="btn-known" onclick="toggleKnown()">✓ Знаю</button>
-      <button class="btn-unlearn" id="btn-unlearn" onclick="toggleKnown()">↩ Забыл</button>
+    <div class="fc-bottom-bar">
+      <div class="card-nav">
+        <button onclick="prevCard()">← Назад</button>
+        <span class="card-counter" id="fc-counter"></span>
+        <button onclick="nextCard()">Далее →</button>
+      </div>
+      <div class="card-known-row">
+        <button class="btn-known" id="btn-known" onclick="toggleKnown()">✓ Знаю</button>
+        <button class="btn-unlearn" id="btn-unlearn" onclick="toggleKnown()">↩ Забыл</button>
+      </div>
     </div>
   </div>
 
@@ -4079,7 +4608,7 @@ body.zen-mode .section.active {
 const DATA_DATES = {
   // ── 1. ДРЕВНЯЯ РУСЬ (860–1132 гг.) ──
   ancient: [
-    { year: "860 г.", sortYear: 860, event: "Поход руси на Константинополь", detail: "Первый известный крупный морской поход руси на столицу Византии", theme: "rurik" },
+    { year: "860 г.", sortYear: 860, event: "Поход Руси на Константинополь (Аскольд и Дир)", detail: "Первый известный крупный морской поход Руси на столицу Византии", theme: "rurik" },
     { year: "862 г.", sortYear: 862, event: "Призвание варягов на Русь", detail: "Начало правления Рюрика в Новгороде", theme: "rurik" },
     { year: "862–879 гг.", sortYear: 862.1, event: "Княжение Рюрика", detail: "Правление основателя династии Рюриковичей", theme: "rurik" },
     { year: "863 г.", sortYear: 863, event: "Создание письменности Кириллом и Мефодием", detail: "IX в. — создание славянской азбуки (глаголицы / кириллицы) солунскими братьями", theme: "culture" },
@@ -4110,7 +4639,7 @@ const DATA_DATES = {
     { year: "972–978 (980) гг.", sortYear: 971.95, event: "Киевское княжение Ярополка Святославича", detail: "Правление старшего сына Святослава до победы Владимира в усобице", theme: "rurik" },
     { year: "972–980 гг.", sortYear: 972, event: "Первая усобица на Руси", detail: "Междоусобная война сыновей Святослава (977–980 гг. у Мединского)", theme: "rurik" },
     { year: "978/980–1015 гг.", sortYear: 980, event: "Княжение Владимира Святославича", detail: "Правление великого князя Киевского Владимира I", theme: "rurik" },
-    { year: "980 г.", sortYear: 980.1, event: "Языческая реформа", detail: "Попытка Владимира упорядочить языческий пантеон, установление идолов в Киеве", theme: "rurik" },
+    { year: "980 г.", sortYear: 980.1, event: "Языческая реформа князя Владимира", detail: "Попытка Владимира упорядочить языческий пантеон, установление идолов в Киеве", theme: "rurik" },
     { year: "981 г.", sortYear: 981, event: "Владимир отвоевал Червень и Перемышль у Польши", detail: "Поход Владимира на запад, присоединение Червенских городов", theme: "rurik" },
     { year: "988 г.", sortYear: 988, event: "Крещение Руси", detail: "Массовое крещение жителей Киева в Днепре при князе Владимире", theme: "rurik" },
     { year: "992 г.", sortYear: 992, event: "Битва на реке Трубеж", detail: "Победа князя Владимира над печенегами, поединок богатыря Кожемяки", theme: "rurik" },
@@ -4123,14 +4652,14 @@ const DATA_DATES = {
     { year: "1030 г.", sortYear: 1030, event: "Основание города Юрьев, покорение племени Чудь", detail: "Ярослав Мудрый основал город Юрьев (совр. Тарту) и покорил чудь", theme: "rurik" },
     { year: "1036 г.", sortYear: 1036, event: "Разгром печенегов под Киевом", detail: "Решающая победа Ярослава Мудрого, конец печенежской угрозы", theme: "rurik" },
     { year: "1037 г.", sortYear: 1037, event: "Заложена церковь Святой Софии в Киеве", detail: "Строительство Софийского собора в честь победы над печенегами", theme: "rurik" },
-    { year: "1043 г.", sortYear: 1043, event: "Военное столкновение с Византией", detail: "Последний морской поход Руси на Константинополь (поход Владимира Ярославича)", theme: "rurik" },
-    { year: "1046 г.", sortYear: 1046, event: "Мирный договор с Византией", detail: "Заключение мира между Русью и Византией после конфликта", theme: "rurik" },
+    { year: "1043 г.", sortYear: 1043, event: "Последний поход Руси на Византию (Владимир Ярославич)", detail: "Морской поход русского войска под командованием сына Ярослава Мудрого на Константинополь", theme: "rurik" },
+    { year: "1046 г.", sortYear: 1046, event: "Русско-византийский мирный договор (при Ярославе Мудром)", detail: "Заключение мира между Русью и Византией после конфликта 1043 г., династический брак Всеволода Ярославича", theme: "rurik" },
     { year: "XI в.", sortYear: 1050, event: "Архитектура XI века", detail: "Собор Святой Софии в Киеве и Новгороде, Золотые ворота в Киеве, Киево-Печерский монастырь (отдельные памятники — в разделе «🏛 Культура»)", theme: "culture", excludeFromQuiz: true },
     { year: "XI в.", sortYear: 1051, event: "Литература XI века", detail: "«Слово о законе и благодати» Илариона, основание Киево-Печерского монастыря, Остромирово Евангелие (отдельные памятники — в разделе «🏛 Культура»)", theme: "culture", excludeFromQuiz: true },
     { year: "1054–1093 гг.", sortYear: 1054, event: "Правление Ярославичей", detail: "Совместное правление Изяслава, Святослава и Всеволода Ярославичей", theme: "rurik" },
     { year: "1068 г.", sortYear: 1068, event: "Сражение на реке Альте против половцев. Восстание в Киеве", detail: "Поражение Ярославичей от половцев, народное восстание в Киеве", theme: "rurik" },
     { year: "1072 г.", sortYear: 1072, event: "Издание «Правды Ярославичей»", detail: "Дополнение Русской Правды сыновьями Ярослава Мудрого", theme: "rurik" },
-    { year: "1093 г.", sortYear: 1093, event: "Поражение Руси от половцев", detail: "Святополк Изяславич и Владимир Мономах потерпели поражение", theme: "rurik" },
+    { year: "1093 г.", sortYear: 1093, event: "Битва на реке Стугне (поражение русских князей от половцев)", detail: "Святополк Изяславич и Владимир Мономах потерпели тяжёлое поражение от половцев", theme: "rurik" },
     { year: "1097 г.", sortYear: 1097, event: "Любечский съезд", detail: "«Каждый да держит отчину свою» — узаконена удельная система", theme: "rurik" },
     { year: "1100 г.", sortYear: 1100, event: "Съезд в Уветичах", detail: "Очередной княжеский съезд для урегулирования усобиц", theme: "rurik" },
     { year: "Начало XII в.", sortYear: 1110, event: "«Повесть временных лет» и «Поучение детям»", detail: "Написание ПВЛ монахом Нестором; «Поучение» Владимира Мономаха (отдельные карточки — в разделе «🏛 Культура»)", theme: "culture", excludeFromQuiz: true },
@@ -4155,7 +4684,7 @@ const DATA_DATES = {
     { year: "1157 г.", sortYear: 1157.1, event: "Перенос столицы из Суздаля во Владимир", detail: "Андрей Боголюбский перенёс столицу княжества во Владимир-на-Клязьме", theme: "razdro" },
     { year: "XII в.", sortYear: 1160, event: "Архитектура XII века", detail: "Церковь Спаса на Нередице, Георгиевский собор Юрьева монастыря в Новгороде, Церковь Святого Георгия в Ладоге (отдельные карточки — в разделе «🏛 Культура»)", theme: "culture", excludeFromQuiz: true },
     { year: "1169 г.", sortYear: 1169, event: "Поход на Киев Андрея Боголюбского", detail: "Войска Боголюбского взяли и разграбили Киев, перенос столицы государства во Владимир", theme: "razdro" },
-    { year: "1170 г.", sortYear: 1170, event: "Война против Новгорода", detail: "Поход владимиро-суздальских войск на Новгород", theme: "razdro" },
+    { year: "1170 г.", sortYear: 1170, event: "Поход войск Андрея Боголюбского на Новгород", detail: "Осада Новгорода владимиро-суздальским войском и её отражение новгородцами", theme: "razdro" },
     { year: "1174 г.", sortYear: 1174, event: "Убийство Андрея Боголюбского", detail: "Убит боярами Кучковичами в своей резиденции в Боголюбове", theme: "razdro" },
     { year: "1176–1212 гг.", sortYear: 1176, event: "Княжение Всеволода Большое Гнездо", detail: "Расцвет Владимиро-Суздальского княжества, рост могущества", theme: "razdro" },
     { year: "1185 г.", sortYear: 1185, event: "Поход князя Игоря Новгород-Северского на половцев", detail: "Неудачный поход русских князей, описанный в «Слове о полку Игореве»", theme: "razdro" },
@@ -4197,9 +4726,9 @@ const DATA_DATES = {
     { year: "1293 г.", sortYear: 1293, event: "Дюденева рать", detail: "Карательный поход ордынского полководца Дюденя (Тудана), разорение 14 городов", theme: "mongol" },
     { year: "1299 г.", sortYear: 1299, event: "Перенос митрополичьей кафедры из Киева во Владимир", detail: "Митрополит Максим перенёс резиденцию из разорённого Киева во Владимир", theme: "moscow" },
     { year: "1300 (1301) г.", sortYear: 1300, event: "Присоединение Коломны к Московскому княжеству", detail: "Даниил Московский отвоевал Коломну у Рязанского княжества", theme: "moscow" },
-    { year: "1302 г.", sortYear: 1302, event: "Присоединение Переяславля-Залесского", detail: "Переяславль-Залесский завещан Даниилу Московскому", theme: "moscow" },
+    { year: "1302 г.", sortYear: 1302, event: "Присоединение Переяславля-Залесского к Московскому княжеству", detail: "Переяславль-Залесский завещан Ивану Даниловичу / Московскому дому", theme: "moscow" },
     { year: "1303–1325 гг.", sortYear: 1303, event: "Княжение Юрия Даниловича", detail: "Борьба Москвы с Тверью за великое владимирское княжение", theme: "moscow" },
-    { year: "1303 г.", sortYear: 1303.1, event: "Присоединение Можайска", detail: "Можайск присоединён к Московскому княжеству", theme: "moscow" },
+    { year: "1303 г.", sortYear: 1303.1, event: "Присоединение Можайска к Московскому княжеству", detail: "Юрий Данилович присоединил Можайск — Москва контролирует всё течение Москвы-реки", theme: "moscow" },
     { year: "1325–1340 гг.", sortYear: 1325, event: "Правление Ивана Калиты", detail: "«Собиратель земель русских», укрепление Москвы, сбор дани для Орды", theme: "moscow" },
     { year: "1327 г.", sortYear: 1327, event: "Антиордынское восстание в Твери", detail: "Тверичи убили ордынского баскака Чолхана (Щелкана)", theme: "moscow" },
     { year: "1328 г.", sortYear: 1328, event: "Перенос митрополичьей кафедры в Москву", detail: "Митрополит Феогност перенёс резиденцию из Владимира в Москву", theme: "moscow" },
@@ -4242,9 +4771,9 @@ const DATA_DATES = {
     { year: "1533–1538 гг.", sortYear: 1533.0, event: "Регентство Елены Глинской", detail: "", theme: "gov" },
     { year: "1538–1547 гг.", sortYear: 1538.0, event: "Период боярского правления", detail: "", theme: "gov" },
     { year: "1547 г.", sortYear: 1547.0, event: "Венчание Ивана IV на царство, Московское восстание", detail: "", theme: "mil" },
-    { year: "1549 г.", sortYear: 1549.0, event: "Созыв первого Земского собора (Собор примирения), начало реформ Ивана IV и Избранной рады", detail: "", theme: "cult" },
+    { year: "1549 г.", sortYear: 1549.0, event: "Созыв первого Земского собора (Собор примирения), начало реформ Ивана IV и Избранной рады", detail: "", theme: "cult" },
     { year: "1550 г.", sortYear: 1550.0, event: "Принятие Судебника Ивана IV", detail: "", theme: "gov" },
-    { year: "1550 г.", sortYear: 1550.0, event: "Запрет местнических споров во время войны", detail: "", theme: "gov" },
+    { year: "1550 г.", sortYear: 1550.0, event: "Запрет местнических споров во время войны", detail: "", theme: "gov" },
     { year: "1550 г.", sortYear: 1550.0, event: "Создание первых стрелецких полков в Москве", detail: "", theme: "mil" },
     { year: "1552 г.", sortYear: 1552.0, event: "Взятие Казани Московским царством", detail: "", theme: "mil" },
     { year: "1556 г.", sortYear: 1556.0, event: "Присоединение к России Астраханского ханства", detail: "", theme: "gov" },
@@ -4259,34 +4788,34 @@ const DATA_DATES = {
     { year: "1581 г.", sortYear: 1581.0, event: "Указ о заповедных летах", detail: "", theme: "gov" },
     { year: "1581–1582 гг.", sortYear: 1581.0, event: "Осада Пскова Стефаном Баторием", detail: "", theme: "mil" },
     { year: "1581–1585 гг.", sortYear: 1581.0, event: "Поход Ермака в Сибирь", detail: "", theme: "mil" },
-    { year: "1582 г.", sortYear: 1582.0, event: "Подписание Ям-Запольского", detail: "", theme: "gov" },
-    { year: "1583 г.", sortYear: 1583.0, event: "Подписание Плюсского перемирия со Швециеи", detail: "", theme: "mil" },
-    { year: "1584–1598 гг.", sortYear: 1584.0, event: "Царствование Фёдора Иоанновича", detail: "", theme: "gov" },
+    { year: "1582 г.", sortYear: 1582.0, event: "Подписание Ям-Запольского перемирия с Речью Посполитой", detail: "Завершение войны со Стефаном Баторием на завершающем этапе Ливонской войны", theme: "gov" },
+    { year: "1583 г.", sortYear: 1583.0, event: "Подписание Плюсского перемирия со Швецией", detail: "Потеря Россией Ивангорода, Яма, Копорья и Корелы по итогам Ливонской войны", theme: "mil" },
+    { year: "1584–1598 гг.", sortYear: 1584.0, event: "Царствование Фёдора Иоанновича", detail: "", theme: "gov" },
     { year: "1589 г.", sortYear: 1589.0, event: "Учреждение патриаршества в России", detail: "", theme: "gov" },
     { year: "1591 г.", sortYear: 1591.0, event: "Гибель царевича Дмитрия в Угличе", detail: "", theme: "gov" },
-    { year: "1595 г.", sortYear: 1595.0, event: "Тявзинский мирный договор со Швециеи", detail: "", theme: "gov" },
+    { year: "1595 г.", sortYear: 1595.0, event: "Тявзинский мирный договор со Швецией", detail: "Возвращение России Ивангорода, Яма, Копорья и Корелы после русско-шведской войны 1590–1595 гг.", theme: "gov" },
     { year: "1597 г.", sortYear: 1597.0, event: "Указ об урочных летах", detail: "", theme: "gov" },
     { year: "1598–1605 гг.", sortYear: 1598.0, event: "Царствование Бориса Годунова", detail: "", theme: "gov" },
-    { year: "1601–1603 гг.", sortYear: 1601.0, event: "Массовый голод", detail: "", theme: "gov" },
+    { year: "1601–1603 гг.", sortYear: 1601.0, event: "Великий голод в России (при Борисе Годунове)", detail: "Неурожайные годы, ставшие одной из предпосылок Смутного времени", theme: "soc" },
     { year: "1603 г.", sortYear: 1603.0, event: "Восстание Хлопка Косолапа", detail: "", theme: "mil" },
     { year: "1604 г.", sortYear: 1604.0, event: "Вторжение Лжедмитрия I в Россию", detail: "", theme: "gov" },
     { year: "1604–1618 гг.", sortYear: 1604.0, event: "Смута в России", detail: "", theme: "gov" },
     { year: "1605–1606 гг.", sortYear: 1605.0, event: "Царствование Лжедмитрия I", detail: "", theme: "gov" },
-    { year: "1606–1610 гг.", sortYear: 1606.0, event: "Правление Василия Шуйского", detail: "", theme: "gov" },
+    { year: "1606–1610 гг.", sortYear: 1606.0, event: "Правление Василия Шуйского", detail: "", theme: "gov" },
     { year: "1606–1607 гг.", sortYear: 1606.0, event: "Восстание Ивана Болотникова", detail: "", theme: "mil" },
     { year: "1608–1610 гг.", sortYear: 1608.0, event: "Существование «тушинского лагеря» (Лжедмитрий II)", detail: "", theme: "gov" },
-    { year: "1609 г.", sortYear: 1609.0, event: "Вторжение польских войск, начало осады Смоленска", detail: "", theme: "mil" },
+    { year: "1609 г.", sortYear: 1609.0, event: "Вторжение польских войск, начало осады Смоленска", detail: "", theme: "mil" },
     { year: "1610–1612 гг.", sortYear: 1610.0, event: "Правление Семибоярщины", detail: "", theme: "gov" },
     { year: "1611 г.", sortYear: 1611.0, event: "Формирование Первого ополчения", detail: "", theme: "gov" },
     { year: "1611–1612 гг.", sortYear: 1611.0, event: "Деятельность Второго ополчения", detail: "", theme: "gov" },
     { year: "1612 г.", sortYear: 1612.0, event: "Изгнание поляков из Москвы", detail: "", theme: "gov" },
-    { year: "1613 г.", sortYear: 1613.0, event: "Земский собор", detail: "Избрание Михаила Романова на царство", theme: "cult" },
+    { year: "1613 г.", sortYear: 1613.0, event: "Земский собор (избрание Михаила Романова на царство)", detail: "Начало правления династии Романовых в России", theme: "gov" },
     { year: "1613–1645 гг.", sortYear: 1613.0, event: "Царствование Михаила Романова", detail: "", theme: "gov" },
-    { year: "1617 г.", sortYear: 1617.0, event: "Столбовский мир со Швецией", detail: "", theme: "gov" },
+    { year: "1617 г.", sortYear: 1617.0, event: "Столбовский мир со Швецией", detail: "", theme: "gov" },
     { year: "1618 г.", sortYear: 1618.0, event: "Деулинское перемирие с Речью Посполитой", detail: "Перемирие на 14,5 лет, уступка Смоленских и Черниговских земель", theme: "mil" },
     { year: "1632 г.", sortYear: 1632.0, event: "Создание Тульской железоделательной мануфактуры Виниусом", detail: "", theme: "econ" },
-    { year: "1632–1634 гг.", sortYear: 1632.0, event: "Смоленская война", detail: "", theme: "gov" },
-    { year: "1634 г.", sortYear: 1634.0, event: "Поляновский мир с Речью Посполитой", detail: "", theme: "mil" },
+    { year: "1632–1634 гг.", sortYear: 1632.0, event: "Смоленская война", detail: "", theme: "gov" },
+    { year: "1634 г.", sortYear: 1634.0, event: "Поляновский мир с Речью Посполитой", detail: "", theme: "mil" },
     { year: "1637–1642 гг.", sortYear: 1637.0, event: "Азовское сидение казаков", detail: "", theme: "gov" },
     { year: "1645–1676 гг.", sortYear: 1645.0, event: "Правление Алексея Михайловича", detail: "", theme: "gov" },
     { year: "1648 г.", sortYear: 1648.0, event: "Соляной бунт", detail: "", theme: "mil" },
@@ -4296,8 +4825,8 @@ const DATA_DATES = {
     { year: "1653 г.", sortYear: 1653.0, event: "Торговый устав", detail: "", theme: "gov" },
     { year: "1653 г.", sortYear: 1653.0, event: "Начало церковной реформы патриарха Никона", detail: "", theme: "cult" },
     { year: "1654 г.", sortYear: 1654.0, event: "Созыв Переяславской рады", detail: "", theme: "gov" },
-    { year: "1654–1667 гг.", sortYear: 1654.0, event: "Русско-польская война", detail: "", theme: "mil" },
-    { year: "1656–1661 гг.", sortYear: 1656.0, event: "Русско-шведская война", detail: "", theme: "mil" },
+    { year: "1654–1667 гг.", sortYear: 1654.0, event: "Русско-польская война за Левобережную Украину и Смоленск (Андрусовское перемирие)", detail: "Война России с Речью Посполитой при Алексее Михайловиче", theme: "mil" },
+    { year: "1656–1661 гг.", sortYear: 1656.0, event: "Русско-шведская война при Алексее Михайловиче (Кардисский мир)", detail: "Борьба за выход к Балтийскому морю", theme: "mil" },
     { year: "1661 г.", sortYear: 1661.0, event: "Кардисский мир", detail: "", theme: "gov" },
     { year: "1662 г.", sortYear: 1662.0, event: "Медный бунт", detail: "", theme: "mil" },
     { year: "1666 г", sortYear: 1666.0, event: "Восстание Василия Уса", detail: "", theme: "mil" },
@@ -4328,12 +4857,12 @@ const DATA_DATES = {
   empire: [
     { year: "1696 г.", sortYear: 1696.0, event: "Второй Азовский поход", detail: "", theme: "mil" },
     { year: "1697–1698 гг.", sortYear: 1697.0, event: "Великое посольство Петра I", detail: "", theme: "gov" },
-    { year: "1698 г.", sortYear: 1698.0, event: "Стрелецкий бунт", detail: "", theme: "mil" },
+    { year: "1698 г.", sortYear: 1698.0, event: "Стрелецкий бунт в Москве (при Петре I)", detail: "Восстание стрелецких полков во время Великого посольства, подавление и розыск", theme: "mil" },
     { year: "1699 г.", sortYear: 1699.0, event: "Фактические упразднение Боярской думы", detail: "", theme: "gov" },
     { year: "1699–1704 гг.", sortYear: 1699.0, event: "Введение рекрутской повинности", detail: "", theme: "soc" },
     { year: "1699 г.", sortYear: 1699.0, event: "Заключение Северного союза", detail: "", theme: "gov" },
     { year: "1700 г.", sortYear: 1700.0, event: "Указ о введении нового летоисчисления", detail: "", theme: "cult" },
-    { year: "1700 г.", sortYear: 1700.0, event: "Константинопольский договор с Турцией", detail: "", theme: "gov" },
+    { year: "1700 г.", sortYear: 1700.0, event: "Константинопольский мирный договор с Турцией (закрепление Азова за Россией)", detail: "Итог Азовских походов Петра I, позволивший начать Северную войну", theme: "gov" },
     { year: "1700–1721 гг.", sortYear: 1700.0, event: "Северная война", detail: "", theme: "mil" },
     { year: "1700 г.", sortYear: 1700.0, event: "«Конфуз» под Нарвой", detail: "", theme: "gov" },
     { year: "1701 г.", sortYear: 1701.0, event: "Указ о пожизненной службе дворян", detail: "", theme: "soc" },
@@ -4367,14 +4896,14 @@ const DATA_DATES = {
     { year: "1721 г.", sortYear: 1721.0, event: "Учреждение должности генерал-прокурора", detail: "", theme: "gov" },
     { year: "1721 г.", sortYear: 1721.0, event: "Сенат преподнес Петру I титул императора", detail: "", theme: "gov" },
     { year: "1721 г.", sortYear: 1721.0, event: "Ништадтский мир", detail: "", theme: "gov" },
-    { year: "1722 г.", sortYear: 1722.0, event: "Указ о престолонаследии", detail: "", theme: "gov" },
+    { year: "1722 г.", sortYear: 1722.0, event: "Указ Петра I о престолонаследии (право монарха назначать наследника)", detail: "Отмена традиционного порядка передачи престола старшему сыну", theme: "gov" },
     { year: "1722 г.", sortYear: 1722.0, event: "Табель о рангах", detail: "", theme: "gov" },
     { year: "1722 г.", sortYear: 1722.0, event: "Учреждение должности обер-прокурора Святейшего Синода", detail: "", theme: "gov" },
     { year: "1722–1723 гг.", sortYear: 1722.0, event: "Каспийский поход Петра I", detail: "", theme: "mil" },
     { year: "1723 г.", sortYear: 1723.0, event: "Петербургский договор с Персией", detail: "", theme: "gov" },
     { year: "1724 г.", sortYear: 1724.0, event: "Введение подушной подати", detail: "", theme: "econ" },
     { year: "1724 г.", sortYear: 1724.0, event: "Протекционистский таможенный тариф", detail: "", theme: "econ" },
-    { year: "1724 г.", sortYear: 1724.0, event: "Константинопольский договор с Турцией", detail: "", theme: "gov" },
+    { year: "1724 г.", sortYear: 1724.0, event: "Константинопольский договор с Турцией (разграничение владений в Закавказье и Персии)", detail: "Признание Турцией прикаспийских приобретений России после Персидского похода Петра I", theme: "gov" },
     { year: "1725–1762 гг.", sortYear: 1725.0, event: "Эпоха Дворцовых переворотов", detail: "", theme: "gov" },
     { year: "1725–1727 гг.", sortYear: 1725.0, event: "Правление Екатерины I", detail: "", theme: "gov" },
     { year: "1725 г.", sortYear: 1725.0, event: "Открытие Академии наук", detail: "", theme: "cult" },
@@ -4388,14 +4917,14 @@ const DATA_DATES = {
     { year: "1731 г.", sortYear: 1731.0, event: "Учреждение Канцелярии Тайных розыскных дел", detail: "", theme: "gov" },
     { year: "1731 г.", sortYear: 1731.0, event: "Присоединение Младшего Жуза", detail: "", theme: "gov" },
     { year: "1733–1735 гг.", sortYear: 1733.0, event: "Война за польское наследство", detail: "", theme: "mil" },
-    { year: "1735–1739 гг.", sortYear: 1735.0, event: "Русско-турецкая война", detail: "", theme: "mil" },
-    { year: "1736 г.", sortYear: 1736.0, event: "Манифест об ограничении обязательной службы дворян 25 года ми", detail: "", theme: "soc" },
+    { year: "1735–1739 гг.", sortYear: 1735.0, event: "Русско-турецкая война при Анне Иоанновне (Белградский мир)", detail: "Походы Б. Х. Миниха в Крым и Молдавию, взятие Очакова и Хотина", theme: "mil" },
+    { year: "1736 г.", sortYear: 1736.0, event: "Манифест об ограничении обязательной службы дворян 25 годами", detail: "Указ Анны Иоанновны, сокративший пожизненную дворянскую службу", theme: "soc" },
     { year: "1736 г.", sortYear: 1736.0, event: "Указ о «вечноотданных»", detail: "", theme: "gov" },
     { year: "1739 г.", sortYear: 1739.0, event: "Белградский мир с Турцией", detail: "", theme: "mil" },
     { year: "1739 г.", sortYear: 1739.0, event: "Битва под Ставучанами, взятие Хотина", detail: "", theme: "mil" },
     { year: "1740–1741 гг.", sortYear: 1740.0, event: "Правление Ивана VI Антоновича", detail: "", theme: "gov" },
     { year: "1741–1761 гг.", sortYear: 1741.0, event: "Правление Елизаветы Петровны", detail: "", theme: "gov" },
-    { year: "1741–1743 гг.", sortYear: 1741.0, event: "Русско-шведская война", detail: "", theme: "mil" },
+    { year: "1741–1743 гг.", sortYear: 1741.0, event: "Русско-шведская война при Елизавете Петровне (Абоский мир)", detail: "Попытка Швеции пересмотреть условия Ништадтского мира, победа России", theme: "mil" },
     { year: "1743 г.", sortYear: 1743.0, event: "Абоский мир", detail: "", theme: "gov" },
     { year: "1743 г.", sortYear: 1743.0, event: "Присоединение Среднего Жуза", detail: "", theme: "gov" },
     { year: "1750 г.", sortYear: 1750.0, event: "Восстановлено гетманство на Украине", detail: "", theme: "gov" },
@@ -4418,11 +4947,11 @@ const DATA_DATES = {
     { year: "1766, 1782, 1796 гг.", sortYear: 1766.0, event: "Протекционистские Таможенные тарифы", detail: "", theme: "econ" },
     { year: "1767 г.", sortYear: 1767.0, event: "Запрещение крепостным жаловаться на помещиков", detail: "", theme: "soc" },
     { year: "1767–1768 гг.", sortYear: 1767.0, event: "Деятельность Уложенной комиссии", detail: "", theme: "gov" },
-    { year: "1768–1774 гг.", sortYear: 1768.0, event: "Русско-турецкая война", detail: "", theme: "mil" },
+    { year: "1768–1774 гг.", sortYear: 1768.0, event: "Первая русско-турецкая война при Екатерине II (Кючук-Кайнарджийский мир)", detail: "Победы при Ларге, Кагуле и в Чесменской бухте, выход России к Чёрному морю", theme: "mil" },
     { year: "1769 г.", sortYear: 1769.0, event: "Введение ассигнаций", detail: "", theme: "gov" },
     { year: "1770 г.", sortYear: 1770.0, event: "Чесменский бой", detail: "", theme: "mil" },
     { year: "1770 г.", sortYear: 1770.0, event: "Битва при Кагуле", detail: "", theme: "mil" },
-    { year: "1772, 1793, 1795 гг.", sortYear: 1772.0, event: "Разделы Речи Посполитой", detail: "", theme: "gov" },
+    { year: "1772, 1793, 1795 гг.", sortYear: 1772.0, event: "Три раздела Речи Посполитой (при Екатерине II)", detail: "Присоединение к Российской империи Правобережной Украины, Белоруссии, Литвы и Курляндии", theme: "gov" },
     { year: "1773–1775 гг.", sortYear: 1773.0, event: "Восстание Емельяна Пугачева", detail: "", theme: "mil" },
     { year: "1774 г.", sortYear: 1774.0, event: "Указ Пугачева о «даровании воли крепостным»", detail: "", theme: "mil" },
     { year: "1774 г.", sortYear: 1774.0, event: "Сражение при Козлудже", detail: "", theme: "mil" },
@@ -4438,8 +4967,8 @@ const DATA_DATES = {
     { year: "1785 г.", sortYear: 1785.0, event: "Издание «Жалованной грамоты дворянству»", detail: "Закрепление сословных прав и привилегий дворянства", theme: "soc" },
     { year: "1785 г.", sortYear: 1785.0, event: "Издание «Жалованной грамоты городам»", detail: "Организация городского самоуправления и сословий", theme: "soc" },
     { year: "1786 г.", sortYear: 1786.0, event: "Учреждение Государственного ассигнационного банка", detail: "", theme: "econ" },
-    { year: "1787–1791 гг.", sortYear: 1787.0, event: "Русско-турецкая война", detail: "", theme: "mil" },
-    { year: "1788–1790 гг.", sortYear: 1788.0, event: "Русско-шведская война", detail: "", theme: "mil" },
+    { year: "1787–1791 гг.", sortYear: 1787.0, event: "Вторая русско-турецкая война при Екатерине II (Ясский мир)", detail: "Победы А. В. Суворова (Фокшаны, Рымник, Измаил) и Ф. Ф. Ушакова", theme: "mil" },
+    { year: "1788–1790 гг.", sortYear: 1788.0, event: "Русско-шведская война при Екатерине II (Верельский мир)", detail: "Сохранение довоенных границ на Балтике", theme: "mil" },
     { year: "1789 г.", sortYear: 1789.0, event: "Битва при Фокшанах", detail: "", theme: "mil" },
     { year: "1789 г.", sortYear: 1789.0, event: "Сражение на реке Рымник", detail: "", theme: "mil" },
     { year: "1790 г.", sortYear: 1790.0, event: "Сражение у о-ва Тендра", detail: "", theme: "mil" },
@@ -4449,10 +4978,10 @@ const DATA_DATES = {
     { year: "1791 г.", sortYear: 1791.0, event: "Ясский мирный договор", detail: "", theme: "mil" },
     { year: "1794 г.", sortYear: 1794.0, event: "Восстание Т. Костюшко в Речи Посполитой", detail: "", theme: "mil" },
     { year: "1796–1801 гг.", sortYear: 1796.0, event: "Правление Павла I", detail: "", theme: "gov" },
-    { year: "1797 г.", sortYear: 1797.0, event: "Указ о престолонаследии", detail: "", theme: "gov" },
+    { year: "1797 г.", sortYear: 1797.0, event: "Акт Павла I о престолонаследии (переход престола строго по мужской линии)", detail: "Отмена петровского указа 1722 г., установление чёткого династического порядка", theme: "gov" },
     { year: "1797 г.", sortYear: 1797.0, event: "Указ о трехдневной барщине", detail: "", theme: "soc" },
     { year: "1798–1802 гг.", sortYear: 1798.0, event: "II антифранцузская коалиция", detail: "", theme: "gov" },
-    { year: "1798–1800 гг.", sortYear: 1798.0, event: "Средиземноморский поход Ф.Ф. Ушакова", detail: "", theme: "mil" },
+    { year: "1798–1800 гг.", sortYear: 1798.0, event: "Средиземноморский поход Ф.Ф. Ушакова", detail: "", theme: "mil" },
     { year: "1799 г.", sortYear: 1799.0, event: "Взятие русскими войсками крепости Корфу", detail: "", theme: "mil" },
     { year: "1799 г.", sortYear: 1799.0, event: "Учреждение Российско-Американской компании на Аляске", detail: "", theme: "gov" },
     { year: "1799 г.", sortYear: 1799.0, event: "Итальянский и Швейцарский поход А.В. Суворова", detail: "", theme: "mil" },
@@ -4460,8 +4989,8 @@ const DATA_DATES = {
     { year: "1801 г.", sortYear: 1801.0, event: "Убийство Павла I", detail: "", theme: "mil" },
     { year: "1802 г.", sortYear: 1802.0, event: "Учреждение министерств", detail: "", theme: "gov" },
     { year: "1803 г.", sortYear: 1803.0, event: "Указ о «вольных хлебопашцах»", detail: "", theme: "gov" },
-    { year: "1804 г.", sortYear: 1804.0, event: "Цензурный устав", detail: "", theme: "cult" },
-    { year: "1804 г.", sortYear: 1804.0, event: "Университетский устав", detail: "", theme: "cult" },
+    { year: "1804 г.", sortYear: 1804.0, event: "Первый (либеральный) Цензурный устав Александра I", detail: "Самый мягкий цензурный устав в истории Российской империи", theme: "cult" },
+    { year: "1804 г.", sortYear: 1804.0, event: "Либеральный Университетский устав Александра I (автономия университетов)", detail: "Предоставление широкой автономии университетам и выборности ректоров", theme: "cult" },
     { year: "1804–1813 гг.", sortYear: 1804.0, event: "Русско-иранская война, Гюлистанский мир", detail: "", theme: "mil" },
     { year: "1805–1807 гг.", sortYear: 1805.0, event: "Война с Наполеоном в составе III и IV антифранцузских коалиций", detail: "", theme: "mil" },
     { year: "1805 г.", sortYear: 1805.0, event: "Сражение под Аустерлицем", detail: "", theme: "mil" },
@@ -4512,7 +5041,7 @@ const DATA_DATES = {
     { year: "1827 г.", sortYear: 1827.0, event: "Наваринское сражение", detail: "", theme: "mil" },
     { year: "1828–1829 гг.", sortYear: 1828.0, event: "Русско-турецкая война (Адрианопольский мирный договор)", detail: "", theme: "mil" },
     { year: "1830 г.", sortYear: 1830.0, event: "Обретение независимости Грецией", detail: "", theme: "gov" },
-    { year: "1830–1831 гг.", sortYear: 1830.0, event: "Польское восстание", detail: "", theme: "mil" },
+    { year: "1830–1831 гг.", sortYear: 1830.0, event: "Польское восстание при Николае I (отмена Конституции Царства Польского)", detail: "Подавление восстания И. Ф. Паскевичем и замена конституции Органическим статутом", theme: "mil" },
     { year: "Конец 1830-х гг.", sortYear: 1830.11, event: "Появление спора славянофилов и западников", detail: "", theme: "gov" },
     { year: "1831–1839 гг.", sortYear: 1831.0, event: "Кружок Н.В. Станкевича", detail: "", theme: "gov" },
     { year: "1832 г.", sortYear: 1832.0, event: "Издание «Свода законов Российской империи» (М.М. Сперанский)", detail: "", theme: "gov" },
@@ -4522,7 +5051,7 @@ const DATA_DATES = {
     { year: "1834 г.", sortYear: 1834.0, event: "Паровоз отца и сына Черепановых", detail: "", theme: "gov" },
     { year: "1836 г.", sortYear: 1836.0, event: "«Философическое письмо» П. Чаадаева", detail: "", theme: "gov" },
     { year: "1837 г.", sortYear: 1837.0, event: "Строительство Царскосельской железной дороги", detail: "", theme: "econ" },
-    { year: "1837–1841 гг.", sortYear: 1837.0, event: "Реформа государственных крестьян ( П.Д. Киселев)", detail: "", theme: "soc" },
+    { year: "1837–1841 гг.", sortYear: 1837.0, event: "Реформа государственных крестьян (П. Д. Киселёв)", detail: "Учреждение Министерства государственных имуществ, открытие школ и больниц в казённой деревне", theme: "soc" },
     { year: "1839–1843 гг.", sortYear: 1839.0, event: "Финансовая реформа Е.Ф. Канкрина", detail: "", theme: "gov" },
     { year: "Конец 1840-х гг.", sortYear: 1840.11, event: "Теория «крестьянского социализма» А.И. Герцена", detail: "", theme: "soc" },
     { year: "1841 г.", sortYear: 1841.0, event: "Лондонская конвенция о черноморских проливах", detail: "", theme: "gov" },
@@ -4545,22 +5074,22 @@ const DATA_DATES = {
     { year: "1858 г.", sortYear: 1858.0, event: "Подписание Айгунского договора с Китаем (Н.Н. Муравьев)", detail: "", theme: "gov" },
     { year: "1860 г.", sortYear: 1860.0, event: "Подписание Пекинского договора с Китаем (Н.П. Игнатьев)", detail: "", theme: "gov" },
     { year: "1861 г.", sortYear: 1861.0, event: "Реформа крестьянского самоуправления", detail: "", theme: "soc" },
-    { year: "1861–1874 гг.", sortYear: 1861.0, event: "Военные реформы", detail: "", theme: "gov" },
+    { year: "1861–1874 гг.", sortYear: 1861.0, event: "Военные реформы Д. А. Милютина (при Александре II)", detail: "Перевооружение армии, создание военных округов и введение всесословной воинской повинности", theme: "mil" },
     { year: "1861–1864 гг.", sortYear: 1861.0, event: "Деятельность первой «Земли и воли»", detail: "", theme: "gov" },
     { year: "19 февраля 1861 г.", sortYear: 1861.0249, event: "Отмена крепостного права", detail: "", theme: "soc" },
     { year: "Апрель 1861 г.", sortYear: 1861.04, event: "Восстание в селе Бездна и Кандеевка", detail: "", theme: "mil" },
-    { year: "1863–1864 гг.", sortYear: 1863.0, event: "Польское восстание", detail: "", theme: "mil" },
+    { year: "1863–1864 гг.", sortYear: 1863.0, event: "Польское восстание при Александре II", detail: "Вооружённое выступление в Царстве Польском, Литве и Белоруссии, подавленное М. Н. Муравьёвым", theme: "mil" },
     { year: "1863 г.", sortYear: 1863.0, event: "Публикация романа «Что делать?» Н.Г. Чернышевского", detail: "", theme: "gov" },
     { year: "1863–1866 гг.", sortYear: 1863.0, event: "Кружок Н.А. Ишутина", detail: "", theme: "gov" },
     { year: "1864 г.", sortYear: 1864.0, event: "Земская реформа и судебная реформа", detail: "", theme: "gov" },
     { year: "1864–1881 гг.", sortYear: 1864.0, event: "Присоединение Средней Азии", detail: "", theme: "gov" },
-    { year: "1865 г.", sortYear: 1865.0, event: "Цензурная реформа", detail: "", theme: "cult" },
+    { year: "1865 г.", sortYear: 1865.0, event: "Цензурная реформа Александра II («Временные правила» о печати)", detail: "Смягчение предварительной цензуры для книг и столичной периодики", theme: "cult" },
     { year: "1865 г.", sortYear: 1865.0, event: "Взятие Ташкента Черняевым", detail: "", theme: "mil" },
     { year: "1866 г.", sortYear: 1866.0, event: "Покушение Каракозова на Александра II", detail: "", theme: "mil" },
     { year: "1867 г.", sortYear: 1867.0, event: "Продажа Аляски", detail: "", theme: "gov" },
     { year: "1867 г.", sortYear: 1867.0, event: "Покушение Березовского на Александра II", detail: "", theme: "mil" },
     { year: "1869–1871 гг.", sortYear: 1869.0, event: "«Народная расправа» Нечаева", detail: "", theme: "gov" },
-    { year: "1870 г.", sortYear: 1870.0, event: "Городская реформа", detail: "", theme: "gov" },
+    { year: "1870 г.", sortYear: 1870.0, event: "Городская реформа Александра II (создание бессословных городских дум и управ)", detail: "Введение всесословного городского самоуправления на основе имущественного ценза", theme: "gov" },
     { year: "1870 г.", sortYear: 1870.0, event: "Циркуляр Горчакова об односторонней отмене Россией статьи Парижского мира", detail: "", theme: "gov" },
     { year: "1870-е гг.", sortYear: 1870.0, event: "Создание первых рабочих организаций (Южнорусский союз рабочих, Северно-русский союз рабочих)", detail: "", theme: "soc" },
     { year: "1871 г.", sortYear: 1871.0, event: "Лондонская конференция (отмена нейтрализации Черного моря)", detail: "", theme: "gov" },
@@ -4588,7 +5117,7 @@ const DATA_DATES = {
     { year: "1882 г.", sortYear: 1882.0, event: "Учреждение Крестьянского банка", detail: "", theme: "soc" },
     { year: "1882 г.", sortYear: 1882.0, event: "Начало формирования рабочего законодательства", detail: "", theme: "soc" },
     { year: "1883 г.", sortYear: 1883.0, event: "В Женеве основана группа «Освобождение труда» лидерами организации «Черный передел»", detail: "", theme: "mil" },
-    { year: "1884 г.", sortYear: 1884.0, event: "Университетский устав", detail: "", theme: "cult" },
+    { year: "1884 г.", sortYear: 1884.0, event: "Контрреформенный Университетский устав Александра III (ликвидация автономии)", detail: "Отмена выборности ректоров и университетского суда, усиление государственного надзора", theme: "cult" },
     { year: "1885 г.", sortYear: 1885.0, event: "Морозовская стачка", detail: "", theme: "soc" },
     { year: "1885 г.", sortYear: 1885.0, event: "Учреждение Дворянского банка", detail: "", theme: "soc" },
     { year: "1885 г.", sortYear: 1885.0, event: "Российско-британский конфликт в Средней Азии", detail: "", theme: "gov" },
@@ -4698,7 +5227,7 @@ const DATA_DATES = {
   soviet: [
     { year: "12 октября 1917 г.", sortYear: 1917.1031, event: "Создание Военного Революционного Комитета", detail: "", theme: "gov" },
     { year: "25 октября 1917 г.", sortYear: 1917.1065, event: "Начало Октябрьского переворота", detail: "", theme: "gov" },
-    { year: "25 октября 1917 г.", sortYear: 1917.1065, event: "Штурм Зимнего дворца, начало II Всероссийский съезда Советов рабочих и солдатских депутатов", detail: "", theme: "mil" },
+    { year: "25 октября 1917 г.", sortYear: 1917.1065, event: "Штурм Зимнего дворца, открытие II Всероссийского съезда Советов рабочих и солдатских депутатов", detail: "", theme: "mil" },
     { year: "26 октября 1917 г.", sortYear: 1917.1067, event: "Декрет о земле и о мире", detail: "", theme: "gov" },
     { year: "ноябрь 1917 г.", sortYear: 1917.11, event: "Принятие Декларации прав народов России", detail: "", theme: "gov" },
     { year: "декабрь 1917 г.", sortYear: 1917.12, event: "Создание Высшего совета народного хозяйства (ВСНХ)", detail: "", theme: "gov" },
@@ -4742,7 +5271,7 @@ const DATA_DATES = {
     { year: "1929 г.", sortYear: 1929.0, event: "Начало сплошной коллективизации", detail: "", theme: "econ" },
     { year: "1929 г.", sortYear: 1929.0, event: "Восстановление отношений с Англией", detail: "", theme: "gov" },
     { year: "1929 г.", sortYear: 1929.0, event: "Конфликт на КВЖД", detail: "", theme: "gov" },
-    { year: "1929 г.", sortYear: 1929.0, event: "Создание MTC", detail: "", theme: "gov" },
+    { year: "1929 г.", sortYear: 1929.0, event: "Создание первых МТС (машинно-тракторных станций)", detail: "Государственные предприятия для технического обслуживания колхозов", theme: "econ" },
     { year: "апрель 1929 г.", sortYear: 1929.04, event: "Постановление «О религиозных объединениях»", detail: "", theme: "gov" },
     { year: "3 ноября 1929 г.", sortYear: 1929.1108, event: "Статья Сталина «Год великого перелома»", detail: "", theme: "gov" },
     { year: "1930 г.", sortYear: 1930.0, event: "Ликвидация безработицы", detail: "", theme: "gov" },
@@ -4845,7 +5374,7 @@ const DATA_DATES = {
     { year: "25 сентября 1943 г.", sortYear: 1943.0965, event: "Освобождение Смоленска", detail: "", theme: "mil" },
     { year: "19–30 октября 1943 г.", sortYear: 1943.1049, event: "Московская конференция", detail: "", theme: "gov" },
     { year: "6 ноября 1943 г.", sortYear: 1943.1115, event: "Освобождение Киева", detail: "", theme: "mil" },
-    { year: "28 ноября — 1 декабря 1943 г.", sortYear: 1943.1172, event: "Тегеранская конференция.", detail: "", theme: "mil" },
+    { year: "28 ноября — 1 декабря 1943 г.", sortYear: 1943.1172, event: "Тегеранская конференция лидеров «Большой тройки» (СССР, США, Великобритания)", detail: "Первая встреча Сталина, Рузвельта и Черчилля; решение об открытии второго фронта", theme: "for" },
     { year: "14 января — 1 марта 1944 г.", sortYear: 1944.0136, event: "Ленинградско-Новгородская операция. Полное снятие блокады Ленинграда (27 января)", detail: "", theme: "mil" },
     { year: "24 января — 17 февраля 1944 г.", sortYear: 1944.0162, event: "Корсунь-Шевченковская операция", detail: "", theme: "mil" },
     { year: "29 октября 1944–13 февраля 1945 гг.", sortYear: 1944.0275, event: "Будапештская операция. Разгром немецких войск в Венгрии и вывод ее из войны", detail: "", theme: "mil" },
@@ -4880,14 +5409,14 @@ const DATA_DATES = {
     { year: "20 ноября 1945–1 октября 1946 гг.", sortYear: 1945.1052, event: "Нюрнбергский процесс", detail: "", theme: "gov" },
     { year: "1946 г.", sortYear: 1946.0, event: "Переименование наркоматов в министерства, а Совнаркома СССР в Совет Министров", detail: "", theme: "gov" },
     { year: "1946–1950 г.", sortYear: 1946.0, event: "Четвертая пятилетка — план «восстановления и развития народного хозяйства»", detail: "", theme: "econ" },
-    { year: "1946 г.", sortYear: 1946.0, event: "Постановление ЦК ВКП (6) «О журналах «Звезда« и «Ленинград«»»", detail: "", theme: "cult" },
+    { year: "1946 г.", sortYear: 1946.0, event: "Постановление ЦК ВКП(б) «О журналах „Звезда“ и „Ленинград“»", detail: "Идеологическая кампания А. А. Жданова, травля М. М. Зощенко и А. А. Ахматовой", theme: "cult" },
     { year: "1946 г.", sortYear: 1946.0, event: "Запрет фильма С. Эйзенштейна «Иван Грозный»", detail: "", theme: "gov" },
     { year: "1946–1948 гг.", sortYear: 1946.0, event: "Советизация стран Восточной Европы, образование соцлагеря", detail: "", theme: "gov" },
     { year: "1946 г.", sortYear: 1946.0, event: "Фултонская речь У. Черчилля. Призыв бороться с советской экспансией в Восточной Европе, начало «Холодной войны»", detail: "", theme: "mil" },
     { year: "1946–1991 гг.", sortYear: 1946.0, event: "«Холодная война»", detail: "", theme: "mil" },
     { year: "1946–1947 гг.", sortYear: 1946.0, event: "Голод в России, на Украине и в Молдавии", detail: "", theme: "gov" },
     { year: "1947 г.", sortYear: 1947.0, event: "Создание Коммунистического информационного бюро (Коминформ)", detail: "", theme: "gov" },
-    { year: "1947 г.", sortYear: 1947.0, event: "Денежная реформа", detail: "", theme: "econ" },
+    { year: "1947 г.", sortYear: 1947.0, event: "Послевоенная денежная реформа и отмена карточной системы", detail: "Денежная реформа конфискационного характера при И. В. Сталине", theme: "econ" },
     { year: "1947 г.", sortYear: 1947.0, event: "Отмена карточной системы", detail: "", theme: "gov" },
     { year: "1948 г.", sortYear: 1948.0, event: "Принятие «Плана Маршалла»", detail: "", theme: "gov" },
     { year: "1948–1953 гг.", sortYear: 1948.0, event: "«Борьба с космополитизмом»", detail: "", theme: "gov" },
@@ -4905,7 +5434,7 @@ const DATA_DATES = {
     { year: "1953 г.", sortYear: 1953.0, event: "«Дело врачей»", detail: "", theme: "gov" },
     { year: "1953 г.", sortYear: 1953.0, event: "Пост Председателя Совета Министров СССР занял Георгий Маленков", detail: "", theme: "gov" },
     { year: "1953 г.", sortYear: 1953.0, event: "Пост Первого секретарь ЦК КПСС занял Никита Хрущёв", detail: "", theme: "gov" },
-    { year: "1953 г.", sortYear: 1953.0, event: "Сельскохозяйственная реформа", detail: "Снижение налогов на колхозы, повышение закупочной цены на продукты", theme: "econ" },
+    { year: "1953 г.", sortYear: 1953.0, event: "Реформа сельского хозяйства (снижение налогов на колхозы, повышение закупочных цен)", detail: "Снижение налогов на колхозы, повышение закупочной цены на продукты (сентябрьский пленум ЦК КПСС)", theme: "econ" },
     { year: "1953 г.", sortYear: 1953.0, event: "Первое испытание водородной бомбы на Семипалатинском полигоне в Казахстане", detail: "", theme: "gov" },
     { year: "5 марта 1953 г.", sortYear: 1953.0313, event: "Смерть Сталина", detail: "", theme: "gov" },
     { year: "июнь-декабрь 1953 г.", sortYear: 1953.06, event: "Отстранение Берии со всех постов, арест и расстрел", detail: "", theme: "gov" },
@@ -4940,7 +5469,7 @@ const DATA_DATES = {
     { year: "1958 г.", sortYear: 1958.0, event: "Никита Хрущев вступил на пост председателя Совета Министров", detail: "", theme: "gov" },
     { year: "1959 г.", sortYear: 1959.0, event: "XXI съезд КПСС", detail: "«победа социализма в СССР, вступления страны в период развернутого строительства коммунистического общества»", theme: "mil" },
     { year: "1959 г.", sortYear: 1959.0, event: "Первый визит советского руководителя (Хрущева) в США", detail: "", theme: "gov" },
-    { year: "1961 г.", sortYear: 1961.0, event: "Денежная реформа", detail: "", theme: "econ" },
+    { year: "1961 г.", sortYear: 1961.0, event: "Денежная реформа Н. С. Хрущёва (деноминация рубля в 10 раз)", detail: "Обмен старых денег на новые в соотношении 10:1", theme: "econ" },
     { year: "1961 г.", sortYear: 1961.0, event: "Первый в мире полет человека в космос Юрий Гагарин на космическом аппарате «Восток»", detail: "", theme: "cult" },
     { year: "1961 г.", sortYear: 1961.0, event: "Встреча в Вене президента США Джона Кеннеди и Никиты Хрущёва", detail: "", theme: "gov" },
     { year: "1961 г.", sortYear: 1961.0, event: "XXII съезд КПСС", detail: "Принятие третьей программы КПСС о построении коммунизма к 1980", theme: "gov" },
@@ -4967,7 +5496,7 @@ const DATA_DATES = {
     { year: "1968 г.", sortYear: 1968.0, event: "«Пражская весна»", detail: "Первый секретарь ЦК Компартии Чехословакии Александр Дубчек взял курс на перестройку, демократизацию и гласность", theme: "gov" },
     { year: "1968 г.", sortYear: 1968.0, event: "Ввод советский войск в Чехословакию", detail: "", theme: "gov" },
     { year: "1968 г.", sortYear: 1968.0, event: "Провозглашение «доктрины Брежнева»", detail: "", theme: "gov" },
-    { year: "1968 г.", sortYear: 1968.0, event: "«демонстрация семерых» — первая в современном CCCP протестная демонстрация", detail: "", theme: "gov" },
+    { year: "1968 г.", sortYear: 1968.0, event: "«Демонстрация семерых» на Красной площади против ввода войск в Чехословакию", detail: "Правозащитная протестная акция диссидентов в Москве 25 августа 1968 г.", theme: "soc" },
     { year: "1969 г.", sortYear: 1969.0, event: "Вооруженный советско-китайский конфликт на о-ве Даманский", detail: "", theme: "gov" },
     { year: "1970 г.", sortYear: 1970.0, event: "Разгром литературного журнала оттепели — «Нового мира»", detail: "", theme: "mil" },
     { year: "1970 г.", sortYear: 1970.0, event: "Установление дипломатический отношений между ФРГ и ГДР. Подписание договора между ФРГ и СССР об отказе от применения силы и о признании послевоенных границ в Европе", detail: "", theme: "gov" },
@@ -5058,12 +5587,12 @@ const DATA_DATES = {
     { year: "1993 г., 12 декабря", sortYear: 1993.1231, event: "Принятие Конституции РФ и выборы в Госдуму", detail: "", theme: "gov" },
     { year: "1994 г., декабрь", sortYear: 1994.12, event: "Начало военного конфликта в Чечне", detail: "", theme: "mil" },
     { year: "1995 г., июнь", sortYear: 1995.06, event: "Нападение чеченских боевиков на г. Буденновск", detail: "", theme: "gov" },
-    { year: "1996 г.", sortYear: 1996.0, event: "Выборы Президента РФ", detail: "", theme: "gov" },
+    { year: "1996 г.", sortYear: 1996.0, event: "Выборы Президента РФ (переизбрание Б. Н. Ельцина во втором туре)", detail: "Победа Б. Н. Ельцина над Г. А. Зюгановым во втором туре президентских выборов", theme: "gov" },
     { year: "1998 г.", sortYear: 1998.0, event: "Вступление РФ в Большую восьмерку", detail: "", theme: "gov" },
     { year: "1998 г., август", sortYear: 1998.08, event: "Дефолт, экономический кризис", detail: "", theme: "econ" },
     { year: "2000 г.", sortYear: 2000.0, event: "Вступление в должность Президента РФ В.В.Путина", detail: "", theme: "gov" },
     { year: "2000 г.", sortYear: 2000.0, event: "Утверждение новой концепции внешней политики РФ", detail: "", theme: "gov" },
-    { year: "2003 г.", sortYear: 2003.0, event: "Выборы в Государственную Думу", detail: "", theme: "gov" },
+    { year: "2003 г.", sortYear: 2003.0, event: "Выборы в Государственную Думу IV созыва (победа «Единой России»)", detail: "Формирование парламентского большинства партии «Единая Россия»", theme: "gov" },
     { year: "2004 г.", sortYear: 2004.0, event: "Избрание В.В. Путина Президентом РФ на второй срок", detail: "", theme: "gov" },
     { year: "2005 г.", sortYear: 2005.0, event: "Закон о выборах в Госдуму по партийным спискам", detail: "", theme: "gov" },
     { year: "2005 г.", sortYear: 2005.0, event: "Закон о новом порядке избрания губернаторов", detail: "", theme: "gov" },
@@ -5085,7 +5614,7 @@ const DATA_DATES = {
     { year: "8 января 2020 г.", sortYear: 2020.0121, event: "Сдача в эксплуатацию трубопровода «Турецкий поток»", detail: "", theme: "gov" },
     { year: "1 июля 2020 г.", sortYear: 2020.0703, event: "Голосование по принятию поправок в Конституцию РФ", detail: "", theme: "gov" },
     { year: "24 февраля 2022 г.", sortYear: 2022.0262, event: "Указ президента РФ В.В. Путина о начале проведения специальной военной операции на Украине", detail: "", theme: "mil" },
-    { year: "30 сентября 2022 г.", sortYear: 2022.0977, event: "Подписание Договор о принятии в состав России ДНР, ЛНР, Запорожской и Херсонской областей.", detail: "", theme: "gov" },
+    { year: "30 сентября 2022 г.", sortYear: 2022.0977, event: "Подписание договоров о принятии в состав России ДНР, ЛНР, Запорожской и Херсонской областей", detail: "", theme: "gov" },
   ],
 };
 
@@ -5171,15 +5700,6 @@ const DATA_TERMS = {
 
   // ── 3. МОСКОВСКОЕ КНЯЖЕСТВО ──
   moscow: [
-    {
-      id: "fig_epiphanius",
-      epoch: "moscow",
-      name: "Епифаний Премудрый",
-      years: "кон. XIV — нач. XV в. (ум. ок. 1420 г.)",
-      role: "Монах Троице-Сергиева монастыря, агиограф и книжник",
-      facts: "Создатель и мастер изысканного экспрессивно-эмоционального литературного стиля «плетения словес». Автор классических житий преподобного Сергия Радонежского и Стефана Пермского, ставших вершиной древнерусской агиографии.",
-      level: "olymp"
-    },
     { term:"Ордынский выход", def:"Дань, регулярно выплачиваемая русским населением Орде в период зависимости в XIII–XV вв.", theme:"econ" },
     { term:"Баскак", def:"Представитель хана Золотой Орды, ведавший сбором дани, учётом населения и контролем над действиями местных властей на Руси в XIII — первой трети XIV в.", theme:"mil" },
     { term:"Ярлык", def:"Грамота, выдававшаяся великим ханом Золотой Орды подвластным русским князьям на великое или удельное княжение", theme:"gov" },
@@ -7418,19 +7938,19 @@ const DATA_FIGURES = {
       role: "Великий князь Киевский, законодатель и просветитель",
       facts: "Создание «Русской Правды» (Древнейшая Правда), окончательный разгром печенегов под Киевом (1036 г.), избрание первого русского митрополита Илариона (1051 г.), расцвет храмового строительства (София Киевская).",
       theme: "rurik"
-    }
-  ],
-  // ── 2. РАЗДРОБЛЕННОСТЬ ──
-  razdro: [
+    },
     {
       id: "fig_monomakh",
-      epoch: "razdro",
+      epoch: "ancient",
       name: "Владимир Мономах",
       years: "1113–1125 гг.",
       role: "Великий князь Киевский, государственный деятель, мыслитель",
       facts: "«Устав Владимира Мономаха» (ограничение произвола ростовщиков после восстания в Киеве), инициатор Любечского съезда (1097 г.), успешные крестовые походы против половцев, автор «Поучения детям».",
-      theme: "razdro"
-    },
+      theme: "gov"
+    }
+  ],
+  // ── 2. РАЗДРОБЛЕННОСТЬ ──
+  razdro: [
     {
       id: "fig_bogolyubsky",
       epoch: "razdro",
@@ -7469,6 +7989,16 @@ const DATA_FIGURES = {
       role: "Великий князь Московский и Владимирский, полководец",
       facts: "Строительство белокаменного Московского Кремля (1367 г.), победа на реке Воже (1378 г.) и в Куликовской битве (1380 г.), первая передача великого княжения по наследству без санкции Орды.",
       theme: "moscow"
+    },
+    {
+      id: "fig_epiphanius",
+      epoch: "moscow",
+      name: "Епифаний Премудрый",
+      years: "кон. XIV — нач. XV в. (ум. ок. 1420 г.)",
+      role: "Монах Троице-Сергиева монастыря, агиограф и книжник",
+      facts: "Создатель и мастер изысканного экспрессивно-эмоционального литературного стиля «плетения словес». Автор классических житий преподобного Сергия Радонежского и Стефана Пермского, ставших вершиной древнерусской агиографии.",
+      theme: "cult",
+      level: "olymp"
     }
   ],
   // ── 4. РУССКОЕ ЦАРСТВО ──
@@ -8490,7 +9020,59 @@ let hideLearned  = false;
 
 // Learned cards (persisted)
 const LS_KEY = 'rus-trainer-learned-v1';
-let learnedKeys = new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]'));
+const LEGACY_LEARNED_RENAMES = {
+  '860::Поход руси на Константинополь': '860::Поход Руси на Константинополь (Аскольд и Дир)',
+  '980.1::Языческая реформа': '980.1::Языческая реформа князя Владимира',
+  '1043::Военное столкновение с Византией': '1043::Последний поход Руси на Византию (Владимир Ярославич)',
+  '1046::Мирный договор с Византией': '1046::Русско-византийский мирный договор (при Ярославе Мудром)',
+  '1093::Поражение Руси от половцев': '1093::Битва на реке Стугне (поражение русских князей от половцев)',
+  '1170::Война против Новгорода': '1170::Поход войск Андрея Боголюбского на Новгород',
+  '1302::Присоединение Переяславля-Залесского': '1302::Присоединение Переяславля-Залесского к Московскому княжеству',
+  '1303.1::Присоединение Можайска': '1303.1::Присоединение Можайска к Московскому княжеству',
+  '1582::Подписание Ям-Запольского': '1582::Подписание Ям-Запольского перемирия с Речью Посполитой',
+  '1583::Подписание Плюсского перемирия со Швециеи': '1583::Подписание Плюсского перемирия со Швецией',
+  '1595::Тявзинский мирный договор со Швециеи': '1595::Тявзинский мирный договор со Швецией',
+  '1601::Массовый голод': '1601::Великий голод в России (при Борисе Годунове)',
+  '1613::Земский собор': '1613::Земский собор (избрание Михаила Романова на царство)',
+  '1654::Русско-польская война': '1654::Русско-польская война за Левобережную Украину и Смоленск (Андрусовское перемирие)',
+  '1656::Русско-шведская война': '1656::Русско-шведская война при Алексее Михайловиче (Кардисский мир)',
+  '1698::Стрелецкий бунт': '1698::Стрелецкий бунт в Москве (при Петре I)',
+  '1700::Константинопольский договор с Турцией': '1700::Константинопольский мирный договор с Турцией (закрепление Азова за Россией)',
+  '1722::Указ о престолонаследии': '1722::Указ Петра I о престолонаследии (право монарха назначать наследника)',
+  '1724::Константинопольский договор с Турцией': '1724::Константинопольский договор с Турцией (разграничение владений в Закавказье и Персии)',
+  '1735::Русско-турецкая война': '1735::Русско-турецкая война при Анне Иоанновне (Белградский мир)',
+  '1741::Русско-шведская война': '1741::Русско-шведская война при Елизавете Петровне (Абоский мир)',
+  '1768::Русско-турецкая война': '1768::Первая русско-турецкая война при Екатерине II (Кючук-Кайнарджийский мир)',
+  '1772::Разделы Речи Посполитой': '1772::Три раздела Речи Посполитой (при Екатерине II)',
+  '1787::Русско-турецкая война': '1787::Вторая русско-турецкая война при Екатерине II (Ясский мир)',
+  '1788::Русско-шведская война': '1788::Русско-шведская война при Екатерине II (Верельский мир)',
+  '1797::Указ о престолонаследии': '1797::Акт Павла I о престолонаследии (переход престола строго по мужской линии)',
+  '1830::Польское восстание': '1830::Польское восстание при Николае I (отмена Конституции Царства Польского)',
+  '1861::Военные реформы': '1861::Военные реформы Д. А. Милютина (при Александре II)',
+  '1863::Польское восстание': '1863::Польское восстание при Александре II',
+  '1865::Цензурная реформа': '1865::Цензурная реформа Александра II («Временные правила» о печати)',
+  '1870::Городская реформа': '1870::Городская реформа Александра II (создание бессословных городских дум и управ)',
+  '1884::Университетский устав': '1884::Контрреформенный Университетский устав Александра III (ликвидация автономии)',
+  '1929::Создание MTC': '1929::Создание первых МТС (машинно-тракторных станций)',
+  '1947::Денежная реформа': '1947::Послевоенная денежная реформа и отмена карточной системы',
+  '1953::Сельскохозяйственная реформа': '1953::Реформа сельского хозяйства (снижение налогов на колхозы, повышение закупочных цен)',
+  '1961::Денежная реформа': '1961::Денежная реформа Н. С. Хрущёва (деноминация рубля в 10 раз)',
+  '1996::Выборы Президента РФ': '1996::Выборы Президента РФ (переизбрание Б. Н. Ельцина во втором туре)',
+  '2003::Выборы в Государственную Думу': '2003::Выборы в Государственную Думу IV созыва (победа «Единой России»)'
+};
+let learnedKeys = new Set((() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    let migrated = false;
+    const mapped = raw.map(k => {
+      const nk = typeof k === 'string' ? k.normalize('NFC') : k;
+      if (LEGACY_LEARNED_RENAMES[nk]) { migrated = true; return LEGACY_LEARNED_RENAMES[nk]; }
+      return nk;
+    });
+    if (migrated) localStorage.setItem(LS_KEY, JSON.stringify([...new Set(mapped)]));
+    return mapped;
+  } catch (e) { return []; }
+})());
 
 function saveLearnedLS() {
   localStorage.setItem(LS_KEY, JSON.stringify([...learnedKeys]));
@@ -8733,55 +9315,83 @@ const EPOCH_NAMES = {
 };
 
 const SUB_PERIODS = {
+  ancient: [
+    { id: 'all', label: 'Весь период' },
+    { id: 'anc_slavs', label: 'Расселение славян' },
+    { id: 'anc_early', label: 'Первые князья (до 980)' },
+    { id: 'anc_vlad_yar', label: 'Владимир I и Ярослав Мудрый' },
+    { id: 'anc_yaroslavichi', label: 'Ярославичи и Мономах' },
+  ],
+  razdro: [
+    { id: 'all', label: 'Весь период' },
+    { id: 'raz_lands', label: 'Удельные земли XII–XIII вв.' },
+    { id: 'raz_mongol', label: 'Монгольское нашествие и Орда' },
+    { id: 'raz_nevsky', label: 'Борьба с Западом (Невский)' },
+  ],
   moscow: [
-    { id: 'all', label: 'Весь период (XIV — нач. XVI в.)' },
-    { id: 'moscow_early', label: 'Возвышение Москвы и Куликовская битва (1300–1462)' },
-    { id: 'moscow_united', label: 'Иван III и Василий III (1462–1533)' },
+    { id: 'all', label: 'Весь период' },
+    { id: 'mos_rise', label: 'Возвышение Москвы (Даниил – Калита – Донской)' },
+    { id: 'mos_vasily_war', label: 'Василий I и Феодальная война' },
+    { id: 'mos_ivan3_vas3', label: 'Иван III и Василий III' },
   ],
   tsardom: [
-    { id: 'all', label: 'Весь период (1533–1696)' },
-    { id: 'ivan4', label: 'Иван IV Грозный (1533–1584)' },
-    { id: 'smuta', label: 'Смутное время и рубеж веков (1584–1613)' },
-    { id: 'romanovs_early', label: 'Первые Романовы (1613–1696)' },
+    { id: 'all', label: 'Весь период' },
+    { id: 'tsar_ivan4', label: 'Иван IV Грозный' },
+    { id: 'tsar_smuta', label: 'Смутное время' },
+    { id: 'tsar_romanovs', label: 'Первые Романовы (Михаил и Алексей)' },
+    { id: 'tsar_late17', label: 'Конец XVII в. (Фёдор, Софья)' },
   ],
   empire: [
-    { id: 'all', label: 'Все периоды РИ' },
-    { id: 'peter1', label: 'Пётр I (1696–1725)' },
-    { id: 'palace', label: 'Дворцовые перевороты (1725–1762)' },
-    { id: 'catherine2', label: 'Екатерина II и Павел I (1762–1801)' },
-    { id: 'alex1_nic1', label: 'Александр I и Николай I (1801–1855)' },
-    { id: 'alex2_alex3', label: 'Александр II и Александр III (1855–1894)' },
-    { id: 'nic2', label: 'Николай II (1894–1917)' },
+    { id: 'all', label: 'Весь период' },
+    { id: 'emp_peter1', label: 'Пётр I' },
+    { id: 'emp_palace', label: 'Дворцовые перевороты (1725–1762)' },
+    { id: 'emp_cath_paul', label: 'Екатерина II и Павел I' },
+    { id: 'emp_alex1', label: 'Александр I' },
+    { id: 'emp_nic1', label: 'Николай I' },
+    { id: 'emp_alex2_3', label: 'Александр II и Александр III' },
+    { id: 'emp_nic2', label: 'Николай II (до 1917)' },
   ],
   soviet: [
-    { id: 'all', label: 'Все периоды СССР (1917–1991)' },
-    { id: 'lenin', label: 'Ленин и Гражданская война (1917–1924)' },
-    { id: 'stalin_pre', label: 'Сталин (1924–1941)' },
-    { id: 'ww2', label: 'Великая Отечественная война (1941–1945)' },
-    { id: 'thaw', label: 'Послевоенный СССР и Оттепель (1945–1964)' },
-    { id: 'stagnation', label: 'Эпоха застоя (1964–1985)' },
-    { id: 'perestroika', label: 'Перестройка (1985–1991)' },
+    { id: 'all', label: 'Весь период' },
+    { id: 'sov_rev_cw', label: 'Революция и Гражданская война (1917–1922)' },
+    { id: 'sov_nep', label: 'НЭП и 1920-е' },
+    { id: 'sov_ind_30s', label: 'Индустриализация и 1930-е' },
+    { id: 'sov_ww2', label: 'Великая Отечественная война (1941–1945)' },
+    { id: 'sov_postwar', label: 'Послевоенный СССР (1945–1953)' },
+    { id: 'sov_thaw', label: 'Оттепель (1953–1964)' },
+    { id: 'sov_stagnation', label: 'Эпоха застоя (1964–1985)' },
+    { id: 'sov_perestroika', label: 'Перестройка (1985–1991)' },
+  ],
+  rf: [
+    { id: 'all', label: 'Весь период' },
+    { id: 'rf_90s', label: '1990-е гг. (Б. Н. Ельцин)' },
+    { id: 'rf_2000s', label: '2000–2020-е гг.' },
   ]
 };
 
 let currentSubPeriod = 'all';
+let lastTrainerMode = 'dates';
+let sphereDrawerOpen = false;
 
 function parseItemYearRange(item) {
   if (typeof item.sortYear === 'number' && item.sortYear > 0) {
     return { start: item.sortYear, end: item.sortYear };
   }
-  const str = String(item.period || item.years || item.year || '');
+  const str = String(item.period || item.years || item.year || item.dating || '');
   if (!str) return null;
-  const mYears = str.match(/\b(1[2-9]\d\d|20[0-2]\d)\b/g);
+  const mYears = str.match(/\b(8\d\d|9\d\d|1\d\d\d|20[0-2]\d)\b/g);
   if (mYears && mYears.length >= 2) {
-    const y1 = parseInt(mYears[0], 10);
-    const y2 = parseInt(mYears[1], 10);
-    return { start: Math.min(y1, y2), end: Math.max(y1, y2) };
+    const nums = mYears.map(n => parseInt(n, 10));
+    return { start: Math.min(...nums), end: Math.max(...nums) };
   }
   if (mYears && mYears.length === 1) {
     const y = parseInt(mYears[0], 10);
     return { start: y, end: y };
   }
+  if (/IX\s*в/i.test(str))   return { start: 860, end: 899 };
+  if (/\bX\s*в/i.test(str)) return { start: 900, end: 999 };
+  if (/XI\s*в/i.test(str))   return { start: 1000, end: 1099 };
+  if (/XII\s*в/i.test(str))  return { start: 1100, end: 1199 };
   if (/XIII\s*в/i.test(str)) return { start: 1200, end: 1299 };
   if (/XIV\s*в/i.test(str))  return { start: 1300, end: 1399 };
   if (/XV\s*в/i.test(str))   return { start: 1400, end: 1499 };
@@ -8794,180 +9404,238 @@ function parseItemYearRange(item) {
   return null;
 }
 
-function getMoscowSubPeriod(item) {
-  const sy = item.sortYear || 0;
-  const ev = ((item.event || item.title || item.name || '') + ' ' + (item.detail || item.role || item.facts || '')).toLowerCase().replace(/\u0308/g, '');
+function computeItemSubEra(item, epoch) {
+  const ep = epoch || item.epoch || 'ancient';
+  const origTheme = item._origTheme || item.theme || '';
+  const ruler = String(item.ruler || '').toLowerCase().replace(/ё/g, 'е');
+  const text = [
+    item.event, item.title, item.name, item.term, item.historian, item.work,
+    item.detail, item.def, item.role, item.facts, item.lore, item.markers, item.thesis, item.ruler
+  ].filter(Boolean).join(' ').toLowerCase().replace(/ё/g, 'е');
+  const dStr = String(item.year || item.period || item.years || item.dating || '').toLowerCase().replace(/ё/g, 'е');
+  const rng = parseItemYearRange(item);
+  const sy = (typeof item.sortYear === 'number' && item.sortYear > 0)
+    ? item.sortYear
+    : (rng ? rng.start : 0);
 
-  // 1. Moscow early (1300–1462)
-  if (sy < 1462) return 'moscow_early';
-  if (sy <= 1462.5) {
-    if (/василий ii|василий темный|василия темного|смерть василия/.test(ev)) return 'moscow_early';
-    return 'moscow_united';
-  }
-
-  // 2. Moscow united (1462–1533)
-  return 'moscow_united';
-}
-
-function getTsardomSubPeriod(item) {
-  const sy = item.sortYear || 0;
-  const ev = ((item.event || item.title || item.name || '') + ' ' + (item.detail || item.role || item.facts || '')).toLowerCase().replace(/\u0308/g, '');
-
-  // 1. Ivan IV the Terrible (1533–1584)
-  if (sy < 1584) return 'ivan4';
-  if (sy <= 1584.5) {
-    if (/иван iv|иван грозн|смерть ивана|опричнин/.test(ev)) return 'ivan4';
-    if (/федор|фёдор|воцарение федора|иоаннович|годунов/.test(ev)) return 'smuta';
-    return 'ivan4';
-  }
-
-  // 2. Smuta and turn of centuries (1584–1613)
-  if (sy < 1613) return 'smuta';
-  if (sy <= 1613.5) {
-    if (/земский собор|михаил романов|романов|воцарение михаила/.test(ev)) return 'romanovs_early';
-    if (/семибоярщин|ополчени|пожарск|минин|интервенци|тушинск|болотников|хлопк|голод/.test(ev)) return 'smuta';
-    return 'romanovs_early';
-  }
-
-  // 3. Early Romanovs (1613–1696)
-  return 'romanovs_early';
-}
-
-function getEmpireSubPeriod(item) {
-  const sy = item.sortYear || 0;
-  const ev = ((item.event || item.title || item.name || '') + ' ' + (item.detail || item.role || item.facts || '')).toLowerCase();
-
-  if (sy < 1725) return 'peter1';
-  if (sy <= 1725.2) {
-    if (/екатерин|дворцов|меншиков|верховный/.test(ev)) return 'palace';
-    return 'peter1';
-  }
-  if (sy < 1762) return 'palace';
-  if (sy <= 1762.2) {
-    if (/екатерин|переворот|уложенн/.test(ev)) return 'catherine2';
-    return 'palace';
-  }
-  if (sy < 1801) return 'catherine2';
-  if (sy <= 1801.2) {
-    if (/павел|убийство павла/.test(ev)) return 'catherine2';
-    return 'alex1_nic1';
-  }
-  if (sy < 1855) return 'alex1_nic1';
-  if (sy <= 1855.2) {
-    if (/николай i|смерть николая/.test(ev)) return 'alex1_nic1';
-    if (/александр ii|воцарение/.test(ev)) return 'alex2_alex3';
-    return 'alex1_nic1';
-  }
-  if (sy < 1894) return 'alex2_alex3';
-  if (sy <= 1894.2) {
-    if (/александр iii|смерть александра/.test(ev)) return 'alex2_alex3';
-    return 'nic2';
-  }
-  return 'nic2';
-}
-
-function getSovietSubPeriod(item) {
-  const sy = item.sortYear || 0;
-  const dStr = String(item.year || item.period || item.years || '').toLowerCase();
-  const ev = ((item.event || item.title || item.name || '') + ' ' + (item.detail || item.role || item.facts || '')).toLowerCase();
-
-  // 1. Lenin (1917–1924)
-  if (sy < 1924) return 'lenin';
-  if (sy <= 1924.15) {
-    if (/ленин|смерть ленина|конституция ссср 1924|ii съезд советов/.test(ev)) return 'lenin';
-    return 'stalin_pre';
-  }
-
-  // WW2 campaigns starting late 1941 / Moscow
-  if (/битва за москву|контрнаступление|великая отечественная|нападение германии|оборона брестской/.test(ev)) {
-    return 'ww2';
-  }
-
-  // 2. Stalin pre-war (1924–1941 до 22 июня)
-  if (sy < 1941.0) return 'stalin_pre';
-  if (sy < 1941.0655) {
-    let isWw2Day = false;
-    if (dStr.includes('июн')) {
-      for (let day = 22; day <= 31; day++) {
-        if (dStr.includes(String(day))) { isWw2Day = true; break; }
-      }
+  if (ep === 'ancient') {
+    if (origTheme === 'slavs' || /восточных славян|славянские племен|путь «из варяг|путь из варяг/.test(text) && !sy) {
+      return 'anc_slavs';
     }
-    if (isWw2Day || /гко|ставка|эвакуаци|совинформбюро/.test(ev)) return 'ww2';
-    return 'stalin_pre';
+    if (origTheme === 'slavs') return 'anc_slavs';
+    if (sy > 0) {
+      if (sy >= 1054) {
+        if (sy <= 1054.5 && /ярослав мудрый|княжение ярослава/.test(text)) return 'anc_vlad_yar';
+        return 'anc_yaroslavichi';
+      }
+      if (sy >= 980) {
+        if (sy === 980 && /первая усобица|ярополк/.test(text) && !/владимир/.test(text)) return 'anc_early';
+        return 'anc_vlad_yar';
+      }
+      return 'anc_early';
+    }
+    if (/мономах|любеч|ярославич|правда ярославичей|закуп|рядови|рез|вотчин|пвл|повесть временных/.test(text)) return 'anc_yaroslavichi';
+    if (/полюдье|уроки|погост|варяг|конунг|олег|игорь|ольга|святослав|хазар/.test(text)) return 'anc_early';
+    return 'anc_vlad_yar';
   }
 
-  // 3. WW2 (22 июня 1941 – 2 сентября 1945)
-  if (sy <= 1945.091) {
-    return 'ww2';
+  if (ep === 'razdro') {
+    if (/невская битва|ледовое побоищ|чудском озере|швед|ливонск|тевтон|крестонос/.test(text)) {
+      return 'raz_nevsky';
+    }
+    if (origTheme === 'mongol' || /монгол|батый|батыево|чингисхан|калк|орд|баскак|ярлык|неврю|курултай|тумен|темник|великая яса|разорение рязани|оборона козельска|реке сить/.test(text)) {
+      return 'raz_mongol';
+    }
+    return 'raz_lands';
   }
 
-  // 4. Thaw (осень 1945 – 1964)
-  if (sy < 1964) return 'thaw';
-  if (sy <= 1964.9) {
-    if (/хрущев|отставка хрущева/.test(ev)) return 'thaw';
-    if (/брежнев|приход брежнева/.test(ev)) return 'stagnation';
-    return 'thaw';
+  if (ep === 'moscow') {
+    if (ruler.includes('иван iii') || ruler.includes('василий iii')) return 'mos_ivan3_vas3';
+    if (ruler.includes('василий i') || ruler.includes('василий ii')) return 'mos_vasily_war';
+    if (ruler.includes('калита') || ruler.includes('донской') || ruler.includes('даниил')) return 'mos_rise';
+    if (sy > 0) {
+      if (sy >= 1462) {
+        if (sy <= 1462.5 && /василий ii|василий темный/.test(text)) return 'mos_vasily_war';
+        return 'mos_ivan3_vas3';
+      }
+      if (sy >= 1389) {
+        if (sy === 1389 && /дмитрий донской|правление дмитрия/.test(text)) return 'mos_rise';
+        return 'mos_vasily_war';
+      }
+      return 'mos_rise';
+    }
+    if (/судебник|стояни.*угр|иван iii|василий iii|пожилое|юрьев день|поместь/.test(text)) return 'mos_ivan3_vas3';
+    if (/василий i|василий ii|шемят|косой|феодальная война|рублев|епифаний|автокефали/.test(text)) return 'mos_vasily_war';
+    return 'mos_rise';
   }
 
-  // 5. Stagnation (1964–1985)
-  if (sy < 1985) return 'stagnation';
-  if (sy <= 1985.25) {
-    if (/черненко|смерть черненко/.test(ev)) return 'stagnation';
-    if (/горбачев|перестройк|апрельск/.test(ev)) return 'perestroika';
-    return 'stagnation';
+  if (ep === 'tsardom') {
+    if (ruler.includes('софья') || ruler.includes('федор алексеевич')) return 'tsar_late17';
+    if (ruler.includes('михаил федорович') || ruler.includes('алексей михайлович')) return 'tsar_romanovs';
+    if (ruler.includes('годунов') || ruler.includes('смут') || ruler.includes('шуйский') || ruler.includes('федор иоаннович')) return 'tsar_smuta';
+    if (ruler.includes('иван iv') || ruler.includes('грозн') || ruler.includes('василий iii')) return 'tsar_ivan4';
+    if (sy > 0) {
+      if (sy < 1584) return 'tsar_ivan4';
+      if (sy <= 1584.5 && /иван iv|грозн/.test(text) && !/федор иоаннович/.test(text)) return 'tsar_ivan4';
+      if (sy < 1613) return 'tsar_smuta';
+      if (sy <= 1613.5 && /семибоярщин|ополчени/.test(text) && !/михаил романов/.test(text)) return 'tsar_smuta';
+      if (sy < 1676) return 'tsar_romanovs';
+      if (sy === 1676 && /соловецкое сидение|алексей михайлович/.test(text) && !/федор алексеевич|чигирин/.test(text)) return 'tsar_romanovs';
+      return 'tsar_late17';
+    }
+    if (/софь|голицын|славяно-греко|нерчинск|бахчисарай|чигирин|федор алексеевич/.test(text)) return 'tsar_late17';
+    if (/смут|годунов|лжедмитри|шуйск|болотников|семибоярщин|минин|пожарск/.test(text)) return 'tsar_smuta';
+    if (/грозн|иван iv|опричнин|избранн.*рад|ливонск|ермак/.test(text)) return 'tsar_ivan4';
+    return 'tsar_romanovs';
   }
 
-  // 6. Perestroika (1985–1991)
-  return 'perestroika';
+  if (ep === 'empire') {
+    // Explicit ruler match first (for culture & maps)
+    if (/николай ii|временное правительство/.test(ruler)) return 'emp_nic2';
+    if (/александр ii|александр iii/.test(ruler)) return 'emp_alex2_3';
+    if (/николай i(?![ivx])/i.test(ruler)) return 'emp_nic1';
+    if (/александр i(?![ivx])/i.test(ruler)) return 'emp_alex1';
+    if (/екатерина ii|павел i/.test(ruler)) return 'emp_cath_paul';
+    if (/екатерина i(?![ivx])|петр ii(?![ivx])|анна иоанновна|елизавета петровна|петр iii/.test(ruler)) return 'emp_palace';
+    if (/петр i(?![ivx])/i.test(ruler)) return 'emp_peter1';
+
+    if (sy > 0) {
+      if (sy < 1725) return 'emp_peter1';
+      if (sy <= 1725.2 && !/екатерин|дворцов|верховный/.test(text)) return 'emp_peter1';
+      if (sy < 1762) return 'emp_palace';
+      if (sy <= 1762.2 && !/екатерина ii|переворот 1762|воцарение екатерины ii/.test(text) && /петр iii|манифест о вольности/.test(text)) return 'emp_palace';
+      if (sy < 1801) return 'emp_cath_paul';
+      if (sy <= 1801.2 && /павел|убийство павла/.test(text)) return 'emp_cath_paul';
+      if (sy < 1825) return 'emp_alex1';
+      if (sy < 1825.12) {
+        if (/николай i|декабрист|сенатской|черниговского|следствие и суд|кружок братьев критских/.test(text)) return 'emp_nic1';
+        return 'emp_alex1';
+      }
+      if (sy < 1826 && /декабрист|черниговск|николай i/.test(text)) return 'emp_nic1';
+      if (sy < 1855) return 'emp_nic1';
+      if (sy <= 1855.2 && (/николай i|крымск|севастопол|карс|симодск/.test(text)) && !/александр ii/.test(text)) return 'emp_nic1';
+      if (sy < 1894) return 'emp_alex2_3';
+      if (sy <= 1894.2 && /александр iii/.test(text)) return 'emp_alex2_3';
+      return 'emp_nic2';
+    }
+    if (/николай ii|русско-япон|первая мировая|дум|столыпин|распутин/.test(text)) return 'emp_nic2';
+    if (/александр ii|александр iii|крепостн|земск|народная воля/.test(text)) return 'emp_alex2_3';
+    if (/николай i|декабрист|крымск/.test(text)) return 'emp_nic1';
+    if (/александр i|1812|бородино|сперанск/.test(text)) return 'emp_alex1';
+    if (/екатерина ii|павел i|пугачев|суворов|ушаков/.test(text)) return 'emp_cath_paul';
+    if (/анн.*иоанновн|елизавет.*петровн|дворцов/.test(text)) return 'emp_palace';
+    return 'emp_peter1';
+  }
+
+  if (ep === 'soviet') {
+    if (/горбачев/.test(ruler)) return 'sov_perestroika';
+    if (/брежнев|андропов|черненко/.test(ruler)) return 'sov_stagnation';
+    if (/хрущев/.test(ruler)) return 'sov_thaw';
+
+    if (sy > 0) {
+      if (sy < 1921.03) return 'sov_rev_cw';
+      if (sy < 1923) {
+        if (/нэп|сокольников|письма к съезду/.test(text)) return 'sov_nep';
+        return 'sov_rev_cw';
+      }
+      if (sy < 1928) return 'sov_nep';
+      if (/великая отечественная|битва за москву|оборона брестской|блокад.*ленинград|сталинград|курская битва|белорусская.*багратион|берлинская/.test(text)) {
+        return 'sov_ww2';
+      }
+      if (sy < 1941.0) return 'sov_ind_30s';
+      if (sy < 1941.0655) {
+        let isWw2Day = false;
+        if (dStr.includes('июн')) {
+          for (let day = 22; day <= 31; day++) {
+            if (dStr.includes(String(day))) { isWw2Day = true; break; }
+          }
+        }
+        if (isWw2Day || /гко|ставка|эвакуаци|совинформбюро|молотова/.test(text)) return 'sov_ww2';
+        return 'sov_ind_30s';
+      }
+      if (sy <= 1945.091) return 'sov_ww2';
+      if (sy < 1953) return 'sov_postwar';
+      if (sy <= 1953.031 && /сталин|дело врачей/.test(text) && !/берия|хрущев/.test(text)) return 'sov_postwar';
+      if (sy < 1964) return 'sov_thaw';
+      if (sy <= 1964.9 && !/брежнев/.test(text)) return 'sov_thaw';
+      if (sy < 1985) return 'sov_stagnation';
+      if (sy <= 1985.25 && /черненко/.test(text) && !/горбачев|перестройк/.test(text)) return 'sov_stagnation';
+      return 'sov_perestroika';
+    }
+    if (/перестройк|горбачев|гласност|распад ссср/.test(text)) return 'sov_perestroika';
+    if (/брежнев|застой|разрядк|афган|бам|олимпиад.*1980/.test(text)) return 'sov_stagnation';
+    if (/оттепел|хрущев|целин|гагарин|спутник|карибск/.test(text)) return 'sov_thaw';
+    if (/великая отечественная|сталинград|курск|блокад|побед.*1945/.test(text)) return 'sov_ww2';
+    if (/послевоен|жданов|четвертая пятилетка/.test(text)) return 'sov_postwar';
+    if (/индустриализац|коллективизац|пятилетк|стаханов|гулаг|193d/.test(text)) return 'sov_ind_30s';
+    if (/нэп|рапалл|образование ссср|192[3-7]/.test(text)) return 'sov_nep';
+    return 'sov_rev_cw';
+  }
+
+  // rf
+  if (sy > 0 && sy < 2000) return 'rf_90s';
+  if (/ельцин|199d/.test(text) && !/путин|медведев|20[012]d/.test(text)) return 'rf_90s';
+  return 'rf_2000s';
+}
+
+const VALID_SPHERE_THEMES = new Set(['mil', 'gov', 'econ', 'soc', 'cult', 'for']);
+
+function computeItemSphereTheme(item, epoch, kind) {
+  if (!item) return 'gov';
+  if (!item._origTheme) item._origTheme = item.theme || '';
+  const orig = item._origTheme;
+
+  if (kind === 'culture') return 'cult';
+  if (kind === 'maps') return 'maps';
+  if (kind === 'historiography' || kind === 'sources') return 'cult';
+
+  const text = [item.event, item.term, item.name, item.detail, item.def, item.role, item.facts]
+    .filter(Boolean).join(' ').toLowerCase().replace(/ё/g, 'е');
+
+  // Check strong Foreign Policy / Diplomacy markers (treaties, conferences, alliances, international orgs)
+  // Note: active wars/battles/invasions stay 'mil'
+  const isActiveWarOrBattle = /(?:^|[^а-яё])(война|войны|битва|сражени|поход|осада|оборона|нашестви|штурм|операция|бой(?=$|[^а-яё])|разгром|разорени|рать(?=$|[^а-яё])|восстани|бунт|мятеж)/i.test(text);
+  const isDiplomacy = /(?:^|[^а-яё])(мирный договор|мирного договора|мирные договоры|мир с |перемири|трактат|конвенци|конгресс|конференци|священный союз|антант|лига наций|(?:оон|нато|овд|сэв)(?=$|[^а-яё])|осв-|снв-|хельсинкск|рапалльск|генуэзск|тегеранск|ялтинск|потсдамск|брестск.*мир|рижск.*мир|ништадтск|тильзитск|портсмутск|айгунск|пекинск|симодск|кючук-кайнарджийск|ясский мир|абоский мир|столбовск|деулинск|поляновск|андрусовск|кардисск|бахчисарайск|вечный мир|нерчинск|плюсск|ям-запольск|тявзинск|ультиматум керзона|полоса признания|разрыв отношений|восстановление отношений|продажа аляски|раздел.*речи посполитой|пакт о ненападении|большую восьмерку|кэмп-дэвидск|дипломатическ)/i.test(text);
+
+  if (isDiplomacy && !isActiveWarOrBattle) {
+    return 'for';
+  }
+
+  if (orig === 'culture' || orig === 'cult') return 'cult';
+  if (orig === 'law') return 'gov';
+  if (orig === 'econ') return 'econ';
+  if (orig === 'soc') return 'soc';
+  if (orig === 'mil') return 'mil';
+  if (orig === 'for') return 'for';
+  if (orig === 'gov') return 'gov';
+
+  if (orig === 'slavs') {
+    if (/бортничеств|перелог|подсек|путь|торгов/.test(text)) return 'econ';
+    return 'soc';
+  }
+
+  // Legacy chronological themes ('rurik', 'razdro', 'mongol', 'moscow') or untagged items -> classify into 6 spheres
+  if (/крещени|митрополит|церков|патриарх|монастыр|языческ|письменност|автокефали|агиограф|икон|собор святой|десятинн/.test(text)) {
+    return 'cult';
+  }
+  if (isDiplomacy) return 'for';
+  if (isActiveWarOrBattle || /стояние на реке угре|завоевани|покорени|печенег|половц|ордынск.*войск|засадный полк|тумен|темник|крестонос|кремль/.test(text)) {
+    return 'mil';
+  }
+  if (/налог|урок|погост|полюдь|дань|ордынский выход|великая тишина|посад(?=$|[^а-яё])|покрут|торгов/.test(text)) {
+    return 'econ';
+  }
+  if (/восстани|смерд|холоп|закуп|рядови|челяд|бояр|дружин|изго/.test(text)) {
+    return 'soc';
+  }
+  return 'gov';
 }
 
 function itemMatchesSubPeriod(item, epoch, subPeriod) {
   if (!subPeriod || subPeriod === 'all') return true;
   if (!SUB_PERIODS[epoch]) return true;
-
-  if (typeof item.sortYear === 'number' && item.sortYear > 0) {
-    let sp;
-    if (epoch === 'moscow') sp = getMoscowSubPeriod(item);
-    else if (epoch === 'tsardom') sp = getTsardomSubPeriod(item);
-    else if (epoch === 'empire') sp = getEmpireSubPeriod(item);
-    else if (epoch === 'soviet') sp = getSovietSubPeriod(item);
-    return sp === subPeriod;
-  }
-
-  const rng = parseItemYearRange(item);
-  if (!rng) return true;
-
-  const subRanges = {
-    moscow: {
-      moscow_early:   [1276, 1461],
-      moscow_united:  [1462, 1533]
-    },
-    tsardom: {
-      ivan4:          [1533, 1583],
-      smuta:          [1584, 1612],
-      romanovs_early: [1613, 1696]
-    },
-    empire: {
-      peter1:      [1695, 1725],
-      palace:      [1725, 1762],
-      catherine2:  [1762, 1801],
-      alex1_nic1:  [1801, 1855],
-      alex2_alex3: [1855, 1894],
-      nic2:        [1894, 1917]
-    },
-    soviet: {
-      lenin:       [1917, 1924],
-      stalin_pre:  [1924, 1941],
-      ww2:         [1941, 1945],
-      thaw:        [1945, 1964],
-      stagnation:  [1964, 1985],
-      perestroika: [1985, 1991]
-    }
-  };
-
-  const b = subRanges[epoch]?.[subPeriod];
-  if (!b) return true;
-  return rng.start <= b[1] && rng.end >= b[0];
+  const sp = item.subera || computeItemSubEra(item, epoch);
+  return sp === subPeriod;
 }
 
 function renderSubPeriodBar() {
@@ -8981,19 +9649,48 @@ function renderSubPeriodBar() {
     return;
   }
 
-  const periods = SUB_PERIODS[currentEpoch] || [];
-  if (!periods.find(p => p.id === currentSubPeriod)) {
+  // Count cards per subperiod in current section + track so empty irrelevancies (like Расселение славян in Dates) hide cleanly
+  const m = currentMode === 'bestiary' ? bestiarySubTab : currentMode;
+  const track = currentMode === 'bestiary' ? bstTrackFilter : currentTrack;
+  let baseItems = [];
+  if (m === 'historiography') baseItems = DATA_HISTORIOGRAPHY[currentEpoch] || [];
+  else if (m === 'sources') baseItems = DATA_SOURCES[currentEpoch] || [];
+  else if (m === 'maps') baseItems = DATA_MAPS[currentEpoch] || [];
+  else if (m === 'figures') baseItems = DATA_FIGURES[currentEpoch] || [];
+  else if (m === 'terms') baseItems = DATA_TERMS[currentEpoch] || [];
+  else if (m === 'culture') {
+    baseItems = ALL_CULTURE.filter(it => it.epoch === currentEpoch);
+    if (currentCultCategory && currentCultCategory !== 'all') {
+      baseItems = baseItems.filter(it => getCultureCategory(it) === currentCultCategory);
+    }
+  } else {
+    baseItems = DATA_DATES[currentEpoch] || [];
+  }
+  if (track === 'ege') baseItems = baseItems.filter(it => !it.level || it.level === 'ege');
+  else if (track === 'olymp') baseItems = baseItems.filter(it => it.level === 'olymp');
+
+  const counts = { all: baseItems.length };
+  for (const it of baseItems) {
+    const sp = it.subera || computeItemSubEra(it, currentEpoch);
+    counts[sp] = (counts[sp] || 0) + 1;
+  }
+
+  const allPeriods = SUB_PERIODS[currentEpoch] || [];
+  // Keep 'all' and populated subperiods (if baseItems is empty, show all periods)
+  const visiblePeriods = baseItems.length > 0
+    ? allPeriods.filter(p => p.id === 'all' || (counts[p.id] || 0) > 0)
+    : allPeriods;
+
+  if (!visiblePeriods.find(p => p.id === currentSubPeriod)) {
     currentSubPeriod = 'all';
   }
 
   wrap.style.display = 'flex';
-  bar.innerHTML = periods.map(p => `
-    <button class="subperiod-btn ${p.id === currentSubPeriod ? 'active' : ''}" 
-            data-subperiod="${p.id}" 
-            onclick="applySubPeriod('${p.id}')">
-      ${escHtml(p.label)}
-    </button>
-  `).join('');
+  bar.innerHTML = visiblePeriods.map(p => {
+    const cnt = counts[p.id] || 0;
+    const cntHtml = baseItems.length > 0 ? `<span class="subperiod-count">${cnt}</span>` : '';
+    return `<button class="subperiod-btn ${p.id === currentSubPeriod ? 'active' : ''}" data-subperiod="${p.id}" onclick="applySubPeriod('${p.id}')">${escHtml(p.label)}${cntHtml}</button>`;
+  }).join('');
 }
 
 function applySubPeriod(subPeriod) {
@@ -9005,37 +9702,77 @@ function applySubPeriod(subPeriod) {
   refreshFilterState();
 }
 
+function toggleSphereDrawer(forceOpen) {
+  sphereDrawerOpen = forceOpen !== undefined ? Boolean(forceOpen) : !sphereDrawerOpen;
+  const drawer = document.getElementById('sphere-drawer');
+  const caret = document.getElementById('sphere-toggle-caret');
+  if (drawer) drawer.classList.toggle('open', sphereDrawerOpen);
+  if (caret) caret.textContent = sphereDrawerOpen ? '▴' : '▾';
+}
+
+function updateSphereToggleUI() {
+  const btn = document.getElementById('sphere-toggle-btn');
+  const lbl = document.getElementById('sphere-toggle-label');
+  const drawer = document.getElementById('sphere-drawer');
+  const effMode = currentMode === 'bestiary' ? bestiarySubTab : currentMode;
+  const hideSpheres = (effMode === 'culture' || effMode === 'maps' || effMode === 'historiography' || effMode === 'sources');
+  if (btn) btn.style.display = hideSpheres ? 'none' : '';
+  if (drawer && hideSpheres) drawer.classList.remove('open');
+  if (!hideSpheres && btn && lbl) {
+    const isFiltered = currentTheme && currentTheme !== 'all';
+    btn.classList.toggle('has-active', Boolean(isFiltered));
+    lbl.textContent = isFiltered ? (THEME_NAMES[currentTheme] || 'Сфера') : 'Сферы жизни';
+    if (drawer) drawer.classList.toggle('open', sphereDrawerOpen || Boolean(isFiltered));
+  }
+}
+
+function switchWorkspace(targetWs) {
+  soundClick();
+  if (targetWs === 'bestiary') {
+    if (currentMode !== 'bestiary') {
+      lastTrainerMode = currentMode;
+      applyMode('bestiary');
+    }
+  } else {
+    if (currentMode === 'bestiary') {
+      applyMode(lastTrainerMode || 'dates');
+    }
+  }
+}
+
 function getEpochContextLabel() {
   let spLabel = '';
   if (currentSubPeriod !== 'all' && Boolean(SUB_PERIODS[currentEpoch])) {
     const spObj = SUB_PERIODS[currentEpoch]?.find(s => s.id === currentSubPeriod);
     if (spObj) spLabel = ` · ${spObj.label}`;
   }
-  const thLabel = THEME_NAMES[currentTheme] || 'Все темы';
+  const thLabel = THEME_NAMES[currentTheme] || 'Все сферы';
   if (currentEpoch === 'all') return thLabel;
   return `${EPOCH_NAMES[currentEpoch]}${spLabel} · ${thLabel}`;
 }
 
-const DATE_THEMES = new Set(['rurik', 'razdro', 'mongol', 'moscow', 'culture', 'cult', 'soc', 'gov', 'econ', 'mil']);
-const TERM_THEMES = new Set(['soc', 'gov', 'econ', 'cult', 'mil', 'slavs']);
-const CULTURE_THEMES = new Set(['culture', 'cult', 'rurik', 'razdro', 'moscow']);
-const FIGURES_THEMES = new Set(['rurik', 'razdro', 'moscow', 'culture']);
-const MAPS_THEMES = new Set(['maps', 'all', 'rurik', 'razdro', 'mongol', 'moscow']);
+const DATE_THEMES = new Set(['mil', 'gov', 'econ', 'soc', 'cult', 'for']);
+const TERM_THEMES = new Set(['mil', 'gov', 'econ', 'soc', 'cult', 'for']);
+const CULTURE_THEMES = new Set(['cult']);
+const FIGURES_THEMES = new Set(['mil', 'gov', 'econ', 'soc', 'cult', 'for']);
+const MAPS_THEMES = new Set(['maps']);
 
 const THEME_NAMES = {
-  all: 'Все темы',
+  all: 'Все сферы',
   maps: 'Исторические карты',
-  rurik: 'Первые Рюриковичи',
-  razdro: 'Раздробленность',
-  mongol: 'Монгольское нашествие',
-  moscow: 'Возвышение Москвы',
-  culture: 'Культура',
-  soc: 'Общество и сословия',
+  mil: 'Войны и военное дело',
   gov: 'Управление и право',
   econ: 'Экономика и быт',
+  soc: 'Общество и сословия',
   cult: 'Культура и религия',
-  mil: 'Войны и военное дело',
-  slavs: '🗺 Расселение славян',
+  for: 'Внешняя политика',
+  // Legacy aliases for safety
+  culture: 'Культура и религия',
+  rurik: 'Управление и право',
+  razdro: 'Управление и право',
+  mongol: 'Войны и военное дело',
+  moscow: 'Управление и право',
+  slavs: 'Общество и сословия',
 };
 
 // =====================================================================
@@ -9230,6 +9967,7 @@ function setBestiaryTrackFilter(filter) {
   document.querySelectorAll('.bst-track-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.btrack === filter);
   });
+  renderSubPeriodBar();
   renderBestiary();
 }
 
@@ -9273,10 +10011,19 @@ function updateFlipModeBtn() {
 }
 
 function applyMode(mode) {
+  if (mode !== 'bestiary') lastTrainerMode = mode;
   currentMode = mode;
   document.querySelectorAll('.mode-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.mode === mode);
   });
+  const wsTrainer = document.getElementById('ws-btn-trainer');
+  const wsBestiary = document.getElementById('ws-btn-bestiary');
+  if (wsTrainer) wsTrainer.classList.toggle('active', mode !== 'bestiary');
+  if (wsBestiary) wsBestiary.classList.toggle('active', mode === 'bestiary');
+  const modeWrap = document.getElementById('mode-bar-wrap');
+  const modeDiv = document.getElementById('cp-mode-divider');
+  if (modeWrap) modeWrap.style.display = mode === 'bestiary' ? 'none' : '';
+  if (modeDiv) modeDiv.style.display = mode === 'bestiary' ? 'none' : '';
 
   const sortTabBtn  = document.querySelector('.tab-btn[data-tab="sort"]');
   const matchTabBtn = document.querySelector('.tab-btn[data-tab="match"]');
@@ -9322,8 +10069,10 @@ function applyMode(mode) {
 }
 
 function refreshFilterState() {
+  renderSubPeriodBar();
   const epochItems = getEpochSource();
   updateThemeButtonsVisibility(epochItems);
+  updateSphereToggleUI();
   const hasItems = syncWorkspaceVisibility(epochItems);
   if (currentMode === 'bestiary') {
     applyTheme(currentTheme);
@@ -9361,6 +10110,7 @@ function applyTheme(theme){
   document.querySelectorAll('.theme-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.theme === theme);
   });
+  updateSphereToggleUI();
   updateEventCount();
 
   if (currentMode === 'bestiary') {
@@ -12845,6 +13595,8 @@ function closeLightbox(event) {
 // =====================================================================
 function setBestiaryTab(subTab) {
   bestiarySubTab = subTab;
+  renderSubPeriodBar();
+  updateSphereToggleUI();
   soundClick();
   document.querySelectorAll('.bst-subtab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.bst === subTab);
@@ -14509,32 +15261,39 @@ function _mergeCustomIntoData() {
   _rebuildAllArrays();
 }
 
+function _enrichDatasetItem(item, epoch, kind) {
+  if (!item) return;
+  item.epoch = epoch || item.epoch || 'ancient';
+  item.subera = computeItemSubEra(item, item.epoch);
+  item.theme = computeItemSphereTheme(item, item.epoch, kind);
+}
+
 function _rebuildAllArrays() {
   ALL_EVENTS.length = 0;
   Object.entries(DATA_DATES).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_EVENTS.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'dates'); ALL_EVENTS.push({ ...item, epoch }); })
   );
   ALL_TERMS.length = 0;
   Object.entries(DATA_TERMS).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_TERMS.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'terms'); ALL_TERMS.push({ ...item, epoch }); })
   );
   ALL_CULTURE.length = 0;
-  DATA_CULTURE.forEach(item => ALL_CULTURE.push({ ...item }));
+  DATA_CULTURE.forEach(item => { _enrichDatasetItem(item, item.epoch, 'culture'); ALL_CULTURE.push({ ...item }); });
   ALL_FIGURES.length = 0;
   Object.entries(DATA_FIGURES).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_FIGURES.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'figures'); ALL_FIGURES.push({ ...item, epoch }); })
   );
   ALL_MAPS.length = 0;
   Object.entries(DATA_MAPS).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_MAPS.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'maps'); ALL_MAPS.push({ ...item, epoch }); })
   );
   ALL_HISTORIOGRAPHY.length = 0;
   Object.entries(DATA_HISTORIOGRAPHY).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_HISTORIOGRAPHY.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'historiography'); ALL_HISTORIOGRAPHY.push({ ...item, epoch }); })
   );
   ALL_SOURCES.length = 0;
   Object.entries(DATA_SOURCES).forEach(([epoch, arr]) =>
-    arr.forEach(item => ALL_SOURCES.push({ ...item, epoch }))
+    arr.forEach(item => { _enrichDatasetItem(item, epoch, 'sources'); ALL_SOURCES.push({ ...item, epoch }); })
   );
 }
 
@@ -14618,7 +15377,7 @@ function setEdMode(mode) {
     }
   } else if (mode === 'figures') {
     if (!document.getElementById('ed-theme').value) {
-      document.getElementById('ed-theme').value = 'rurik';
+      document.getElementById('ed-theme').value = 'gov';
     }
   } else if (mode === 'maps') {
     if (!document.getElementById('ed-theme').value) {
@@ -15191,7 +15950,7 @@ function startEditCard(keyEncoded) {
     switchEditorTab('add');
     setEdMode('figures');
     document.getElementById('ed-epoch').value = item.epoch || epoch;
-    document.getElementById('ed-theme').value = item.theme || 'rurik';
+    document.getElementById('ed-theme').value = item.theme || 'gov';
     document.getElementById('ed-fig-name').value = item.name || '';
     document.getElementById('ed-fig-years').value = item.years || '';
     document.getElementById('ed-fig-role').value = item.role || '';
@@ -15460,7 +16219,7 @@ initSniperSwipe();
         <div class="ed-field">
           <div class="ed-label">Тема (тег)</div>
           <div class="ed-autocomplete-wrap">
-            <input id="ed-theme" class="ed-input" placeholder="напр. rurik, soc, culture…" autocomplete="off" oninput="edThemeInput(this.value)" onfocus="edThemeInput(this.value)">
+            <input id="ed-theme" class="ed-input" placeholder="напр. gov, mil, econ, soc, cult, for…" autocomplete="off" oninput="edThemeInput(this.value)" onfocus="edThemeInput(this.value)">
             <div class="ed-autocomplete-list" id="ed-ac-list"></div>
           </div>
         </div>
