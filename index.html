@@ -2360,6 +2360,17 @@ body.zen-mode .section.active {
   gap: 8px;
   width: 100%;
 }
+.fc-cult-meta.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+.fc-cult-author-note {
+  font-size: .76rem;
+  color: var(--text2);
+  opacity: 0.55;
+  text-align: center;
+  width: 100%;
+  margin-top: 2px;
+}
 .fc-cult-meta-extra {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2502,13 +2513,16 @@ body.zen-mode .section.active {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: min(94vw, 1400px);
+  width: 94vw;
+  max-width: 94vw;
   cursor: default;
 }
 #lightbox-img {
-  min-width: min(680px, 88vw);
-  max-width: 90vw;
-  max-height: 82vh;
+  max-width: 92vw;
+  max-height: 84vh;
+  min-height: 68vh;
+  width: auto;
+  height: auto;
   border-radius: var(--radius-lg);
   border: 1.5px solid var(--border2);
   box-shadow: 0 0 50px rgba(201,168,76,.18), 0 16px 48px rgba(0,0,0,.8);
@@ -2579,6 +2593,30 @@ body.zen-mode .section.active {
   gap: 8px;
   margin-top: 10px;
   justify-content: center;
+  align-items: center;
+}
+.lb-angle-btn {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: rgba(14, 20, 36, 0.8);
+  color: var(--text2);
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lb-angle-btn:hover {
+  border-color: var(--gold2);
+  color: var(--gold2);
+}
+.lb-angle-btn.active {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.35), rgba(201, 168, 76, 0.15));
+  border-color: var(--gold2);
+  color: #fff6dc;
+  box-shadow: 0 0 10px var(--gold-glow);
 }
 .lb-dot {
   width: 10px;
@@ -2592,6 +2630,13 @@ body.zen-mode .section.active {
   background: var(--gold2);
   transform: scale(1.25);
   box-shadow: 0 0 8px var(--gold-glow);
+}
+@media (max-width: 768px) {
+  #lightbox-img {
+    min-height: 0;
+    max-width: 96vw;
+    max-height: 78vh;
+  }
 }
 @media (max-width: 600px) {
   .lightbox-arrow {
@@ -3006,6 +3051,20 @@ body.zen-mode .section.active {
 }
 .bst-mon-pill strong {
   color: var(--text);
+}
+.bst-mon-pill-ege-author {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.18), rgba(16, 22, 42, 0.85));
+  border: 1px solid rgba(201, 168, 76, 0.65);
+  color: var(--gold2);
+}
+.bst-mon-pill-ege-author strong {
+  color: #fff6dc;
+}
+.bst-mon-author-note {
+  font-size: .75rem;
+  color: var(--text2);
+  opacity: 0.55;
+  margin-top: 6px;
 }
 .bst-mon-lore {
   background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(16, 22, 42, 0.7));
@@ -4367,9 +4426,9 @@ body.zen-mode .topbar {
           <div class="detail" id="fc-detail"></div>
           <div class="fc-culture-back" id="fc-culture-back">
             <div class="fc-cult-title" id="fc-cult-title"></div>
-            <div class="fc-cult-meta">
+            <div class="fc-cult-meta" id="fc-cult-meta">
               <div class="fc-cult-pill"><span>Дата</span><strong id="fc-cult-year"></strong></div>
-              <div class="fc-cult-pill fc-cult-pill-architect"><span id="fc-cult-author-label">🏛 Архитектор</span><strong id="fc-cult-author"></strong></div>
+              <div class="fc-cult-pill fc-cult-pill-architect" id="fc-cult-author-pill"><span id="fc-cult-author-label">🎯 Архитектор (ЕГЭ)</span><strong id="fc-cult-author"></strong></div>
               <div class="fc-cult-pill"><span>Правитель</span><strong id="fc-cult-ruler"></strong></div>
             </div>
             <div class="fc-cult-meta-extra" id="fc-cult-meta-extra" style="display:none">
@@ -4377,6 +4436,7 @@ body.zen-mode .topbar {
               <div class="fc-cult-pill" id="fc-cult-style-pill"><span>🏛 Стиль</span><strong id="fc-cult-style"></strong></div>
             </div>
             <div class="fc-cult-lore" id="fc-cult-lore"></div>
+            <div class="fc-cult-author-note" id="fc-cult-author-note" style="display:none"></div>
           </div>
           <div class="fc-figure-back" id="fc-figure-back" style="display:none">
             <div class="fc-fig-years-large" id="fc-fig-years"></div>
@@ -6026,7 +6086,8 @@ const DATA_CULTURE = [
     "images": [
       "images/arch/arch_001_1.jpg",
       "images/arch/arch_001_2.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_002",
@@ -6047,7 +6108,8 @@ const DATA_CULTURE = [
       "images/arch/arch_002_1.jpg",
       "images/arch/arch_002_2.jpg",
       "images/arch/arch_002_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_003",
@@ -6068,7 +6130,8 @@ const DATA_CULTURE = [
       "images/arch/arch_003_1.jpg",
       "images/arch/arch_003_2.jpg",
       "images/arch/arch_003_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_004",
@@ -6089,7 +6152,8 @@ const DATA_CULTURE = [
       "images/arch/arch_004_1.jpg",
       "images/arch/arch_004_2.jpg",
       "images/arch/arch_004_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_005",
@@ -6110,7 +6174,8 @@ const DATA_CULTURE = [
       "images/arch/arch_005_1.jpg",
       "images/arch/arch_005_2.jpg",
       "images/arch/arch_005_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_006",
@@ -6131,7 +6196,8 @@ const DATA_CULTURE = [
       "images/arch/arch_006_1.jpg",
       "images/arch/arch_006_2.jpg",
       "images/arch/arch_006_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_007",
@@ -6152,7 +6218,8 @@ const DATA_CULTURE = [
       "images/arch/arch_007_1.jpg",
       "images/arch/arch_007_2.jpg",
       "images/arch/arch_007_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_008",
@@ -6173,7 +6240,8 @@ const DATA_CULTURE = [
       "images/arch/arch_008_1.jpg",
       "images/arch/arch_008_2.jpg",
       "images/arch/arch_008_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_009",
@@ -6194,7 +6262,8 @@ const DATA_CULTURE = [
       "images/arch/arch_009_1.jpg",
       "images/arch/arch_009_2.jpg",
       "images/arch/arch_009_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_010",
@@ -6215,7 +6284,8 @@ const DATA_CULTURE = [
       "images/arch/arch_010_1.jpg",
       "images/arch/arch_010_2.jpg",
       "images/arch/arch_010_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_011",
@@ -6230,13 +6300,14 @@ const DATA_CULTURE = [
     "ruler": "Основан преподобным Антонием Римлянином",
     "city": "Великий Новгород",
     "style": "Новгородско-псковское зодчество",
-    "lore": "Мастер Пётр (?) — автор памятника. Один из трёх древнейших соборов Новгородской земли домонгольского периода. Крестово-купольный трёхглавый собор, основанный преподобным Антонием Римлянином при новгородском епископе Иоанне.",
+    "lore": "Один из трёх древнейших соборов Новгородской земли домонгольского периода. Крестово-купольный трёхглавый собор, основанный преподобным Антонием Римлянином при новгородском епископе Иоанне.",
     "image": "images/arch/arch_011_1.jpg",
     "images": [
       "images/arch/arch_011_1.jpg",
       "images/arch/arch_011_2.jpg",
       "images/arch/arch_011_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_012",
@@ -6257,7 +6328,8 @@ const DATA_CULTURE = [
       "images/arch/arch_012_1.jpg",
       "images/arch/arch_012_2.jpg",
       "images/arch/arch_012_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_013",
@@ -6278,7 +6350,8 @@ const DATA_CULTURE = [
       "images/arch/arch_013_1.jpg",
       "images/arch/arch_013_2.jpg",
       "images/arch/arch_013_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_014",
@@ -6299,7 +6372,8 @@ const DATA_CULTURE = [
       "images/arch/arch_014_1.jpg",
       "images/arch/arch_014_2.jpg",
       "images/arch/arch_014_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_015",
@@ -6320,7 +6394,8 @@ const DATA_CULTURE = [
       "images/arch/arch_015_1.jpg",
       "images/arch/arch_015_2.jpg",
       "images/arch/arch_015_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_016",
@@ -6341,7 +6416,8 @@ const DATA_CULTURE = [
       "images/arch/arch_016_1.jpg",
       "images/arch/arch_016_2.jpg",
       "images/arch/arch_016_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_017",
@@ -6362,7 +6438,8 @@ const DATA_CULTURE = [
       "images/arch/arch_017_1.jpg",
       "images/arch/arch_017_2.jpg",
       "images/arch/arch_017_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_018",
@@ -6383,7 +6460,8 @@ const DATA_CULTURE = [
       "images/arch/arch_018_1.jpg",
       "images/arch/arch_018_2.jpg",
       "images/arch/arch_018_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_019",
@@ -6404,7 +6482,8 @@ const DATA_CULTURE = [
       "images/arch/arch_019_1.jpg",
       "images/arch/arch_019_2.jpg",
       "images/arch/arch_019_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_020",
@@ -6425,7 +6504,8 @@ const DATA_CULTURE = [
       "images/arch/arch_020_1.jpg",
       "images/arch/arch_020_2.jpg",
       "images/arch/arch_020_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_021",
@@ -6446,7 +6526,8 @@ const DATA_CULTURE = [
       "images/arch/arch_021_1.jpg",
       "images/arch/arch_021_2.jpg",
       "images/arch/arch_021_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_022",
@@ -6467,7 +6548,8 @@ const DATA_CULTURE = [
       "images/arch/arch_022_1.jpg",
       "images/arch/arch_022_2.jpg",
       "images/arch/arch_022_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_023",
@@ -6482,13 +6564,14 @@ const DATA_CULTURE = [
     "ruler": "Давыд Ростиславич",
     "city": "Смоленск",
     "style": "Крестово-купольный (древнерусское зодчество)",
-    "lore": "Зодчий Пётр Васильев (?) — автор памятника. Шедевр смоленской архитектурной школы конца XII века на реке Смядынь (Пристани). Выдающийся столпообразный храм башнеобразного ярусного типа с высокими трёхлопастными арками.",
+    "lore": "Шедевр смоленской архитектурной школы конца XII века на реке Смядынь (Пристани). Выдающийся столпообразный храм башнеобразного ярусного типа с высокими трёхлопастными арками.",
     "image": "images/arch/arch_023_1.jpg",
     "images": [
       "images/arch/arch_023_1.jpg",
       "images/arch/arch_023_2.jpg",
       "images/arch/arch_023_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_024",
@@ -6509,7 +6592,8 @@ const DATA_CULTURE = [
       "images/arch/arch_024_1.jpg",
       "images/arch/arch_024_2.jpg",
       "images/arch/arch_024_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_025",
@@ -6530,7 +6614,8 @@ const DATA_CULTURE = [
       "images/arch/arch_025_1.jpg",
       "images/arch/arch_025_2.jpg",
       "images/arch/arch_025_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_026",
@@ -6551,7 +6636,8 @@ const DATA_CULTURE = [
       "images/arch/arch_026_1.jpg",
       "images/arch/arch_026_2.jpg",
       "images/arch/arch_026_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_027",
@@ -6572,7 +6658,8 @@ const DATA_CULTURE = [
       "images/arch/arch_027_1.jpg",
       "images/arch/arch_027_2.jpg",
       "images/arch/arch_027_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_028",
@@ -6593,7 +6680,8 @@ const DATA_CULTURE = [
       "images/arch/arch_028_1.jpg",
       "images/arch/arch_028_2.jpg",
       "images/arch/arch_028_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_029",
@@ -6614,7 +6702,8 @@ const DATA_CULTURE = [
       "images/arch/arch_029_1.jpg",
       "images/arch/arch_029_2.jpg",
       "images/arch/arch_029_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_030",
@@ -6635,7 +6724,8 @@ const DATA_CULTURE = [
       "images/arch/arch_030_1.jpg",
       "images/arch/arch_030_2.jpg",
       "images/arch/arch_030_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_031",
@@ -6656,7 +6746,8 @@ const DATA_CULTURE = [
       "images/arch/arch_031_1.jpg",
       "images/arch/arch_031_2.jpg",
       "images/arch/arch_031_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_032",
@@ -6677,7 +6768,8 @@ const DATA_CULTURE = [
       "images/arch/arch_032_1.jpg",
       "images/arch/arch_032_2.jpg",
       "images/arch/arch_032_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_033",
@@ -6698,7 +6790,8 @@ const DATA_CULTURE = [
       "images/arch/arch_033_1.jpg",
       "images/arch/arch_033_2.jpg",
       "images/arch/arch_033_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_034",
@@ -6719,7 +6812,8 @@ const DATA_CULTURE = [
       "images/arch/arch_034_1.jpg",
       "images/arch/arch_034_2.jpg",
       "images/arch/arch_034_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_035",
@@ -6740,7 +6834,8 @@ const DATA_CULTURE = [
       "images/arch/arch_035_1.jpg",
       "images/arch/arch_035_2.jpg",
       "images/arch/arch_035_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_036",
@@ -6761,7 +6856,8 @@ const DATA_CULTURE = [
       "images/arch/arch_036_1.jpg",
       "images/arch/arch_036_2.jpg",
       "images/arch/arch_036_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_037",
@@ -6782,7 +6878,8 @@ const DATA_CULTURE = [
       "images/arch/arch_037_1.jpg",
       "images/arch/arch_037_2.jpg",
       "images/arch/arch_037_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_038",
@@ -6803,7 +6900,8 @@ const DATA_CULTURE = [
       "images/arch/arch_038_1.jpg",
       "images/arch/arch_038_2.jpg",
       "images/arch/arch_038_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_039",
@@ -6814,17 +6912,18 @@ const DATA_CULTURE = [
     "level": "ege",
     "title": "Церковь Вознесения Господня в Коломенском",
     "year": "XVI в. (1528–1532 гг.)",
-    "author": "Петрок Малый (Пётр Фрязин)",
+    "author": "Петрок Малый (предположительно)",
     "ruler": "Василий III",
     "city": "Коломенское (Москва)",
     "style": "Шатровый стиль",
-    "lore": "Зодчий — Петрок Малый (Пётр Фрязин). Первый каменный шатровый храм на Руси, шедевр мировой архитектуры на берегу Москвы-реки. Построен Василием III в честь моления о рождении долгожданного наследника — будущего царя Ивана IV Грозного. Объект Всемирного наследия ЮНЕСКО.",
+    "lore": "Зодчий — Петрок Малый (предположительно). Первый каменный шатровый храм на Руси, шедевр мировой архитектуры на берегу Москвы-реки. Построен Василием III в честь моления о рождении долгожданного наследника — будущего царя Ивана IV Грозного. Объект Всемирного наследия ЮНЕСКО.",
     "image": "images/arch/arch_039_1.jpg",
     "images": [
       "images/arch/arch_039_1.jpg",
       "images/arch/arch_039_2.jpg",
       "images/arch/arch_039_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_040",
@@ -6845,7 +6944,8 @@ const DATA_CULTURE = [
       "images/arch/arch_040_1.jpg",
       "images/arch/arch_040_2.jpg",
       "images/arch/arch_040_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_041",
@@ -6860,13 +6960,14 @@ const DATA_CULTURE = [
     "ruler": "Василий III",
     "city": "Москва",
     "style": "Русско-итальянское возрождение (Кремль XV–XVI вв.)",
-    "lore": "Зодчий — Алевиз Фрязин / Нестор (?). Старейший храм Новодевичьего монастыря, основанного великим князем Василием III в 1524 году в память о взятии и возвращении Смоленска в состав единого Русского государства (1514 г.). Пятиглавый монументальный собор кремлёвского типа.",
+    "lore": "Старейший храм Новодевичьего монастыря, основанного великим князем Василием III в 1524 году в память о взятии и возвращении Смоленска в состав единого Русского государства (1514 г.). Пятиглавый монументальный собор кремлёвского типа.",
     "image": "images/arch/arch_041_1.jpg",
     "images": [
       "images/arch/arch_041_1.jpg",
       "images/arch/arch_041_2.jpg",
       "images/arch/arch_041_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_042",
@@ -6887,7 +6988,8 @@ const DATA_CULTURE = [
       "images/arch/arch_042_1.jpg",
       "images/arch/arch_042_2.jpg",
       "images/arch/arch_042_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_043",
@@ -6908,7 +7010,8 @@ const DATA_CULTURE = [
       "images/arch/arch_043_1.jpg",
       "images/arch/arch_043_2.jpg",
       "images/arch/arch_043_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_044",
@@ -6928,7 +7031,8 @@ const DATA_CULTURE = [
     "images": [
       "images/arch/arch_044_1.jpg",
       "images/arch/arch_044_2.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_045",
@@ -6949,7 +7053,8 @@ const DATA_CULTURE = [
       "images/arch/arch_045_1.jpg",
       "images/arch/arch_045_2.jpg",
       "images/arch/arch_045_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_046",
@@ -6970,7 +7075,8 @@ const DATA_CULTURE = [
       "images/arch/arch_046_1.jpg",
       "images/arch/arch_046_2.jpg",
       "images/arch/arch_046_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_047",
@@ -6991,7 +7097,8 @@ const DATA_CULTURE = [
       "images/arch/arch_047_1.jpg",
       "images/arch/arch_047_2.jpg",
       "images/arch/arch_047_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_048",
@@ -7012,7 +7119,8 @@ const DATA_CULTURE = [
       "images/arch/arch_048_1.jpg",
       "images/arch/arch_048_2.jpg",
       "images/arch/arch_048_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_049",
@@ -7033,7 +7141,8 @@ const DATA_CULTURE = [
       "images/arch/arch_049_1.jpg",
       "images/arch/arch_049_2.jpg",
       "images/arch/arch_049_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_050",
@@ -7054,7 +7163,8 @@ const DATA_CULTURE = [
       "images/arch/arch_050_1.jpg",
       "images/arch/arch_050_2.jpg",
       "images/arch/arch_050_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_051",
@@ -7075,7 +7185,8 @@ const DATA_CULTURE = [
       "images/arch/arch_051_1.jpg",
       "images/arch/arch_051_2.jpg",
       "images/arch/arch_051_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_052",
@@ -7090,13 +7201,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I",
     "city": "Москва",
     "style": "Нарышкинское (московское) барокко",
-    "lore": "Зодчий — Михаил Чоглоков. Монументальная дозорная башня на Садовом кольце, возведённая Петром I в знак благодарности стрельцам полка Л. Сухарева. В ней размещалась Навигацкая школа Якова Брюса — первое техническое училище России. Разрушена в 1934 г.",
+    "lore": "Монументальная дозорная башня на Садовом кольце, возведённая Петром I в знак благодарности стрельцам полка Л. Сухарева. В ней размещалась Навигацкая школа Якова Брюса — первое техническое училище России. Разрушена в 1934 г.",
     "image": "images/arch/arch_052_1.jpg",
     "images": [
       "images/arch/arch_052_1.jpg",
       "images/arch/arch_052_2.jpg",
       "images/arch/arch_052_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_053",
@@ -7111,13 +7223,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (заказ боярина П. В. Шереметева)",
     "city": "Уборы (Московская обл.)",
     "style": "Нарышкинское (московское) барокко",
-    "lore": "Крепостной зодчий Яков Бухвостов — автор памятника. Шедевр «нарышкинского (московского) барокко» в Подмосковье. Ярусный центрический лепестковый храм, украшенный изящной белокаменной резьбой в виде колонок с капителями, гирлянд и резных наличников.",
+    "lore": "Шедевр «нарышкинского (московского) барокко» в Подмосковье. Ярусный центрический лепестковый храм, украшенный изящной белокаменной резьбой в виде колонок с капителями, гирлянд и резных наличников.",
     "image": "images/arch/arch_053_1.jpg",
     "images": [
       "images/arch/arch_053_1.jpg",
       "images/arch/arch_053_2.jpg",
       "images/arch/arch_053_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_054",
@@ -7132,13 +7245,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (заказ боярина Л. К. Нарышкина)",
     "city": "Москва",
     "style": "Нарышкинское (московское) барокко",
-    "lore": "Зодчий — Яков Бухвостов (?). Эталон и символ «нарышкинского барокко» в Москве. Четверик на восьмерике с ярусами белокаменной резьбы и открытыми гульбищами. Построена дядей Петра I боярином Львом Нарышкиным, Пётр I лично жертвовал средства на её украшение.",
+    "lore": "Эталон и символ «нарышкинского барокко» в Москве. Четверик на восьмерике с ярусами белокаменной резьбы и открытыми гульбищами. Построена дядей Петра I боярином Львом Нарышкиным, Пётр I лично жертвовал средства на её украшение.",
     "image": "images/arch/arch_054_1.jpg",
     "images": [
       "images/arch/arch_054_1.jpg",
       "images/arch/arch_054_2.jpg",
       "images/arch/arch_054_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_055",
@@ -7159,7 +7273,8 @@ const DATA_CULTURE = [
       "images/arch/arch_055_1.jpg",
       "images/arch/arch_055_2.jpg",
       "images/arch/arch_055_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_056",
@@ -7174,13 +7289,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (резиденция генерал-губернатора А. Д. Меншикова)",
     "city": "Санкт-Петербург",
     "style": "Петровское барокко",
-    "lore": "Архитекторы — Джованни Мария Фонтана, Готфрид Иоганн Шедель. Первое каменное жилое здание Санкт-Петербурга на Васильевском острове. Эталон петровского барокко с роскошными интерьерами, облицованными голландской плиткой.",
+    "lore": "Первое каменное жилое здание Санкт-Петербурга на Васильевском острове. Эталон петровского барокко с роскошными интерьерами, облицованными голландской плиткой.",
     "image": "images/arch/arch_056_1.jpg",
     "images": [
       "images/arch/arch_056_1.jpg",
       "images/arch/arch_056_2.jpg",
       "images/arch/arch_056_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_057",
@@ -7201,7 +7317,8 @@ const DATA_CULTURE = [
       "images/arch/arch_057_1.jpg",
       "images/arch/arch_057_2.jpg",
       "images/arch/arch_057_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_058",
@@ -7216,13 +7333,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (построен для Ф. Я. Лефорта)",
     "city": "Москва",
     "style": "Петровское барокко",
-    "lore": "Архитектор — Дмитрий Аксамитов. Один из первых образцов петровского барокко в Немецкой слободе Москвы на берегу Яузы. Место проведения знаменитых петровских ассамблей.",
+    "lore": "Один из первых образцов петровского барокко в Немецкой слободе Москвы на берегу Яузы. Место проведения знаменитых петровских ассамблей.",
     "image": "images/arch/arch_058_1.jpg",
     "images": [
       "images/arch/arch_058_1.jpg",
       "images/arch/arch_058_2.jpg",
       "images/arch/arch_058_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_059",
@@ -7237,13 +7355,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I",
     "city": "Санкт-Петербург",
     "style": "Петровское барокко",
-    "lore": "Архитектор — Доменико Трезини. Первый и крупнейший мужской монастырь Санкт-Петербурга, основанный Петром I на месте Невской битвы 1240 г. Место упокоения мощей святого князя Александра Невского.",
+    "lore": "Первый и крупнейший мужской монастырь Санкт-Петербурга, основанный Петром I на месте Невской битвы 1240 г. Место упокоения мощей святого князя Александра Невского.",
     "image": "images/arch/arch_059_1.jpg",
     "images": [
       "images/arch/arch_059_1.jpg",
       "images/arch/arch_059_2.jpg",
       "images/arch/arch_059_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_060",
@@ -7264,7 +7383,8 @@ const DATA_CULTURE = [
       "images/arch/arch_060_1.jpg",
       "images/arch/arch_060_2.jpg",
       "images/arch/arch_060_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_061",
@@ -7279,13 +7399,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I / Анна Иоанновна",
     "city": "Москва",
     "style": "Петровское барокко",
-    "lore": "Архитекторы — Кристоф Конрад, Дмитрий Иванов, Михаил Чоглоков, Иоганн Шумахер. Монументальное здание оружейного склада в северном углу Московского Кремля, заложенное по указу Петра I после побед в Северной войне. Вдоль фасада установлены трофейные пушки войны 1812 г.",
+    "lore": "Монументальное здание оружейного склада в северном углу Московского Кремля, заложенное по указу Петра I после побед в Северной войне. Вдоль фасада установлены трофейные пушки войны 1812 г.",
     "image": "images/arch/arch_061_1.jpg",
     "images": [
       "images/arch/arch_061_1.jpg",
       "images/arch/arch_061_2.jpg",
       "images/arch/arch_061_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_062",
@@ -7306,7 +7427,8 @@ const DATA_CULTURE = [
       "images/arch/arch_062_1.jpg",
       "images/arch/arch_062_2.jpg",
       "images/arch/arch_062_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_063",
@@ -7321,13 +7443,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I",
     "city": "Остров Кижи (Карелия)",
     "style": "Деревянное зодчество",
-    "lore": "Архитектор — Мастер Нестор (по легенде). Всемирно известный 22-главый деревянный храм в Карелии, шедевр русского деревянного зодчества. Срублен из сосны без единого гвоздя (гвозди использовались только в куполах). Объект ЮНЕСКО.",
+    "lore": "Всемирно известный 22-главый деревянный храм в Карелии, шедевр русского деревянного зодчества. Срублен из сосны без единого гвоздя (гвозди использовались только в куполах). Объект ЮНЕСКО.",
     "image": "images/arch/arch_063_1.jpg",
     "images": [
       "images/arch/arch_063_1.jpg",
       "images/arch/arch_063_2.jpg",
       "images/arch/arch_063_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_064",
@@ -7342,13 +7465,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I",
     "city": "Москва",
     "style": "Петровское барокко",
-    "lore": "Архитектор — Иван Зарудный. Храм петровского барокко в Москве, заложенный по личному чертежу Петра I в память о победе над шведами в Полтавской битве (1709 г.).",
+    "lore": "Храм петровского барокко в Москве, заложенный по личному чертежу Петра I в память о победе над шведами в Полтавской битве (1709 г.).",
     "image": "images/arch/arch_064_1.jpg",
     "images": [
       "images/arch/arch_064_1.jpg",
       "images/arch/arch_064_2.jpg",
       "images/arch/arch_064_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_065",
@@ -7363,13 +7487,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (резиденция А. Д. Меншикова)",
     "city": "Ораниенбаум (Ломоносов)",
     "style": "Петровское барокко",
-    "lore": "Архитекторы — Джованни Мария Фонтана, Готфрид Иоганн Шедель. Загородная резиденция светлейшего князя А. Д. Меншикова на берегу Финского залива. Старейший дворцово-парковый ансамбль петровского времени, не подвергшийся разрушению в Великую Отечественную войну.",
+    "lore": "Загородная резиденция светлейшего князя А. Д. Меншикова на берегу Финского залива. Старейший дворцово-парковый ансамбль петровского времени, не подвергшийся разрушению в Великую Отечественную войну.",
     "image": "images/arch/arch_065_1.jpg",
     "images": [
       "images/arch/arch_065_1.jpg",
       "images/arch/arch_065_2.jpg",
       "images/arch/arch_065_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_066",
@@ -7390,7 +7515,8 @@ const DATA_CULTURE = [
       "images/arch/arch_066_1.jpg",
       "images/arch/arch_066_2.jpg",
       "images/arch/arch_066_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_067",
@@ -7405,13 +7531,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I",
     "city": "Петергоф",
     "style": "Петровское барокко",
-    "lore": "Архитекторы — Иоганн Браунштейн, Жан-Батист Леблон, Николо Микетти. Любимый приморский дворец Петра I («моё удовольствие») на самом берегу Финского залива. Голландский домик петровского барокко с первой в России картинной галереей.",
+    "lore": "Любимый приморский дворец Петра I («моё удовольствие») на самом берегу Финского залива. Голландский домик петровского барокко с первой в России картинной галереей.",
     "image": "images/arch/arch_067_1.jpg",
     "images": [
       "images/arch/arch_067_1.jpg",
       "images/arch/arch_067_2.jpg",
       "images/arch/arch_067_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_068",
@@ -7426,13 +7553,14 @@ const DATA_CULTURE = [
     "ruler": "Елизавета Петровна",
     "city": "Москва",
     "style": "Елизаветинское барокко",
-    "lore": "Архитектор — Дмитрий Васильевич Ухтомский. Первая каменная триумфальная арка в Москве в стиле елизаветинского барокко, возведённая в честь коронации императрицы Елизаветы Петровны. Разрушена советскими властями в 1927 г.",
+    "lore": "Первая каменная триумфальная арка в Москве в стиле елизаветинского барокко, возведённая в честь коронации императрицы Елизаветы Петровны. Разрушена советскими властями в 1927 г.",
     "image": "images/arch/arch_068_1.jpg",
     "images": [
       "images/arch/arch_068_1.jpg",
       "images/arch/arch_068_2.jpg",
       "images/arch/arch_068_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_069",
@@ -7453,7 +7581,8 @@ const DATA_CULTURE = [
       "images/arch/arch_069_1.jpg",
       "images/arch/arch_069_2.jpg",
       "images/arch/arch_069_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_070",
@@ -7474,7 +7603,8 @@ const DATA_CULTURE = [
       "images/arch/arch_070_1.jpg",
       "images/arch/arch_070_2.jpg",
       "images/arch/arch_070_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_071",
@@ -7495,7 +7625,8 @@ const DATA_CULTURE = [
       "images/arch/arch_071_1.jpg",
       "images/arch/arch_071_2.jpg",
       "images/arch/arch_071_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_072",
@@ -7516,7 +7647,8 @@ const DATA_CULTURE = [
       "images/arch/arch_072_1.jpg",
       "images/arch/arch_072_2.jpg",
       "images/arch/arch_072_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_073",
@@ -7537,7 +7669,8 @@ const DATA_CULTURE = [
       "images/arch/arch_073_1.jpg",
       "images/arch/arch_073_2.jpg",
       "images/arch/arch_073_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_074",
@@ -7552,13 +7685,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Санкт-Петербург",
     "style": "Классицизм",
-    "lore": "Архитектор — Иван Егорович Старов. Кафедральный храм Александро-Невской лавры в Санкт-Петербурге, выдающийся образец раннего классицизма с шестиколонным портиком, двумя башнями-звонницами и куполом.",
+    "lore": "Кафедральный храм Александро-Невской лавры в Санкт-Петербурге, выдающийся образец раннего классицизма с шестиколонным портиком, двумя башнями-звонницами и куполом.",
     "image": "images/arch/arch_074_1.jpg",
     "images": [
       "images/arch/arch_074_1.jpg",
       "images/arch/arch_074_2.jpg",
       "images/arch/arch_074_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_075",
@@ -7579,7 +7713,8 @@ const DATA_CULTURE = [
       "images/arch/arch_075_1.jpg",
       "images/arch/arch_075_2.jpg",
       "images/arch/arch_075_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_076",
@@ -7600,7 +7735,8 @@ const DATA_CULTURE = [
       "images/arch/arch_076_1.jpg",
       "images/arch/arch_076_2.jpg",
       "images/arch/arch_076_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_077",
@@ -7621,7 +7757,8 @@ const DATA_CULTURE = [
       "images/arch/arch_077_1.jpg",
       "images/arch/arch_077_2.jpg",
       "images/arch/arch_077_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_078",
@@ -7636,13 +7773,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Санкт-Петербург",
     "style": "Классицизм",
-    "lore": "Архитектор — Джакомо Кваренги. Образец строгого классицизма на Университетской набережной Васильевского острова. Восьмиколонный ионический портик на рустованном цоколе с парадной гранитной лестницей.",
+    "lore": "Образец строгого классицизма на Университетской набережной Васильевского острова. Восьмиколонный ионический портик на рустованном цоколе с парадной гранитной лестницей.",
     "image": "images/arch/arch_078_1.jpg",
     "images": [
       "images/arch/arch_078_1.jpg",
       "images/arch/arch_078_2.jpg",
       "images/arch/arch_078_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_079",
@@ -7663,7 +7801,8 @@ const DATA_CULTURE = [
       "images/arch/arch_079_1.jpg",
       "images/arch/arch_079_2.jpg",
       "images/arch/arch_079_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_080",
@@ -7678,13 +7817,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Санкт-Петербург",
     "style": "Классицизм",
-    "lore": "Архитектор — Джакомо Кваренги. Придворный театр Екатерины II на Дворцовой набережной Зимней канавки в стиле строгого классицизма. Построен на фундаментах старого Зимнего дворца Петра I.",
+    "lore": "Придворный театр Екатерины II на Дворцовой набережной Зимней канавки в стиле строгого классицизма. Построен на фундаментах старого Зимнего дворца Петра I.",
     "image": "images/arch/arch_080_1.jpg",
     "images": [
       "images/arch/arch_080_1.jpg",
       "images/arch/arch_080_2.jpg",
       "images/arch/arch_080_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_081",
@@ -7699,13 +7839,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Санкт-Петербург",
     "style": "Классицизм",
-    "lore": "Архитектор — Джакомо Кваренги. Выдающийся памятник строгого классицизма на Садовой улице у Банковского моста с крылатыми грифонами. Подковообразный комплекс с открытыми колоннадами.",
+    "lore": "Выдающийся памятник строгого классицизма на Садовой улице у Банковского моста с крылатыми грифонами. Подковообразный комплекс с открытыми колоннадами.",
     "image": "images/arch/arch_081_1.jpg",
     "images": [
       "images/arch/arch_081_1.jpg",
       "images/arch/arch_081_2.jpg",
       "images/arch/arch_081_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_082",
@@ -7720,13 +7861,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II (подарок внуку Александру Павловичу)",
     "city": "Царское Село (Пушкин)",
     "style": "Классицизм",
-    "lore": "Архитектор — Джакомо Кваренги. Шедевр палладианского классицизма со сквозной коринфской колоннадой. Любимая постоянная резиденция последнего императора Николая II и его семьи с 1904 по 1917 г.",
+    "lore": "Шедевр палладианского классицизма со сквозной коринфской колоннадой. Любимая постоянная резиденция последнего императора Николая II и его семьи с 1904 по 1917 г.",
     "image": "images/arch/arch_082_1.jpg",
     "images": [
       "images/arch/arch_082_1.jpg",
       "images/arch/arch_082_2.jpg",
       "images/arch/arch_082_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_083",
@@ -7741,13 +7883,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II / Александр I",
     "city": "Москва",
     "style": "Классицизм",
-    "lore": "Архитекторы — Джакомо Кваренги, Иван Селехов, Семён Карин. Крупнейший торговый комплекс классической Москвы в Китай-городе на Ильинке. Занимает целый квартал с аркадами, монументальными коринфскими портиками и скруглёнными углами.",
+    "lore": "Крупнейший торговый комплекс классической Москвы в Китай-городе на Ильинке. Занимает целый квартал с аркадами, монументальными коринфскими портиками и скруглёнными углами.",
     "image": "images/arch/arch_083_1.jpg",
     "images": [
       "images/arch/arch_083_1.jpg",
       "images/arch/arch_083_2.jpg",
       "images/arch/arch_083_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_084",
@@ -7768,7 +7911,8 @@ const DATA_CULTURE = [
       "images/arch/arch_084_1.jpg",
       "images/arch/arch_084_2.jpg",
       "images/arch/arch_084_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_085",
@@ -7789,7 +7933,8 @@ const DATA_CULTURE = [
       "images/arch/arch_085_1.jpg",
       "images/arch/arch_085_2.jpg",
       "images/arch/arch_085_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_086",
@@ -7804,13 +7949,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Москва",
     "style": "Псевдоготика (русская готика)",
-    "lore": "Архитектор — Матвей Фёдорович Казаков. Выдающийся памятник русской неоготики (псевдоготики) на въезде в Москву со стороны Петербурга (Ленинградский проспект). Предназначался для отдыха монархов перед коронационным въездом в Москву.",
+    "lore": "Выдающийся памятник русской неоготики (псевдоготики) на въезде в Москву со стороны Петербурга (Ленинградский проспект). Предназначался для отдыха монархов перед коронационным въездом в Москву.",
     "image": "images/arch/arch_086_1.jpg",
     "images": [
       "images/arch/arch_086_1.jpg",
       "images/arch/arch_086_2.jpg",
       "images/arch/arch_086_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_087",
@@ -7825,13 +7971,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II",
     "city": "Санкт-Петербург",
     "style": "Псевдоготика (русская готика)",
-    "lore": "Архитектор — Юрий Матвеевич Фельтен. Шедевр русской псевдоготики (неоготики). Необычный четырёхлистный центрический храм с полосатой бело-розовой отделкой и стрельчатыми башнями, возведённый в честь разгрома турецкого флота в Чесменском сражении 1770 г.",
+    "lore": "Шедевр русской псевдоготики (неоготики). Необычный четырёхлистный центрический храм с полосатой бело-розовой отделкой и стрельчатыми башнями, возведённый в честь разгрома турецкого флота в Чесменском сражении 1770 г.",
     "image": "images/arch/arch_087_1.jpg",
     "images": [
       "images/arch/arch_087_1.jpg",
       "images/arch/arch_087_2.jpg",
       "images/arch/arch_087_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_088",
@@ -7852,7 +7999,8 @@ const DATA_CULTURE = [
       "images/arch/arch_088_1.jpg",
       "images/arch/arch_088_2.jpg",
       "images/arch/arch_088_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_089",
@@ -7867,13 +8015,14 @@ const DATA_CULTURE = [
     "ruler": "Пётр I (дом адмиралтейского советника А. В. Кикина)",
     "city": "Санкт-Петербург",
     "style": "Петровское барокко",
-    "lore": "Архитектор — Андреас Шлютер (?) / Александр Штауберт (реставрация). Один из старейших жилых каменных домов петровского барокко в Санкт-Петербурге. После казни владельца за участие в заговоре царевича Алексея здесь размещалась первая коллекция Кунсткамеры и библиотека.",
+    "lore": "Один из старейших жилых каменных домов петровского барокко в Санкт-Петербурге. После казни владельца за участие в заговоре царевича Алексея здесь размещалась первая коллекция Кунсткамеры и библиотека.",
     "image": "images/arch/arch_089_1.jpg",
     "images": [
       "images/arch/arch_089_1.jpg",
       "images/arch/arch_089_2.jpg",
       "images/arch/arch_089_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_090",
@@ -7894,7 +8043,8 @@ const DATA_CULTURE = [
       "images/arch/arch_090_1.jpg",
       "images/arch/arch_090_2.jpg",
       "images/arch/arch_090_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_091",
@@ -7909,13 +8059,14 @@ const DATA_CULTURE = [
     "ruler": "Елизавета Петровна (заказ барона С. Г. Строганова)",
     "city": "Санкт-Петербург",
     "style": "Елизаветинское барокко",
-    "lore": "Архитектор — Бартоломео Франческо (В. В.) Растрелли. Шедевр елизаветинского барокко на углу Невского проспекта и реки Мойки. Фасад украшен гербом баронов Строгановых и маскаронами львов.",
+    "lore": "Шедевр елизаветинского барокко на углу Невского проспекта и реки Мойки. Фасад украшен гербом баронов Строгановых и маскаронами львов.",
     "image": "images/arch/arch_091_1.jpg",
     "images": [
       "images/arch/arch_091_1.jpg",
       "images/arch/arch_091_2.jpg",
       "images/arch/arch_091_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_092",
@@ -7930,13 +8081,14 @@ const DATA_CULTURE = [
     "ruler": "Елизавета Петровна (для канцлера М. И. Воронцова)",
     "city": "Санкт-Петербург",
     "style": "Елизаветинское барокко",
-    "lore": "Архитектор — Бартоломео Франческо (В. В.) Растрелли. Парадный дворец в стиле елизаветинского барокко на Садовой улице с роскошной кованой чугунной оградой и курдонёром. При Павле I передан Мальтийскому ордену (Мальтийская капелла Д. Кваренги), затем здесь размещался Пажеский корпус.",
+    "lore": "Парадный дворец в стиле елизаветинского барокко на Садовой улице с роскошной кованой чугунной оградой и курдонёром. При Павле I передан Мальтийскому ордену (Мальтийская капелла Д. Кваренги), затем здесь размещался Пажеский корпус.",
     "image": "images/arch/arch_092_1.jpg",
     "images": [
       "images/arch/arch_092_1.jpg",
       "images/arch/arch_092_2.jpg",
       "images/arch/arch_092_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_093",
@@ -7951,13 +8103,14 @@ const DATA_CULTURE = [
     "ruler": "Екатерина II (для графа З. Г. Чернышёва)",
     "city": "Москва",
     "style": "Классицизм",
-    "lore": "Архитектор — Матвей Фёдорович Казаков. Памятник зрелого классицизма на Тверской площади Москвы. Бывшая резиденция московских генерал-губернаторов (в советское время — Моссовет). В 1939 г. здание передвинули на 13,6 метра вглубь квартала при расширении Тверской.",
+    "lore": "Памятник зрелого классицизма на Тверской площади Москвы. Бывшая резиденция московских генерал-губернаторов (в советское время — Моссовет). В 1939 г. здание передвинули на 13,6 метра вглубь квартала при расширении Тверской.",
     "image": "images/arch/arch_093_1.jpg",
     "images": [
       "images/arch/arch_093_1.jpg",
       "images/arch/arch_093_2.jpg",
       "images/arch/arch_093_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_094",
@@ -7978,7 +8131,8 @@ const DATA_CULTURE = [
       "images/arch/arch_094_1.jpg",
       "images/arch/arch_094_2.jpg",
       "images/arch/arch_094_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_095",
@@ -7999,7 +8153,8 @@ const DATA_CULTURE = [
       "images/arch/arch_095_1.jpg",
       "images/arch/arch_095_2.jpg",
       "images/arch/arch_095_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_096",
@@ -8020,7 +8175,8 @@ const DATA_CULTURE = [
       "images/arch/arch_096_1.jpg",
       "images/arch/arch_096_2.jpg",
       "images/arch/arch_096_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_097",
@@ -8041,7 +8197,8 @@ const DATA_CULTURE = [
       "images/arch/arch_097_1.jpg",
       "images/arch/arch_097_2.jpg",
       "images/arch/arch_097_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_098",
@@ -8062,7 +8219,8 @@ const DATA_CULTURE = [
       "images/arch/arch_098_1.jpg",
       "images/arch/arch_098_2.jpg",
       "images/arch/arch_098_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_099",
@@ -8083,7 +8241,8 @@ const DATA_CULTURE = [
       "images/arch/arch_099_1.jpg",
       "images/arch/arch_099_2.jpg",
       "images/arch/arch_099_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_100",
@@ -8104,7 +8263,8 @@ const DATA_CULTURE = [
       "images/arch/arch_100_1.jpg",
       "images/arch/arch_100_2.jpg",
       "images/arch/arch_100_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_101",
@@ -8125,7 +8285,8 @@ const DATA_CULTURE = [
       "images/arch/arch_101_1.jpg",
       "images/arch/arch_101_2.jpg",
       "images/arch/arch_101_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_102",
@@ -8146,7 +8307,8 @@ const DATA_CULTURE = [
       "images/arch/arch_102_1.jpg",
       "images/arch/arch_102_2.jpg",
       "images/arch/arch_102_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_103",
@@ -8167,7 +8329,8 @@ const DATA_CULTURE = [
       "images/arch/arch_103_1.jpg",
       "images/arch/arch_103_2.jpg",
       "images/arch/arch_103_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_104",
@@ -8188,7 +8351,8 @@ const DATA_CULTURE = [
       "images/arch/arch_104_1.jpg",
       "images/arch/arch_104_2.jpg",
       "images/arch/arch_104_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_105",
@@ -8209,7 +8373,8 @@ const DATA_CULTURE = [
       "images/arch/arch_105_1.jpg",
       "images/arch/arch_105_2.jpg",
       "images/arch/arch_105_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_106",
@@ -8224,13 +8389,14 @@ const DATA_CULTURE = [
     "ruler": "Александр I / Николай I",
     "city": "Москва",
     "style": "Ампир (высокий классицизм)",
-    "lore": "Архитекторы — Осип Иванович Бове, Константин Андреевич Тон. Старейший драматический театр Москвы («Дом Островского») на Театральной площади, образующий единый классический ансамбль с Большим театром.",
+    "lore": "Старейший драматический театр Москвы («Дом Островского») на Театральной площади, образующий единый классический ансамбль с Большим театром.",
     "image": "images/arch/arch_106_1.jpg",
     "images": [
       "images/arch/arch_106_1.jpg",
       "images/arch/arch_106_2.jpg",
       "images/arch/arch_106_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_107",
@@ -8245,13 +8411,14 @@ const DATA_CULTURE = [
     "ruler": "Николай I",
     "city": "Санкт-Петербург",
     "style": "Ампир (высокий классицизм)",
-    "lore": "Архитектор — Василий Петрович Стасов. Монументальная триумфальная арка из кованой меди в стиле ампир в память о героях Отечественной войны 1812 г. Увенчана шестёркой коней и крылатой богиней Славы (скульпторы П. Клодт, С. Пименов).",
+    "lore": "Монументальная триумфальная арка из кованой меди в стиле ампир в память о героях Отечественной войны 1812 г. Увенчана шестёркой коней и крылатой богиней Славы (скульпторы П. Клодт, С. Пименов).",
     "image": "images/arch/arch_107_1.jpg",
     "images": [
       "images/arch/arch_107_1.jpg",
       "images/arch/arch_107_2.jpg",
       "images/arch/arch_107_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_108",
@@ -8266,13 +8433,14 @@ const DATA_CULTURE = [
     "ruler": "Николай I",
     "city": "Санкт-Петербург",
     "style": "Ампир (высокий классицизм)",
-    "lore": "Архитектор — Василий Петрович Стасов. Грандиозная чугунная триумфальная арка-пропилеи в стиле ампир на Московском проспекте, возведённая в честь побед русской армии в русско-персидской (1826–1828) и русско-турецкой (1828–1829) войнах.",
+    "lore": "Грандиозная чугунная триумфальная арка-пропилеи в стиле ампир на Московском проспекте, возведённая в честь побед русской армии в русско-персидской (1826–1828) и русско-турецкой (1828–1829) войнах.",
     "image": "images/arch/arch_108_1.jpg",
     "images": [
       "images/arch/arch_108_1.jpg",
       "images/arch/arch_108_2.jpg",
       "images/arch/arch_108_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_109",
@@ -8293,7 +8461,8 @@ const DATA_CULTURE = [
       "images/arch/arch_109_1.jpg",
       "images/arch/arch_109_2.jpg",
       "images/arch/arch_109_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_110",
@@ -8314,7 +8483,8 @@ const DATA_CULTURE = [
       "images/arch/arch_110_1.jpg",
       "images/arch/arch_110_2.jpg",
       "images/arch/arch_110_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_111",
@@ -8329,13 +8499,14 @@ const DATA_CULTURE = [
     "ruler": "Николай I",
     "city": "Санкт-Петербург",
     "style": "Эклектика",
-    "lore": "Архитекторы — Константин Андреевич Тон и Рудольф Желязевич. Главный железнодорожный вокзал Санкт-Петербурга на площади Восстания (Знаменской) в стиле эклектики (неоренессанс), архитектурный близнец-двойник Ленинградского (Николаевского) вокзала в Москве, построенный для первой двухпутной железной дороги Москва — Петербург.",
+    "lore": "Главный железнодорожный вокзал Санкт-Петербурга на площади Восстания (Знаменской) в стиле эклектики (неоренессанс), архитектурный близнец-двойник Ленинградского (Николаевского) вокзала в Москве, построенный для первой двухпутной железной дороги Москва — Петербург.",
     "image": "images/arch/arch_111_1.jpg",
     "images": [
       "images/arch/arch_111_1.jpg",
       "images/arch/arch_111_2.jpg",
       "images/arch/arch_111_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_112",
@@ -8356,7 +8527,8 @@ const DATA_CULTURE = [
       "images/arch/arch_112_1.jpg",
       "images/arch/arch_112_2.jpg",
       "images/arch/arch_112_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_113",
@@ -8377,7 +8549,8 @@ const DATA_CULTURE = [
       "images/arch/arch_113_1.jpg",
       "images/arch/arch_113_2.jpg",
       "images/arch/arch_113_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_114",
@@ -8398,7 +8571,8 @@ const DATA_CULTURE = [
       "images/arch/arch_114_1.jpg",
       "images/arch/arch_114_2.jpg",
       "images/arch/arch_114_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_115",
@@ -8419,7 +8593,8 @@ const DATA_CULTURE = [
       "images/arch/arch_115_1.jpg",
       "images/arch/arch_115_2.jpg",
       "images/arch/arch_115_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_116",
@@ -8440,7 +8615,8 @@ const DATA_CULTURE = [
       "images/arch/arch_116_1.jpg",
       "images/arch/arch_116_2.jpg",
       "images/arch/arch_116_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_117",
@@ -8455,13 +8631,14 @@ const DATA_CULTURE = [
     "ruler": "Александр III",
     "city": "Москва",
     "style": "Псевдорусский стиль",
-    "lore": "Архитектор — Дмитрий Николаевич Чичагов. Монументальное здание в псевдорусском стиле на площади Революции (Воскресенской) рядом с Историческим музеем. В советское время — Центральный музей В. И. Ленина, ныне филиал ГИМ.",
+    "lore": "Монументальное здание в псевдорусском стиле на площади Революции (Воскресенской) рядом с Историческим музеем. В советское время — Центральный музей В. И. Ленина, ныне филиал ГИМ.",
     "image": "images/arch/arch_117_1.jpg",
     "images": [
       "images/arch/arch_117_1.jpg",
       "images/arch/arch_117_2.jpg",
       "images/arch/arch_117_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_118",
@@ -8476,13 +8653,14 @@ const DATA_CULTURE = [
     "ruler": "Александр III",
     "city": "Москва",
     "style": "Псевдорусский стиль",
-    "lore": "Архитекторы — Николай Иванович Поздеев, Пётр Бойцов, Иван Поздеев. Живописный купеческий особняк-терем в псевдорусском стиле на Большой Якиманке. Шатровые крыши, полихромные изразцы, фигурная кладка и резные каменные крыльца. С 1979 г. резиденция посла Франции.",
+    "lore": "Живописный купеческий особняк-терем в псевдорусском стиле на Большой Якиманке. Шатровые крыши, полихромные изразцы, фигурная кладка и резные каменные крыльца. С 1979 г. резиденция посла Франции.",
     "image": "images/arch/arch_118_1.jpg",
     "images": [
       "images/arch/arch_118_1.jpg",
       "images/arch/arch_118_2.jpg",
       "images/arch/arch_118_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_119",
@@ -8503,7 +8681,8 @@ const DATA_CULTURE = [
       "images/arch/arch_119_1.jpg",
       "images/arch/arch_119_2.jpg",
       "images/arch/arch_119_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_120",
@@ -8518,13 +8697,14 @@ const DATA_CULTURE = [
     "ruler": "Александр II / Николай II",
     "city": "Москва",
     "style": "Псевдорусский стиль",
-    "lore": "Архитекторы — Николай Шохин, Ипполит Монигетти, Георгий Макаев. Один из старейших научно-технических музеев мира на Новой площади в псевдорусском / неорусском стиле, основанный по инициативе Общества любителей естествознания после Политехнической выставки 1872 г.",
+    "lore": "Один из старейших научно-технических музеев мира на Новой площади в псевдорусском / неорусском стиле, основанный по инициативе Общества любителей естествознания после Политехнической выставки 1872 г.",
     "image": "images/arch/arch_120_1.jpg",
     "images": [
       "images/arch/arch_120_1.jpg",
       "images/arch/arch_120_2.jpg",
       "images/arch/arch_120_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_121",
@@ -8545,7 +8725,8 @@ const DATA_CULTURE = [
       "images/arch/arch_121_1.jpg",
       "images/arch/arch_121_2.jpg",
       "images/arch/arch_121_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_122",
@@ -8566,7 +8747,8 @@ const DATA_CULTURE = [
       "images/arch/arch_122_1.jpg",
       "images/arch/arch_122_2.jpg",
       "images/arch/arch_122_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_123",
@@ -8587,7 +8769,8 @@ const DATA_CULTURE = [
       "images/arch/arch_123_1.jpg",
       "images/arch/arch_123_2.jpg",
       "images/arch/arch_123_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_124",
@@ -8608,7 +8791,8 @@ const DATA_CULTURE = [
       "images/arch/arch_124_1.jpg",
       "images/arch/arch_124_2.jpg",
       "images/arch/arch_124_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_125",
@@ -8629,7 +8813,8 @@ const DATA_CULTURE = [
       "images/arch/arch_125_1.jpg",
       "images/arch/arch_125_2.jpg",
       "images/arch/arch_125_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_126",
@@ -8650,7 +8835,8 @@ const DATA_CULTURE = [
       "images/arch/arch_126_1.jpg",
       "images/arch/arch_126_2.jpg",
       "images/arch/arch_126_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_127",
@@ -8665,13 +8851,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Куликово поле (Тульская обл.)",
     "style": "Неорусский стиль (модерн)",
-    "lore": "Архитектор — Алексей Викторович Щусев. Храм-памятник на месте Куликовской битвы 1380 г. Выдающийся памятник неорусского стиля / модерна, сочетающий мотивы древней псковской и новгородской архитектуры со шлемовидными башнями.",
+    "lore": "Храм-памятник на месте Куликовской битвы 1380 г. Выдающийся памятник неорусского стиля / модерна, сочетающий мотивы древней псковской и новгородской архитектуры со шлемовидными башнями.",
     "image": "images/arch/arch_127_1.jpg",
     "images": [
       "images/arch/arch_127_1.jpg",
       "images/arch/arch_127_2.jpg",
       "images/arch/arch_127_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_128",
@@ -8692,7 +8879,8 @@ const DATA_CULTURE = [
       "images/arch/arch_128_1.jpg",
       "images/arch/arch_128_2.jpg",
       "images/arch/arch_128_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_129",
@@ -8707,13 +8895,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Москва",
     "style": "Эклектика",
-    "lore": "Архитекторы — Роман Иванович Клейн, инж. В. Г. Шухов. Семиэтажный универмаг на углу Петровки и Театральной площади. Построен в стиле неоготики (европейского модерна) с использованием новейших металлических конструкций и монолитного железобетона.",
+    "lore": "Семиэтажный универмаг на углу Петровки и Театральной площади. Построен в стиле неоготики (европейского модерна) с использованием новейших металлических конструкций и монолитного железобетона.",
     "image": "images/arch/arch_129_1.jpg",
     "images": [
       "images/arch/arch_129_1.jpg",
       "images/arch/arch_129_2.jpg",
       "images/arch/arch_129_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_130",
@@ -8728,13 +8917,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Санкт-Петербург",
     "style": "Модерн",
-    "lore": "Архитектор — Гавриил Васильевич Барановский. Шедевр раннего модерна на углу Невского проспекта и Малой Садовой улицы. Огромный арочный витражный фасад со скульптурами А. Адамсона («Промышленность», «Торговля», «Наука», «Искусство»).",
+    "lore": "Шедевр раннего модерна на углу Невского проспекта и Малой Садовой улицы. Огромный арочный витражный фасад со скульптурами А. Адамсона («Промышленность», «Торговля», «Наука», «Искусство»).",
     "image": "images/arch/arch_130_1.jpg",
     "images": [
       "images/arch/arch_130_1.jpg",
       "images/arch/arch_130_2.jpg",
       "images/arch/arch_130_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_131",
@@ -8749,13 +8939,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Санкт-Петербург",
     "style": "Модерн",
-    "lore": "Архитектор — Павел Юльевич Сюзор. Символ петербургского модерна на Невском проспекте у канала Грибоедова. Шестиэтажное здание с металлическим каркасом, скульптурами валькирий и венчающим стеклянным куполом со стеклянным глобусом.",
+    "lore": "Символ петербургского модерна на Невском проспекте у канала Грибоедова. Шестиэтажное здание с металлическим каркасом, скульптурами валькирий и венчающим стеклянным куполом со стеклянным глобусом.",
     "image": "images/arch/arch_131_1.jpg",
     "images": [
       "images/arch/arch_131_1.jpg",
       "images/arch/arch_131_2.jpg",
       "images/arch/arch_131_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_132",
@@ -8770,13 +8961,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Москва",
     "style": "Модерн",
-    "lore": "Архитектор — Фёдор Осипович Шехтель. Образец рационального модерна на Биржевой площади в Китай-городе. Фасад отличается чётким ритмом больших остеклённых плоскостей, глазурованной плиткой и лаконичным декором.",
+    "lore": "Образец рационального модерна на Биржевой площади в Китай-городе. Фасад отличается чётким ритмом больших остеклённых плоскостей, глазурованной плиткой и лаконичным декором.",
     "image": "images/arch/arch_132_1.jpg",
     "images": [
       "images/arch/arch_132_1.jpg",
       "images/arch/arch_132_2.jpg",
       "images/arch/arch_132_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_133",
@@ -8791,13 +8983,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II (заказ П. П. Рябушинского)",
     "city": "Москва",
     "style": "Модерн",
-    "lore": "Архитектор — Фёдор Осипович Шехтель. Памятник рационального модерна в Страстном переулке, построенный для газеты предпринимателя Павла Рябушинского. Каркасная система с огромными витражными окнами типографских цехов.",
+    "lore": "Памятник рационального модерна в Страстном переулке, построенный для газеты предпринимателя Павла Рябушинского. Каркасная система с огромными витражными окнами типографских цехов.",
     "image": "images/arch/arch_133_1.jpg",
     "images": [
       "images/arch/arch_133_1.jpg",
       "images/arch/arch_133_2.jpg",
       "images/arch/arch_133_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_134",
@@ -8812,13 +9005,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Москва",
     "style": "Модерн",
-    "lore": "Архитектор — Фёдор Осипович Шехтель. Памятник рационального модерна в Малом Черкасском переулке. Лаконичный фасад с ритмом вертикальных эркеров, минимализмом отделки и максимальной площадью витринного остекления.",
+    "lore": "Памятник рационального модерна в Малом Черкасском переулке. Лаконичный фасад с ритмом вертикальных эркеров, минимализмом отделки и максимальной площадью витринного остекления.",
     "image": "images/arch/arch_134_1.jpg",
     "images": [
       "images/arch/arch_134_1.jpg",
       "images/arch/arch_134_2.jpg",
       "images/arch/arch_134_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_135",
@@ -8833,13 +9027,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Москва",
     "style": "Эклектика",
-    "lore": "Архитектор — Виктор Александрович Мазырин. Необычный особняк на Воздвиженке в испано-мавританском стиле (мануэлино). Арсений Морозов вдохновился португальским дворцом Пена в Синтре. Стены украшены витыми канатами и каменными ракушками.",
+    "lore": "Необычный особняк на Воздвиженке в испано-мавританском стиле (мануэлино). Арсений Морозов вдохновился португальским дворцом Пена в Синтре. Стены украшены витыми канатами и каменными ракушками.",
     "image": "images/arch/arch_135_1.jpg",
     "images": [
       "images/arch/arch_135_1.jpg",
       "images/arch/arch_135_2.jpg",
       "images/arch/arch_135_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_136",
@@ -8854,13 +9049,14 @@ const DATA_CULTURE = [
     "ruler": "Николай II",
     "city": "Санкт-Петербург",
     "style": "Модерн",
-    "lore": "Архитекторы — Владимир Александрович Липский, Константин де Рошфор. Универмаг эпохи модерна на углу набережной Мойки и Гороховой улицы. Угловая башня со стеклянным куполом и кадуцеем — жезлом бога торговли Меркурия.",
+    "lore": "Универмаг эпохи модерна на углу набережной Мойки и Гороховой улицы. Угловая башня со стеклянным куполом и кадуцеем — жезлом бога торговли Меркурия.",
     "image": "images/arch/arch_136_1.jpg",
     "images": [
       "images/arch/arch_136_1.jpg",
       "images/arch/arch_136_2.jpg",
       "images/arch/arch_136_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_137",
@@ -8881,7 +9077,8 @@ const DATA_CULTURE = [
       "images/arch/arch_137_1.jpg",
       "images/arch/arch_137_2.jpg",
       "images/arch/arch_137_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_138",
@@ -8902,7 +9099,8 @@ const DATA_CULTURE = [
       "images/arch/arch_138_1.jpg",
       "images/arch/arch_138_2.jpg",
       "images/arch/arch_138_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_139",
@@ -8923,7 +9121,8 @@ const DATA_CULTURE = [
       "images/arch/arch_139_1.jpg",
       "images/arch/arch_139_2.jpg",
       "images/arch/arch_139_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_140",
@@ -8944,7 +9143,8 @@ const DATA_CULTURE = [
       "images/arch/arch_140_1.jpg",
       "images/arch/arch_140_2.jpg",
       "images/arch/arch_140_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_141",
@@ -8959,13 +9159,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Конструктивизм (авангард)",
-    "lore": "Архитектор — Илья Александрович Голосов. Шедевр конструктивизма на Лесной улице. Композиция построена на врезке вертикального остеклённого цилиндра лестничной клетки в глухой кубический объём здания.",
+    "lore": "Шедевр конструктивизма на Лесной улице. Композиция построена на врезке вертикального остеклённого цилиндра лестничной клетки в глухой кубический объём здания.",
     "image": "images/arch/arch_141_1.jpg",
     "images": [
       "images/arch/arch_141_1.jpg",
       "images/arch/arch_141_2.jpg",
       "images/arch/arch_141_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_142",
@@ -8986,7 +9187,8 @@ const DATA_CULTURE = [
       "images/arch/arch_142_1.jpg",
       "images/arch/arch_142_2.jpg",
       "images/arch/arch_142_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_143",
@@ -9007,7 +9209,8 @@ const DATA_CULTURE = [
       "images/arch/arch_143_1.jpg",
       "images/arch/arch_143_2.jpg",
       "images/arch/arch_143_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_144",
@@ -9028,7 +9231,8 @@ const DATA_CULTURE = [
       "images/arch/arch_144_1.jpg",
       "images/arch/arch_144_2.jpg",
       "images/arch/arch_144_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_145",
@@ -9043,13 +9247,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Конструктивизм (авангард)",
-    "lore": "Архитектор — Константин Степанович Мельников. Клуб профсоюза химиков на Плющихе в стиле советского авангарда и конструктивизма. Характеризуется полукруглым остеклённым фасадом с наружными дуговыми лестницами.",
+    "lore": "Клуб профсоюза химиков на Плющихе в стиле советского авангарда и конструктивизма. Характеризуется полукруглым остеклённым фасадом с наружными дуговыми лестницами.",
     "image": "images/arch/arch_145_1.jpg",
     "images": [
       "images/arch/arch_145_1.jpg",
       "images/arch/arch_145_2.jpg",
       "images/arch/arch_145_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_146",
@@ -9064,13 +9269,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Конструктивизм (авангард)",
-    "lore": "Архитектор — Алексей Викторович Щусев. Монументальный административный комплекс эпохи позднего конструктивизма на углу Садовой-Спасской и Орликова переулка. Скруглённые углы, ленточные окна и контраст терракотово-оранжевого кирпича.",
+    "lore": "Монументальный административный комплекс эпохи позднего конструктивизма на углу Садовой-Спасской и Орликова переулка. Скруглённые углы, ленточные окна и контраст терракотово-оранжевого кирпича.",
     "image": "images/arch/arch_146_1.jpg",
     "images": [
       "images/arch/arch_146_1.jpg",
       "images/arch/arch_146_2.jpg",
       "images/arch/arch_146_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_147",
@@ -9090,7 +9296,8 @@ const DATA_CULTURE = [
     "images": [
       "images/arch/arch_147_1.jpg",
       "images/arch/arch_147_2.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_148",
@@ -9105,13 +9312,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Алексей Викторович Щусев, Леонид Савельев, Освальд Стапран. Одна из первых советских грандиозных гостиниц на Охотном Ряду в стиле постконструктивизма / сталинского ампира. Легендарна своей асимметрией двух крыльев главного фасада, якобы утверждённых лично Сталиным.",
+    "lore": "Одна из первых советских грандиозных гостиниц на Охотном Ряду в стиле постконструктивизма / сталинского ампира. Легендарна своей асимметрией двух крыльев главного фасада, якобы утверждённых лично Сталиным.",
     "image": "images/arch/arch_148_1.jpg",
     "images": [
       "images/arch/arch_148_1.jpg",
       "images/arch/arch_148_2.jpg",
       "images/arch/arch_148_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_149",
@@ -9126,13 +9334,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Каро Семёнович Алабян, Василий Николаевич Симбирцев. Монументальное здание в стиле сталинского ампира на Суворовской площади. Построено в форме гигантской пятиконечной советской звезды — символа Красной армии.",
+    "lore": "Монументальное здание в стиле сталинского ампира на Суворовской площади. Построено в форме гигантской пятиконечной советской звезды — символа Красной армии.",
     "image": "images/arch/arch_149_1.jpg",
     "images": [
       "images/arch/arch_149_1.jpg",
       "images/arch/arch_149_2.jpg",
       "images/arch/arch_149_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_150",
@@ -9147,13 +9356,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Леонид Михайлович Поляков, Александр Борисович Борецкий. Одна из семи «сталинских высоток» на Комсомольской площади. Самая компактная из высоток (136 м), её интерьеры вдохновлены стилем московского нарышкинского барокко и древнерусского терема.",
+    "lore": "Одна из семи «сталинских высоток» на Комсомольской площади. Самая компактная из высоток (136 м), её интерьеры вдохновлены стилем московского нарышкинского барокко и древнерусского терема.",
     "image": "images/arch/arch_150_1.jpg",
     "images": [
       "images/arch/arch_150_1.jpg",
       "images/arch/arch_150_2.jpg",
       "images/arch/arch_150_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_151",
@@ -9174,7 +9384,8 @@ const DATA_CULTURE = [
       "images/arch/arch_151_1.jpg",
       "images/arch/arch_151_2.jpg",
       "images/arch/arch_151_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_152",
@@ -9189,13 +9400,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Алексей Николаевич Душкин, Борис Сергеевич Мезенцев. «Сталинская высотка» высотой 138 метров на месте снесённых Красных ворот. Уникальна сложнейшим строительством с искусственной заморозкой грунта над наклонным ходом станции метро «Красные Ворота».",
+    "lore": "«Сталинская высотка» высотой 138 метров на месте снесённых Красных ворот. Уникальна сложнейшим строительством с искусственной заморозкой грунта над наклонным ходом станции метро «Красные Ворота».",
     "image": "images/arch/arch_152_1.jpg",
     "images": [
       "images/arch/arch_152_1.jpg",
       "images/arch/arch_152_2.jpg",
       "images/arch/arch_152_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_153",
@@ -9216,7 +9428,8 @@ const DATA_CULTURE = [
       "images/arch/arch_153_1.jpg",
       "images/arch/arch_153_2.jpg",
       "images/arch/arch_153_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_154",
@@ -9231,13 +9444,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Владимир Георгиевич Гельфрейх, Михаил Адольфович Минкус. «Сталинская высотка» (172 м) на Смоленской-Сенной площади. Характеризуется строгой вертикальной устремлённостью; шатровый шпиль был смонтирован из облегчённых металлоконструкций в 1952 г.",
+    "lore": "«Сталинская высотка» (172 м) на Смоленской-Сенной площади. Характеризуется строгой вертикальной устремлённостью; шатровый шпиль был смонтирован из облегчённых металлоконструкций в 1952 г.",
     "image": "images/arch/arch_154_1.jpg",
     "images": [
       "images/arch/arch_154_1.jpg",
       "images/arch/arch_154_2.jpg",
       "images/arch/arch_154_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_155",
@@ -9252,13 +9466,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин / Н. С. Хрущёв",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Аркадий Григорьевич Мордвинов, Вячеслав Олтаржевский. Вторая по высоте «сталинская высотка» (206 м со шпилем) в начале Кутузовского проспекта на излучине Москвы-реки. Открыта в 1957 г. и названа в честь родины Н. С. Хрущёва и 300-летия воссоединения Украины с Россией.",
+    "lore": "Вторая по высоте «сталинская высотка» (206 м со шпилем) в начале Кутузовского проспекта на излучине Москвы-реки. Открыта в 1957 г. и названа в честь родины Н. С. Хрущёва и 300-летия воссоединения Украины с Россией.",
     "image": "images/arch/arch_155_1.jpg",
     "images": [
       "images/arch/arch_155_1.jpg",
       "images/arch/arch_155_2.jpg",
       "images/arch/arch_155_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_156",
@@ -9273,13 +9488,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Михаил Васильевич Посохин, Ашот Ашотович Мндоянц. «Сталинская высотка» («Дом авиаторов», 156 м) на Садовом кольце у зоопарка. Квартиры здесь получали ведущие авиаконструкторы, лётчики-испытатели и учёные авиационной промышленности.",
+    "lore": "«Сталинская высотка» («Дом авиаторов», 156 м) на Садовом кольце у зоопарка. Квартиры здесь получали ведущие авиаконструкторы, лётчики-испытатели и учёные авиационной промышленности.",
     "image": "images/arch/arch_156_1.jpg",
     "images": [
       "images/arch/arch_156_1.jpg",
       "images/arch/arch_156_2.jpg",
       "images/arch/arch_156_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_157",
@@ -9294,13 +9510,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин / Н. С. Хрущёв",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Георгий Владимирович Щуко, Евгений Михайлович Столяров. Монументальное трёхъярусное центральное здание ВДНХ со шпилем и золотой звездой (высота 97 м) в стиле триумфального сталинского ампира, прославляющее достижения Советского Союза.",
+    "lore": "Монументальное трёхъярусное центральное здание ВДНХ со шпилем и золотой звездой (высота 97 м) в стиле триумфального сталинского ампира, прославляющее достижения Советского Союза.",
     "image": "images/arch/arch_157_1.jpg",
     "images": [
       "images/arch/arch_157_1.jpg",
       "images/arch/arch_157_2.jpg",
       "images/arch/arch_157_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_158",
@@ -9321,7 +9538,8 @@ const DATA_CULTURE = [
       "images/arch/arch_158_1.jpg",
       "images/arch/arch_158_2.jpg",
       "images/arch/arch_158_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_159",
@@ -9342,7 +9560,8 @@ const DATA_CULTURE = [
       "images/arch/arch_159_1.jpg",
       "images/arch/arch_159_2.jpg",
       "images/arch/arch_159_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_160",
@@ -9357,13 +9576,14 @@ const DATA_CULTURE = [
     "ruler": "Л. И. Брежнев",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Виктор Андреев, Т. Заикин, В. Стейскал (при участии французских зодчих). Грандиозный полукруглый отель советского модернизма на проспекте Мира у ВДНХ, построенный совместно советскими и французскими архитекторами к XXII Олимпийским играм 1980 года в Москве.",
+    "lore": "Грандиозный полукруглый отель советского модернизма на проспекте Мира у ВДНХ, построенный совместно советскими и французскими архитекторами к XXII Олимпийским играм 1980 года в Москве.",
     "image": "images/arch/arch_160_1.jpg",
     "images": [
       "images/arch/arch_160_1.jpg",
       "images/arch/arch_160_2.jpg",
       "images/arch/arch_160_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_161",
@@ -9378,13 +9598,14 @@ const DATA_CULTURE = [
     "ruler": "Л. И. Брежнев",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Михаил Васильевич Посохин, Ашот Мндоянц, В. Свирский. Штаб-квартира Совета экономической взаимопомощи на берегу Москвы-реки в стиле советского модернизма. Комплекс включает 31-этажную башню в виде раскрытой книги и конференц-зал цилиндрической формы.",
+    "lore": "Свирский. Штаб-квартира Совета экономической взаимопомощи на берегу Москвы-реки в стиле советского модернизма. Комплекс включает 31-этажную башню в виде раскрытой книги и конференц-зал цилиндрической формы.",
     "image": "images/arch/arch_161_1.jpg",
     "images": [
       "images/arch/arch_161_1.jpg",
       "images/arch/arch_161_2.jpg",
       "images/arch/arch_161_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_162",
@@ -9399,13 +9620,14 @@ const DATA_CULTURE = [
     "ruler": "Л. И. Брежнев / М. С. Горбачёв",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Юрий Платонов, Л. Барщ, А. Батырева, С. Захаров. Монументальный комплекс советского модернизма и постмодернизма на Ленинском проспекте у Воробьёвых гор. Увенчан сложными золотистыми пространственными металлическими конструкциями («золотые мозги»).",
+    "lore": "Монументальный комплекс советского модернизма и постмодернизма на Ленинском проспекте у Воробьёвых гор. Увенчан сложными золотистыми пространственными металлическими конструкциями («золотые мозги»).",
     "image": "images/arch/arch_162_1.jpg",
     "images": [
       "images/arch/arch_162_1.jpg",
       "images/arch/arch_162_2.jpg",
       "images/arch/arch_162_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_163",
@@ -9426,7 +9648,8 @@ const DATA_CULTURE = [
       "images/arch/arch_163_1.jpg",
       "images/arch/arch_163_2.jpg",
       "images/arch/arch_163_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_164",
@@ -9441,13 +9664,14 @@ const DATA_CULTURE = [
     "ruler": "Л. И. Брежнев",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Михаил Васильевич Посохин, Борис Тхор, Л. Аранаускас. Крупнейший в Европе крытый стадион советского модернизма на проспекте Мира, возведённый к XXII летним Олимпийским играм 1980 года в Москве с уникальной мембранной висячей кровлей.",
+    "lore": "Аранаускас. Крупнейший в Европе крытый стадион советского модернизма на проспекте Мира, возведённый к XXII летним Олимпийским играм 1980 года в Москве с уникальной мембранной висячей кровлей.",
     "image": "images/arch/arch_164_1.jpg",
     "images": [
       "images/arch/arch_164_1.jpg",
       "images/arch/arch_164_2.jpg",
       "images/arch/arch_164_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_165",
@@ -9462,13 +9686,14 @@ const DATA_CULTURE = [
     "ruler": "Л. И. Брежнев",
     "city": "Санкт-Петербург",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Сергей Владимирович Савин, Борис Игоревич Артюшин. Шедевр советского брутализма и модернизма на Тихорецком проспекте Санкт-Петербурга. 77-метровая башня-тюльпан с полыми железобетонными зубцами для испытаний космических манипуляторов и роботизированных систем.",
+    "lore": "Шедевр советского брутализма и модернизма на Тихорецком проспекте Санкт-Петербурга. 77-метровая башня-тюльпан с полыми железобетонными зубцами для испытаний космических манипуляторов и роботизированных систем.",
     "image": "images/arch/arch_165_1.jpg",
     "images": [
       "images/arch/arch_165_1.jpg",
       "images/arch/arch_165_2.jpg",
       "images/arch/arch_165_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_166",
@@ -9483,13 +9708,14 @@ const DATA_CULTURE = [
     "ruler": "Н. С. Хрущёв",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — Александр Васильевич Власов, Игорь Рожин, Николай Уллас, Александр Хряков. Главный стадион страны в Лужниках (ранее Центральный стадион им. В. И. Ленина). Арена церемоний открытия и закрытия Олимпиады 1980 года и финального матча Чемпионата мира по футболу 2018 года.",
+    "lore": "Главный стадион страны в Лужниках (ранее Центральный стадион им. В. И. Ленина). Арена церемоний открытия и закрытия Олимпиады 1980 года и финального матча Чемпионата мира по футболу 2018 года.",
     "image": "images/arch/arch_166_1.jpg",
     "images": [
       "images/arch/arch_166_1.jpg",
       "images/arch/arch_166_2.jpg",
       "images/arch/arch_166_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_167",
@@ -9504,13 +9730,14 @@ const DATA_CULTURE = [
     "ruler": "В. В. Путин",
     "city": "Сочи",
     "style": "Современная архитектура (хай-тек)",
-    "lore": "Авторы проекта — Архитектурное бюро Populous, инж. Деймон Лавель. Главный стадион XXII зимних Олимпийских игр 2014 года в Сочи (Олимпийский парк, Сириус), где прошли церемонии открытия и закрытия Олимпиады. Назван в честь горной вершины Главного Кавказского хребта («Фишт» — белая голова).",
+    "lore": "Деймон Лавель. Главный стадион XXII зимних Олимпийских игр 2014 года в Сочи (Олимпийский парк, Сириус), где прошли церемонии открытия и закрытия Олимпиады. Назван в честь горной вершины Главного Кавказского хребта («Фишт» — белая голова).",
     "image": "images/arch/arch_167_1.jpg",
     "images": [
       "images/arch/arch_167_1.jpg",
       "images/arch/arch_167_2.jpg",
       "images/arch/arch_167_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_168",
@@ -9525,13 +9752,14 @@ const DATA_CULTURE = [
     "ruler": "В. В. Путин",
     "city": "Сочи",
     "style": "Современная архитектура (хай-тек)",
-    "lore": "Авторы проекта — Архитектурное бюро «Моспроект-4», арх. Андрей Боков. Главная хоккейная арена зимних Олимпийских игр 2014 года в Сочи. Архитектурный образ здания напоминает гигантскую застывшую каплю росы со светодиодным куполом, меняющим цвет.",
+    "lore": "Андрей Боков. Главная хоккейная арена зимних Олимпийских игр 2014 года в Сочи. Архитектурный образ здания напоминает гигантскую застывшую каплю росы со светодиодным куполом, меняющим цвет.",
     "image": "images/arch/arch_168_1.jpg",
     "images": [
       "images/arch/arch_168_1.jpg",
       "images/arch/arch_168_2.jpg",
       "images/arch/arch_168_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_170",
@@ -9552,7 +9780,8 @@ const DATA_CULTURE = [
       "images/arch/arch_170_1.jpg",
       "images/arch/arch_170_2.jpg",
       "images/arch/arch_170_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_171",
@@ -9573,7 +9802,8 @@ const DATA_CULTURE = [
       "images/arch/arch_171_1.jpg",
       "images/arch/arch_171_2.jpg",
       "images/arch/arch_171_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_172",
@@ -9594,7 +9824,8 @@ const DATA_CULTURE = [
       "images/arch/arch_172_1.jpg",
       "images/arch/arch_172_2.jpg",
       "images/arch/arch_172_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_173",
@@ -9615,7 +9846,8 @@ const DATA_CULTURE = [
       "images/arch/arch_173_1.jpg",
       "images/arch/arch_173_2.jpg",
       "images/arch/arch_173_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_174",
@@ -9630,13 +9862,14 @@ const DATA_CULTURE = [
     "ruler": "Алексей Михайлович / Фёдор Алексеевич (заказ митрополита Ионы Сысоевича)",
     "city": "Ростов Великий",
     "style": "Русское узорочье",
-    "lore": "Зодчий Пётр Досаев (предположительно) — автор памятника. Грандиозная резиденция ростовских митрополитов на берегу озера Неро, созданная по замыслу митрополита Ионы III Сысоевича как образ «Небесного Иерусалима». Включает белокаменные крепостные стены с башнями, знаменитую звонницу, надвратные церкви Воскресения и Иоанна Богослова, Красную и Белую палаты. Широко известен по съёмкам фильма «Иван Васильевич меняет профессию».",
+    "lore": "Грандиозная резиденция ростовских митрополитов на берегу озера Неро, созданная по замыслу митрополита Ионы III Сысоевича как образ «Небесного Иерусалима». Включает белокаменные крепостные стены с башнями, знаменитую звонницу, надвратные церкви Воскресения и Иоанна Богослова, Красную и Белую палаты. Широко известен по съёмкам фильма «Иван Васильевич меняет профессию».",
     "image": "images/arch/arch_174_1.jpg",
     "images": [
       "images/arch/arch_174_1.jpg",
       "images/arch/arch_174_2.jpg",
       "images/arch/arch_174_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_175",
@@ -9657,7 +9890,8 @@ const DATA_CULTURE = [
       "images/arch/arch_175_1.jpg",
       "images/arch/arch_175_2.jpg",
       "images/arch/arch_175_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_176",
@@ -9678,7 +9912,8 @@ const DATA_CULTURE = [
       "images/arch/arch_176_1.jpg",
       "images/arch/arch_176_2.jpg",
       "images/arch/arch_176_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_177",
@@ -9699,7 +9934,8 @@ const DATA_CULTURE = [
       "images/arch/arch_177_1.jpg",
       "images/arch/arch_177_2.jpg",
       "images/arch/arch_177_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_178",
@@ -9720,7 +9956,8 @@ const DATA_CULTURE = [
       "images/arch/arch_178_1.jpg",
       "images/arch/arch_178_2.jpg",
       "images/arch/arch_178_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_179",
@@ -9741,7 +9978,8 @@ const DATA_CULTURE = [
       "images/arch/arch_179_1.jpg",
       "images/arch/arch_179_2.jpg",
       "images/arch/arch_179_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_180",
@@ -9762,7 +10000,8 @@ const DATA_CULTURE = [
       "images/arch/arch_180_1.jpg",
       "images/arch/arch_180_2.jpg",
       "images/arch/arch_180_3.jpg"
-    ]
+    ],
+    "authorEge": true
   },
   {
     "id": "cult_arch_181",
@@ -9777,13 +10016,14 @@ const DATA_CULTURE = [
     "ruler": "И. В. Сталин",
     "city": "Москва",
     "style": "Сталинский ампир (советский монументальный классицизм)",
-    "lore": "Архитекторы — Алексей Михайлович Рухлядев, Владимир Фёдорович Кринский. Главное архитектурное сооружение канала Москва — Волга («порт пяти морей»), решённое в виде двухпалубного речного лайнера с высокой центральной башней и 27-метровым позолоченным шпилем со звездой. Украшен галереями-аркадами и 24 фарфоровыми медальонами со сценами советских строек первой и второй пятилеток.",
+    "lore": "Главное архитектурное сооружение канала Москва — Волга («порт пяти морей»), решённое в виде двухпалубного речного лайнера с высокой центральной башней и 27-метровым позолоченным шпилем со звездой. Украшен галереями-аркадами и 24 фарфоровыми медальонами со сценами советских строек первой и второй пятилеток.",
     "image": "images/arch/arch_181_1.jpg",
     "images": [
       "images/arch/arch_181_1.jpg",
       "images/arch/arch_181_2.jpg",
       "images/arch/arch_181_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_182",
@@ -9798,13 +10038,14 @@ const DATA_CULTURE = [
     "ruler": "Н. С. Хрущёв",
     "city": "Москва",
     "style": "Советский модернизм",
-    "lore": "Архитекторы — И. Покровский, Ф. Новиков, В. Егерев, В. Кубасов, Б. Палуй, М. Хажакян. Знаковый манифест советского модернизма эпохи «оттепели», созданный молодым авторским коллективом после отказа от «архитектурных излишеств» (постановление 1955 г.). Сочетает открытые стеклянные витражи, лёгкие бетонные конструкции, мозаичные панно и свободную интеграцию корпусов в парковый ландшафт.",
+    "lore": "Знаковый манифест советского модернизма эпохи «оттепели», созданный молодым авторским коллективом после отказа от «архитектурных излишеств» (постановление 1955 г.). Сочетает открытые стеклянные витражи, лёгкие бетонные конструкции, мозаичные панно и свободную интеграцию корпусов в парковый ландшафт.",
     "image": "images/arch/arch_182_1.jpg",
     "images": [
       "images/arch/arch_182_1.jpg",
       "images/arch/arch_182_2.jpg",
       "images/arch/arch_182_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_183",
@@ -9819,13 +10060,14 @@ const DATA_CULTURE = [
     "ruler": "Б. Н. Ельцин / В. В. Путин / Д. А. Медведев",
     "city": "Москва",
     "style": "Современная архитектура (хай-тек)",
-    "lore": "Авторы проекта — Т. Вильямс, Ф. Никандров, Б. Тхор, С. Чобан и др.. Крупнейший деловой район и высотный ансамбль современной России на Пресненской набережной. Объединяет самые высокие небоскрёбы Европы (башни «Федерация», «Око», «Меркурий», «Эволюция» в форме спирали ДНК), став символом архитектуры РФ XXI века.",
+    "lore": "Крупнейший деловой район и высотный ансамбль современной России на Пресненской набережной. Объединяет самые высокие небоскрёбы Европы (башни «Федерация», «Око», «Меркурий», «Эволюция» в форме спирали ДНК), став символом архитектуры РФ XXI века.",
     "image": "images/arch/arch_183_1.jpg",
     "images": [
       "images/arch/arch_183_1.jpg",
       "images/arch/arch_183_2.jpg",
       "images/arch/arch_183_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_184",
@@ -9840,13 +10082,14 @@ const DATA_CULTURE = [
     "ruler": "В. В. Путин",
     "city": "Москва",
     "style": "Современная архитектура (хай-тек)",
-    "lore": "Авторы проекта — С. Кузнецов, арх. бюро Diller Scofidio + Renfro, ТПО «Резерв». Современный ландшафтно-архитектурный парк в историческом центре Москвы на месте снесённой гостиницы «Россия», открытый к 870-летию столицы (2017 г.). Главные архитектурные доминанты — 70-метровая безопорная консоль «Парящего моста» над Москвой-рекой и концертный зал под огромной «стеклянной корой».",
+    "lore": "Современный ландшафтно-архитектурный парк в историческом центре Москвы на месте снесённой гостиницы «Россия», открытый к 870-летию столицы (2017 г.). Главные архитектурные доминанты — 70-метровая безопорная консоль «Парящего моста» над Москвой-рекой и концертный зал под огромной «стеклянной корой».",
     "image": "images/arch/arch_184_1.jpg",
     "images": [
       "images/arch/arch_184_1.jpg",
       "images/arch/arch_184_2.jpg",
       "images/arch/arch_184_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_arch_185",
@@ -9861,13 +10104,14 @@ const DATA_CULTURE = [
     "ruler": "В. В. Путин",
     "city": "Кубинка (Московская обл.)",
     "style": "Русско-византийский монументальный стиль",
-    "lore": "Архитекторы — Арх. Дмитрий Смирнов, скульптор Даши Намдаков. Патриарший собор Воскресения Христова, возведённый к 75-летию Победы в Великой Отечественной войне. В пропорциях собора зашифрованы ключевые числа ВОВ: диаметр барабана главного купола — 19,45 м, высота звонницы — 75 м, высота малого купола — 14,18 м (1418 дней и ночей войны). Вокруг храма проходит музейный комплекс «Дорога памяти».",
+    "lore": "Патриарший собор Воскресения Христова, возведённый к 75-летию Победы в Великой Отечественной войне. В пропорциях собора зашифрованы ключевые числа ВОВ: диаметр барабана главного купола — 19,45 м, высота звонницы — 75 м, высота малого купола — 14,18 м (1418 дней и ночей войны). Вокруг храма проходит музейный комплекс «Дорога памяти».",
     "image": "images/arch/arch_185_1.jpg",
     "images": [
       "images/arch/arch_185_1.jpg",
       "images/arch/arch_185_2.jpg",
       "images/arch/arch_185_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_oranta",
@@ -9921,13 +10165,14 @@ const DATA_CULTURE = [
     "ruler": "Ярослав Мудрый",
     "city": "Киев",
     "style": "Крестово-купольный (древнерусское зодчество)",
-    "lore": "Основатели — Преподобные Антоний и Феодосий Печерские. Один из первых и важнейших монастырей Древней Руси, основанный в 1051 г. при Ярославе Мудром в пещерах близ Киева. Стал главным духовным и культурным центром Киевской Руси, центром летописания (именно здесь монах Нестор создал «Повесть временных лет»).",
+    "lore": "Один из первых и важнейших монастырей Древней Руси, основанный в 1051 г. при Ярославе Мудром в пещерах близ Киева. Стал главным духовным и культурным центром Киевской Руси, центром летописания (именно здесь монах Нестор создал «Повесть временных лет»).",
     "image": "images/arch/arch_169_1.jpg",
     "images": [
       "images/arch/arch_169_1.jpg",
       "images/arch/arch_169_2.jpg",
       "images/arch/arch_169_3.jpg"
-    ]
+    ],
+    "authorEge": false
   },
   {
     "id": "cult_novg_psaltir",
@@ -11406,6 +11651,16 @@ function getCultureCategory(item) {
   if (cat === 'lit') return 'lit';
   return 'arch';
 }
+function isAnonymousArchAuthor(author) {
+  const a = String(author || '').trim();
+  if (!a || a === '—') return true;
+  return /^(неизвестен|византийские|владимиро-суздальские|новгородские|псковские|смоленские|ростовские|греческие|мастера|русские мастера|итальянские и русские|ярославские мастера)/i.test(a);
+}
+function isAuthorQuizEligible(item) {
+  if (!item || !item.author || isAnonymousArchAuthor(item.author)) return false;
+  if (getCultureCategory(item) === 'arch') return item.authorEge === true;
+  return true;
+}
 function getCultureCategoryLabel(cat) {
   const key = (cat === 'music' || cat === 'art') ? 'music' : (CULTURE_CATEGORIES[cat] ? cat : 'arch');
   return CULTURE_CATEGORIES[key]?.label || CULTURE_CATEGORIES.arch.label;
@@ -12810,12 +13065,40 @@ function renderCard(){
     // Information strictly on back of card
     document.getElementById('fc-cult-title').textContent = e.title || '';
     document.getElementById('fc-cult-year').textContent = e.year || '—';
+    const fcMetaEl = document.getElementById('fc-cult-meta');
+    const fcAuthorPill = document.getElementById('fc-cult-author-pill');
     const fcAuthorLbl = document.getElementById('fc-cult-author-label');
-    if (fcAuthorLbl) {
-      const cat = getCultureCategory(e);
-      fcAuthorLbl.textContent = cat === 'arch' ? '🏛 Архитектор' : (cat === 'paint' ? '🎨 Художник / Мастер' : (cat === 'sculp' ? '🗿 Скульптор' : (cat === 'music' ? '🎭 Композитор' : '📜 Автор')));
+    const fcAuthorVal = document.getElementById('fc-cult-author');
+    const fcAuthorNote = document.getElementById('fc-cult-author-note');
+    const cat = getCultureCategory(e);
+    if (cat === 'arch') {
+      if (e.authorEge === true) {
+        if (fcMetaEl) fcMetaEl.classList.remove('two-col');
+        if (fcAuthorPill) fcAuthorPill.style.display = '';
+        if (fcAuthorLbl) fcAuthorLbl.textContent = '🎯 Архитектор (ЕГЭ)';
+        if (fcAuthorVal) fcAuthorVal.textContent = e.author || '—';
+        if (fcAuthorNote) fcAuthorNote.style.display = 'none';
+      } else {
+        if (fcMetaEl) fcMetaEl.classList.add('two-col');
+        if (fcAuthorPill) fcAuthorPill.style.display = 'none';
+        if (fcAuthorNote) {
+          if (!isAnonymousArchAuthor(e.author)) {
+            fcAuthorNote.textContent = `Архитектор (не для ЕГЭ): ${e.author}`;
+            fcAuthorNote.style.display = '';
+          } else {
+            fcAuthorNote.style.display = 'none';
+          }
+        }
+      }
+    } else {
+      if (fcMetaEl) fcMetaEl.classList.remove('two-col');
+      if (fcAuthorPill) fcAuthorPill.style.display = '';
+      if (fcAuthorLbl) {
+        fcAuthorLbl.textContent = cat === 'paint' ? '🎨 Художник / Мастер' : (cat === 'sculp' ? '🗿 Скульптор' : (cat === 'music' ? '🎭 Композитор' : '📜 Автор'));
+      }
+      if (fcAuthorVal) fcAuthorVal.textContent = e.author || 'Неизвестен';
+      if (fcAuthorNote) fcAuthorNote.style.display = 'none';
     }
-    document.getElementById('fc-cult-author').textContent = e.author || 'Неизвестен';
     document.getElementById('fc-cult-ruler').textContent = e.ruler || '—';
     const extraMetaEl = document.getElementById('fc-cult-meta-extra');
     const cityPillEl = document.getElementById('fc-cult-city-pill');
@@ -13830,16 +14113,21 @@ function buildDateQuizQuestion(target, primaryPool, directionOverride) {
 function generateQuiz(){
   const rawPool = filteredEvents.length >= 1 ? filteredEvents : getEpochSource();
   const isDatesMode = !['maps','culture','figures','terms','historiography','sources'].includes(currentMode);
-  const pool = isDatesMode ? rawPool.filter(isQuizEligibleDateCard) : rawPool;
+  let pool = isDatesMode ? rawPool.filter(isQuizEligibleDateCard) : rawPool;
+  if (currentMode === 'culture' && cultureTarget === 'author') {
+    pool = pool.filter(isAuthorQuizEligible);
+  }
   const minRequired = (currentMode === 'culture' || currentMode === 'maps' || currentMode === 'historiography' || currentMode === 'sources' || isDatesMode) ? 1 : 4;
   const qzMedia = document.getElementById('qz-media');
   if (qzMedia) qzMedia.classList.remove('show');
 
   if(pool.length < minRequired){
     document.getElementById('qz-label').textContent = '';
-    document.getElementById('qz-text').textContent = (isDatesMode && rawPool.length > 0)
-      ? 'В этой теме только обзорные сводки культуры. Откройте раздел «🏛 Культура» или выберите «Все темы».'
-      : 'Нужно минимум 4 карточки для теста. Выберите «Все темы».';
+    document.getElementById('qz-text').textContent = (currentMode === 'culture' && cultureTarget === 'author')
+      ? 'В этой эпохе нет памятников архитектуры с обязательным для ЕГЭ архитектором. Выберите «Название» / «Правитель» или «Все эпохи».'
+      : ((isDatesMode && rawPool.length > 0)
+        ? 'В этой теме только обзорные сводки культуры. Откройте раздел «🏛 Культура» или выберите «Все темы».'
+        : 'Нужно минимум 4 карточки для теста. Выберите «Все темы».');
     document.getElementById('qz-options').innerHTML = '';
     return;
   }
@@ -13964,9 +14252,12 @@ function generateQuiz(){
     document.getElementById('qz-label').textContent = `Вопрос ${quizCount} · ${qContext} · ${meta.label}`;
     document.getElementById('qz-text').textContent  = meta.q;
 
-    let poolDistractors = ALL_CULTURE.filter(x => getCultureCategory(x) === cat).map(x => x[cultureTarget]).filter(v => v && v !== correctVal);
+    let poolDistractors = ALL_CULTURE
+      .filter(x => getCultureCategory(x) === cat && (cultureTarget !== 'author' || isAuthorQuizEligible(x)))
+      .map(x => x[cultureTarget])
+      .filter(v => v && v !== correctVal);
     if (poolDistractors.length < 3) {
-      poolDistractors = [...poolDistractors, ...ALL_CULTURE.map(x => x[cultureTarget]).filter(v => v && v !== correctVal)];
+      poolDistractors = [...poolDistractors, ...ALL_CULTURE.filter(x => cultureTarget !== 'author' || isAuthorQuizEligible(x)).map(x => x[cultureTarget]).filter(v => v && v !== correctVal)];
     }
     const uniqueWrong = [...new Set(poolDistractors)];
     options = shuffle([...shuffle(uniqueWrong).slice(0, 3), correctVal]);
@@ -14849,10 +15140,21 @@ function getAcceptableSourceVariants(target) {
 function generateInputQuestion() {
   const rawPool = filteredEvents.length > 0 ? filteredEvents : getEpochSource();
   const isDatesMode = !['maps','culture','figures','terms','historiography','sources'].includes(currentMode);
-  const pool = isDatesMode
+  let pool = isDatesMode
     ? (rawPool.filter(isQuizEligibleDateCard).length > 0 ? rawPool.filter(isQuizEligibleDateCard) : getEpochSource().filter(isQuizEligibleDateCard))
     : rawPool;
-  if (pool.length === 0) return;
+  if (currentMode === 'culture' && cultureTarget === 'author') {
+    pool = pool.filter(isAuthorQuizEligible);
+  }
+  if (pool.length === 0) {
+    if (currentMode === 'culture' && cultureTarget === 'author') {
+      const promptLabel = document.getElementById('inp-prompt-label');
+      const promptText  = document.getElementById('inp-prompt-text');
+      if (promptLabel) promptLabel.textContent = 'Нет обязательных для ЕГЭ архитекторов в этой эпохе';
+      if (promptText) promptText.textContent = 'Переключите цель на «Название» / «Правитель» или выберите «Все эпохи».';
+    }
+    return;
+  }
 
   inputAnswered = false;
   inputCount++;
@@ -15457,7 +15759,7 @@ function generateAutoSniperQuestion(epoch) {
     const idx = Math.floor(Math.random() * cultPool.length);
     const item = cultPool[idx];
     if (isTrue) {
-      if (item.author && item.author !== 'Неизвестен' && item.author !== '—') {
+      if (isAuthorQuizEligible(item)) {
         return {
           id: `auto_cult_${Date.now()}_${Math.random()}`,
           epoch: ep,
@@ -15488,7 +15790,7 @@ function generateAutoSniperQuestion(epoch) {
     } else {
       const others = cultPool.filter((_, i) => i !== idx);
       const other = others[Math.floor(Math.random() * others.length)];
-      if (item.author && other.author && item.author !== other.author && other.author !== 'Неизвестен') {
+      if (isAuthorQuizEligible(item) && isAuthorQuizEligible(other) && item.author !== other.author) {
         return {
           id: `auto_cult_${Date.now()}_${Math.random()}`,
           epoch: ep,
@@ -16405,7 +16707,7 @@ function updateLightboxView() {
   if (dots) {
     dots.style.display = showNav ? 'flex' : 'none';
     dots.innerHTML = lightboxGallery.map((_, i) =>
-      `<span class="lb-dot ${i === lightboxCurrentIndex ? 'active' : ''}" onclick="setLightboxIndex(${i})"></span>`
+      `<button type="button" class="lb-angle-btn ${i === lightboxCurrentIndex ? 'active' : ''}" onclick="setLightboxIndex(${i})">${i + 1}</button>`
     ).join('');
   }
 }
@@ -16769,7 +17071,14 @@ function renderBestiary() {
            </div>`
         : '';
 
-      const authorRoleLabel = cat === 'lit' ? 'Автор' : (cat === 'music' ? 'Композитор' : (cat === 'paint' ? 'Иконописец/мастер' : (cat === 'sculp' ? 'Скульптор' : 'Зодчий')));
+      const authorRoleLabel = cat === 'lit' ? 'Автор' : (cat === 'music' ? 'Композитор' : (cat === 'paint' ? 'Иконописец/мастер' : (cat === 'sculp' ? 'Скульптор' : 'Архитектор')));
+      const isArchCard = cat === 'arch';
+      const bstAuthorPillHtml = isArchCard
+        ? (e.authorEge === true ? `<span class="bst-mon-pill bst-mon-pill-ege-author">🎯 Архитектор (ЕГЭ): <strong>${escHtml(e.author || '—')}</strong></span>` : '')
+        : `<span class="bst-mon-pill">🎨 ${authorRoleLabel}: <strong>${escHtml(e.author || 'Неизвестен')}</strong></span>`;
+      const bstAuthorNoteHtml = (isArchCard && e.authorEge !== true && !isAnonymousArchAuthor(e.author))
+        ? `<div class="bst-mon-author-note">Архитектор (не для ЕГЭ): ${escHtml(e.author)}</div>`
+        : '';
 
       return `<div class="bst-mon-card">
         <div class="bst-mon-media-col" onmouseenter="activeCultureMonumentId='${escHtml(e.id)}'">
@@ -16786,7 +17095,7 @@ function renderBestiary() {
           </div>
           <div class="bst-mon-meta">
             <span class="bst-mon-pill">📅 <strong>${escHtml(e.year || '—')}</strong></span>
-            <span class="bst-mon-pill">🎨 ${authorRoleLabel}: <strong>${escHtml(e.author || 'Неизвестен')}</strong></span>
+            ${bstAuthorPillHtml}
             <span class="bst-mon-pill">👑 Правитель: <strong>${escHtml(e.ruler || '—')}</strong></span>
             ${e.city ? `<span class="bst-mon-pill">📍 Город: <strong>${escHtml(e.city)}</strong></span>` : ''}
             ${e.style ? `<span class="bst-mon-pill">🏛 Стиль: <strong>${escHtml(e.style)}</strong></span>` : ''}
@@ -16796,6 +17105,7 @@ function renderBestiary() {
             <span class="bst-mon-lore-label">📜 Исторический контекст и значение</span>
             ${escHtml(e.lore || '')}
           </div>
+          ${bstAuthorNoteHtml}
         </div>
       </div>`;
     }).join('')}</div>`;
@@ -17399,15 +17709,27 @@ function idbGetAllCultureGallery() {
   });
 }
 
+const ARCH_IMG_CACHE_VER = '2026arch4';
+const LS_ARCH_GALLERY_MIGRATION_KEY = 'rus-trainer-arch-v4-reset';
+
+function _withArchCacheBust(src) {
+  if (!src || typeof src !== 'string') return '';
+  if (src.startsWith('images/arch/') && !src.includes('?')) {
+    return `${src}?v=${ARCH_IMG_CACHE_VER}`;
+  }
+  return src;
+}
+
 function getCultureBaseImages(monObj) {
   if (!monObj || typeof monObj !== 'object') return [];
   const out = [];
   if (Array.isArray(monObj.images)) {
     for (const src of monObj.images) {
-      if (src && !out.includes(src)) out.push(src);
+      const url = _withArchCacheBust(src);
+      if (url && !out.includes(url)) out.push(url);
     }
   }
-  const single = monObj.imageUrl || monObj.image;
+  const single = _withArchCacheBust(monObj.imageUrl || monObj.image);
   if (single && !out.includes(single)) out.unshift(single);
   return out.slice(0, 3);
 }
@@ -17429,11 +17751,24 @@ function getCultureGallery(item) {
   if (id) {
     const customList = CUSTOM_CULTURE_GALLERY[id];
     if (Array.isArray(customList)) {
-      const valid = customList.filter(Boolean);
-      if (valid.length > 0) return valid.slice(0, 3);
+      // Keep only genuine user data URLs or paths still present in baseList (drop stale deleted legacy arch_NNN.webp!)
+      const valid = customList.filter(src =>
+        typeof src === 'string' && src && (src.startsWith('data:') || baseList.includes(_withArchCacheBust(src)))
+      ).map(_withArchCacheBust);
+      if (valid.length > 0) {
+        if (valid.length < baseList.length) {
+          const merged = [...valid];
+          for (const b of baseList) {
+            if (merged.length >= 3) break;
+            if (!merged.includes(b)) merged.push(b);
+          }
+          return merged.slice(0, 3);
+        }
+        return valid.slice(0, 3);
+      }
     }
     const single = CUSTOM_CULTURE_IMAGES[id];
-    if (single) {
+    if (single && single.startsWith('data:')) {
       if (baseList.length > 1) return [single, ...baseList.slice(1)].slice(0, 3);
       return [single];
     }
@@ -17555,17 +17890,37 @@ function updateActiveCultureDom() {
 
 async function initCultureGalleryFromStorage() {
   const legacySaved = _readCultureGallerySync();
+  const needsArchV4Purge = !localStorage.getItem(LS_ARCH_GALLERY_MIGRATION_KEY);
+  const archIdSet = new Set(
+    (typeof DATA_CULTURE !== 'undefined' ? DATA_CULTURE : [])
+      .filter(c => c && getCultureCategory(c) === 'arch')
+      .map(c => c.id)
+  );
 
   // 1. Authoritative load from IndexedDB 'EnnuiCultureGalleryDB' (store 'galleries')
   try {
     const idbRecords = await idbGetAllCultureGallery();
     if (idbRecords && typeof idbRecords === 'object') {
       for (const [cultId, images] of Object.entries(idbRecords)) {
+        if (needsArchV4Purge && archIdSet.has(cultId)) {
+          // One-time cleanup of stale pre-v4 single-slot arch photos (e.g. broken legacy images/arch/*.webp)
+          delete CUSTOM_CULTURE_GALLERY[cultId];
+          delete CUSTOM_CULTURE_IMAGES[cultId];
+          try { await idbDeleteCultureGallery(cultId); } catch(e) {}
+          continue;
+        }
         if (Array.isArray(images) && images.length > 0) {
           CUSTOM_CULTURE_GALLERY[cultId] = images.slice(0, 3);
           CUSTOM_CULTURE_IMAGES[cultId] = images[0] || '';
         }
       }
+    }
+    if (needsArchV4Purge) {
+      for (const cid of archIdSet) {
+        delete CUSTOM_CULTURE_GALLERY[cid];
+        delete CUSTOM_CULTURE_IMAGES[cid];
+      }
+      try { localStorage.setItem(LS_ARCH_GALLERY_MIGRATION_KEY, '1'); } catch(e) {}
     }
 
     // 2. Transparent one-time migration from legacy localStorage keys into IndexedDB, then free 5MB LS quota
@@ -17574,6 +17929,7 @@ async function initCultureGalleryFromStorage() {
       let migratedAll = true;
       for (const [k, arr] of legacyEntries) {
         if (!arr || !arr.length) continue;
+        if (needsArchV4Purge && archIdSet.has(k)) continue;
         if (!CUSTOM_CULTURE_GALLERY[k] || !CUSTOM_CULTURE_GALLERY[k].length) {
           CUSTOM_CULTURE_GALLERY[k] = arr.slice(0, 3);
           CUSTOM_CULTURE_IMAGES[k] = arr[0] || '';
