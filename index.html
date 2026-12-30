@@ -54,8 +54,7 @@
   --blur:      blur(18px);
   --shadow-gold: 0 0 40px rgba(201,168,76,.08), 0 4px 32px rgba(0,0,0,.55);
   --ff-brand:  'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --ff-serif:  var(--font-sans);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ff-sans:   var(--font-sans);
 }
 
@@ -73,10 +72,13 @@
 /* =========================================================
    BACKGROUND  — SVG ornament + radial glow
    ========================================================= */
+html, body, button, input, select, textarea {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  font-feature-settings: "lnum" 1, "tnum" 1 !important;
+}
 body {
   font-family: var(--font-sans);
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
   background-color: var(--bg0);
   color: var(--text);
   min-height: 100vh;
@@ -84,14 +86,14 @@ body {
   overflow-x: hidden;
   position: relative;
 }
-button, input, select, textarea,
 .year, .card-face .year, .card-counter, .score-pill, .score-pill strong,
 .top-streak-pill, .top-streak-pill strong, .sniper-streak-pill, .sniper-streak-pill strong,
 .quiz-question, .quiz-opt, .input-field, .input-counter, .input-prompt-text,
 .sort-chip, .sort-item, .bst-tl-year, .bst-mon-pill, .fc-cult-pill,
 .fc-fig-years-pill, .fc-fig-years-large, .fc-map-period-pill, .subperiod-count, .lb-angle-counter {
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums !important;
+  font-feature-settings: "lnum" 1, "tnum" 1 !important;
 }
 
 /* Layered background — controlled by JS divs below */
@@ -190,7 +192,7 @@ header p {
 .dot-wrong   { background: var(--red);    box-shadow: 0 0 6px var(--red); }
 .dot-streak  { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
 .dot-total   { background: var(--gold2);  box-shadow: 0 0 6px var(--gold2); }
-.score-pill strong { font-family: var(--ff-serif); font-size: 1rem; color: var(--text); }
+.score-pill strong { font-family: var(--font-sans); font-size: 1rem; color: var(--text); }
 
 /* =========================================================
    DAILY GOAL & STREAK (ОГОНЁК)
@@ -227,7 +229,7 @@ header p {
 }
 .top-streak-pill strong,
 .daily-goal-pill strong {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: .95rem;
   color: var(--text);
 }
@@ -365,7 +367,7 @@ header p {
   filter: drop-shadow(0 0 10px rgba(201,168,76,.35));
 }
 .empty-placeholder .ep-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.75rem;
   font-weight: 600;
   color: var(--gold2);
@@ -569,7 +571,7 @@ header p {
 .card-back { transform: rotateY(180deg); }
 
 .card-face .fc-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   font-weight: 600;
   color: #f4efe6;
@@ -579,14 +581,14 @@ header p {
   text-shadow: 0 1px 4px rgba(0,0,0,.6);
 }
 .card-face .event {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.85rem;
   font-weight: 600;
   color: var(--text);
   line-height: 1.3;
 }
 .card-face .year {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 3rem;
   font-weight: 700;
   background: linear-gradient(135deg, var(--gold2), var(--gold));
@@ -636,7 +638,7 @@ header p {
 }
 .card-counter {
   color: #f2ede4;
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
   min-width: 80px;
@@ -673,7 +675,7 @@ header p {
   margin-bottom: 10px;
 }
 .quiz-question .q-text {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text);
@@ -690,7 +692,7 @@ header p {
 }
 .quiz-question .q-main {
   display: block;
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text);
@@ -721,7 +723,7 @@ header p {
   padding: 18px 14px;
   cursor: pointer;
   text-align: center;
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--text);
@@ -832,7 +834,7 @@ header p {
   justify-content: center;
 }
 .sniper-statement-text {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.18rem;
   line-height: 1.6;
   color: #f1ede4;
@@ -1056,7 +1058,7 @@ header p {
   user-select: none;
 }
 .match-card.term-side {
-  font-family: var(--ff-serif); font-size: 1.2rem; font-weight: 600;
+  font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600;
   justify-content: center; text-align: center;
 }
 .match-card.def-side {
@@ -1114,13 +1116,13 @@ header p {
 }
 .input-counter {
   color: #d6cebf;
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: .03em;
 }
 .input-prompt-label {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
   color: #eae3d5;
@@ -1230,7 +1232,7 @@ header p {
   transition: border-color .2s;
 }
 .review-card:hover { border-color: var(--border2); }
-.review-card .rv-q  { font-family: var(--ff-serif); font-size: 1.0rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.review-card .rv-q  { font-family: var(--font-sans); font-size: 1.0rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
 .review-card .rv-your { color: var(--red);   font-size: .83rem; margin-bottom: 2px; }
 .review-card .rv-ans  { color: var(--green); font-size: .83rem; }
 
@@ -1832,7 +1834,7 @@ input[type=range]#bg-dim-slider::-webkit-slider-thumb {
 }
 #editor-close-btn:hover { border-color: var(--border2); color: var(--text); }
 
-.ed-title { font-family: var(--ff-serif); font-size: 1.3rem; color: var(--gold2); font-weight: 600; }
+.ed-title { font-family: var(--font-sans); font-size: 1.3rem; color: var(--gold2); font-weight: 600; }
 
 /* Editor tabs */
 .ed-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
@@ -2100,7 +2102,7 @@ body.zen-mode .section.active {
   transform: scale(1.15) rotate(-3deg);
 }
 .cult-slot-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--gold2);
@@ -2361,7 +2363,7 @@ body.zen-mode .section.active {
   gap: 10px;
 }
 .fc-cult-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.65rem;
   font-weight: 700;
   color: var(--gold2);
@@ -2546,7 +2548,7 @@ body.zen-mode .section.active {
 }
 #lightbox-caption {
   margin-top: 14px;
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--gold2);
@@ -2952,14 +2954,14 @@ body.zen-mode .section.active {
   flex-wrap: wrap;
 }
 .bst-tl-year {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--gold2);
   line-height: 1.2;
 }
 .bst-tl-event {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.18rem;
   font-weight: 600;
   color: var(--text);
@@ -2996,7 +2998,7 @@ body.zen-mode .section.active {
   transform: translateY(-2px);
 }
 .bst-term-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--gold2);
@@ -3054,7 +3056,7 @@ body.zen-mode .section.active {
   gap: 10px;
 }
 .bst-mon-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--gold2);
@@ -3154,7 +3156,7 @@ body.zen-mode .section.active {
   flex-wrap: wrap;
 }
 .bst-fig-name {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--gold2);
@@ -3229,7 +3231,7 @@ body.zen-mode .section.active {
   font-weight: 600;
 }
 .fc-fig-name {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 2.2rem;
   font-weight: 700;
   background: linear-gradient(135deg, #ffffff 0%, var(--gold2) 60%, var(--gold) 100%);
@@ -3249,7 +3251,7 @@ body.zen-mode .section.active {
   letter-spacing: .02em;
 }
 .fc-fig-years-large {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 2.1rem;
   font-weight: 700;
   color: var(--gold);
@@ -3332,7 +3334,7 @@ body.zen-mode .section.active {
   transform: scale(1.02);
 }
 .fc-map-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 2.1rem;
   font-weight: 700;
   color: var(--gold);
@@ -3577,14 +3579,14 @@ body.zen-mode .section.active {
   gap: 12px;
 }
 .fc-hist-name {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.85rem;
   font-weight: 700;
   color: var(--gold2);
   line-height: 1.25;
 }
 .fc-hist-work {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-style: italic;
   color: #e2e8f0;
@@ -3603,7 +3605,7 @@ body.zen-mode .section.active {
   width: 100%;
 }
 .fc-hist-quote {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.02rem;
   font-style: italic;
   line-height: 1.5;
@@ -3617,7 +3619,7 @@ body.zen-mode .section.active {
   text-align: left;
 }
 .fc-source-title {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.7rem;
   font-weight: 700;
   color: var(--gold2);
@@ -3633,7 +3635,7 @@ body.zen-mode .section.active {
   display: inline-block;
 }
 .fc-source-excerpt {
-  font-family: var(--ff-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   line-height: 1.6;
   color: #f1f5f9;
@@ -4592,38 +4594,178 @@ body.zen-mode .topbar {
   }
 }
 
-/* Extra-large 2K / Ultrawide displays */
-@media (min-width: 1800px) {
+/* Desktop & 2K layout (1200px+) */
+@media (min-width: 1200px) {
   .app {
-    max-width: 1320px;
-    padding: 18px 28px 64px;
+    max-width: 1360px;
+    padding: 16px 28px 60px;
   }
-  .fc-culture-img-wrap,
-  .qz-media,
-  .fc-map-img-wrap {
-    max-width: 800px;
-    height: 420px;
+
+  /* Top filters & navigation pills */
+  .topbar {
+    padding: 10px 20px;
+    margin-bottom: 14px;
   }
-  #sec-cards .card-container.culture-card {
-    height: clamp(580px, 66vh, 660px);
-    min-height: 580px;
+  .ws-btn {
+    padding: 7px 20px;
+    font-size: .95rem;
+  }
+  .control-panel {
+    padding: 14px 18px;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .control-panel .track-btn,
+  .control-panel .mode-btn,
+  .control-panel .tab-btn,
+  .control-panel .epoch-btn,
+  .control-panel .subperiod-btn,
+  .control-panel .cult-subnav-btn,
+  .control-panel .theme-btn {
+    padding: 8px 16px;
+    font-size: .95rem;
+  }
+  .ct-label {
+    font-size: .92rem;
+  }
+  .ct-btn {
+    padding: 9px 18px;
+    font-size: .95rem;
+  }
+
+  /* Quiz & Sniper: IDENTICAL 1160px width for question card AND 4 options grid */
+  .quiz-question,
+  .quiz-options,
+  .quiz-feedback,
+  .sniper-card,
+  .input-card,
+  .sort-pool,
+  .sort-timeline,
+  .sort-result,
+  .match-grid {
+    max-width: 1160px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .quiz-question {
+    padding: 40px 48px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 24px;
   }
   .quiz-question .q-text,
   .quiz-question .q-main {
     font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .quiz-options {
+    gap: 18px;
+    margin-bottom: 24px;
   }
   .quiz-opt {
-    font-size: 1.18rem;
+    width: 100%;
+    min-height: 92px;
+    padding: 22px 28px;
+    font-size: 1.22rem;
+    font-weight: 500;
+    line-height: 1.38;
+  }
+  .quiz-opt.def-opt {
+    font-size: 1.14rem;
+    padding: 22px 28px;
+  }
+  .sniper-card {
+    padding: 40px 48px;
+  }
+  .sniper-statement-box {
+    min-height: 170px;
+    padding: 36px 44px;
   }
   .sniper-statement-text {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.42;
   }
-  .control-panel .epoch-btn,
-  .control-panel .tab-btn,
-  .control-panel .mode-btn,
-  .control-panel .subperiod-btn,
-  .control-panel .cult-subnav-btn {
-    font-size: .92rem;
+  .sniper-actions {
+    gap: 18px;
+  }
+  .snp-btn {
+    min-height: 92px;
+    padding: 22px 28px;
+    font-size: 1.22rem;
+  }
+
+  /* Flashcards (1120px wide, 500px+ tall, 420px culture preview) */
+  .fc-toolbar,
+  .fc-bottom-bar {
+    max-width: 1120px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  #sec-cards .card-container {
+    max-width: 1120px;
+    width: 100%;
+    margin-inline: auto;
+    height: clamp(500px, 56vh, 560px);
+    min-height: 500px;
+  }
+  #sec-cards .card-container.culture-card {
+    max-width: 1120px;
+    width: 100%;
+    margin-inline: auto;
+    height: clamp(580px, 66vh, 660px);
+    min-height: 580px;
+  }
+  #sec-cards .card-container.figure-card,
+  #sec-cards .card-container.map-card {
+    max-width: 1120px;
+    width: 100%;
+    margin-inline: auto;
+    height: clamp(540px, 62vh, 620px);
+    min-height: 540px;
+  }
+  .card-face {
+    padding: 40px 48px;
+  }
+  .card-face .year {
+    font-size: 2.5rem;
+    font-weight: 800;
+  }
+  .card-face .event {
+    font-size: 1.35rem;
+    max-width: 960px;
+  }
+  .card-face .detail,
+  .fc-cult-lore {
+    font-size: 1.12rem;
+    line-height: 1.58;
+    max-width: 960px;
+  }
+  .fc-cult-title {
+    font-size: 2.3rem;
+    font-weight: 700;
+  }
+  .fc-culture-img-wrap,
+  .qz-media,
+  .fc-map-img-wrap {
+    max-width: 840px;
+    width: 100%;
+    height: 420px;
+  }
+  .fc-culture-img-wrap img,
+  .qz-media img {
+    object-fit: contain;
+  }
+}
+
+/* Extra-large 2K / Ultrawide displays (1800px+) */
+@media (min-width: 1800px) {
+  .app {
+    max-width: 1480px;
+    padding: 20px 32px 68px;
   }
 }
 
@@ -18107,10 +18249,10 @@ function renderCard(){
     document.getElementById('fc-detail').textContent = e.detail;
     // override year gradient style → plain text for event on back
     document.getElementById('fc-year').style.cssText =
-      'font-family:var(--ff-serif);font-size:1.6rem;font-weight:600;color:var(--text);background:none;-webkit-text-fill-color:var(--text);margin-bottom:4px';
+      'font-family:var(--font-sans);font-size:1.6rem;font-weight:600;color:var(--text);background:none;-webkit-text-fill-color:var(--text);margin-bottom:4px';
     // front: year looks like a year
     document.getElementById('fc-event').style.cssText =
-      'font-family:var(--ff-serif);font-size:2.6rem;font-weight:700;' +
+      'font-family:var(--font-sans);font-size:2.6rem;font-weight:700;' +
       'background:linear-gradient(135deg,var(--gold2),var(--gold));' +
       '-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.3';
   } else {
@@ -20217,7 +20359,7 @@ function generateInputQuestion() {
     const canonical = target[cultureTarget] || target.title;
     promptLabel.textContent = labels[cultureTarget] || labels.title;
     promptText.textContent = `${target.year} · ${EPOCH_NAMES[target.epoch] || 'Древняя Русь'}`;
-    promptText.style.fontFamily = 'var(--ff-serif)';
+    promptText.style.fontFamily = 'var(--font-sans)';
     promptText.style.fontSize = '1.25rem';
     inputEl.placeholder = placeholders[cultureTarget] || placeholders.title;
     inputQuestion = {
@@ -20278,7 +20420,7 @@ function generateInputQuestion() {
   } else if (currentMode === 'sources') {
     promptLabel.textContent = 'Определите исторический источник по отрывку';
     promptText.textContent = `${target.dating}\n\n«${target.excerpt}»\n\n📍 Маркеры: ${target.markers}`;
-    promptText.style.fontFamily = 'var(--ff-serif)';
+    promptText.style.fontFamily = 'var(--font-sans)';
     promptText.style.fontSize = '1.08rem';
     promptText.style.fontWeight = '500';
     promptText.style.lineHeight = '1.6';
@@ -20309,7 +20451,7 @@ function generateInputQuestion() {
       inputEl.placeholder = 'Введите дату или период (например: 907 или 862–879)...';
     }
     promptText.textContent = target.event;
-    promptText.style.fontFamily = 'var(--ff-serif)';
+    promptText.style.fontFamily = 'var(--font-sans)';
     promptText.style.fontSize = '1.85rem';
     promptText.style.fontWeight = '600';
     promptText.style.lineHeight = '1.35';
@@ -21843,11 +21985,11 @@ function renderBestiary() {
             <button class="bst-known-btn ${known ? 'is-known' : ''}" onclick="toggleBestiaryKnown('${keyEnc}')">✓ Знаю</button>
           </div>
           <div class="bst-term-title" style="margin-top:4px">🎓 ${escHtml(e.historian)}</div>
-          <div style="font-family:var(--ff-serif);font-size:1.05rem;font-style:italic;color:#e2e8f0;margin-bottom:8px">${escHtml(e.work)}</div>
+          <div style="font-family:var(--font-sans);font-size:1.05rem;font-style:italic;color:#e2e8f0;margin-bottom:8px">${escHtml(e.work)}</div>
           <div class="bst-term-def" style="background:rgba(255,255,255,0.03);padding:8px 12px;border-left:3px solid var(--gold);border-radius:4px;margin-bottom:8px">
             <strong>Концепт:</strong> ${escHtml(e.thesis)}
           </div>
-          ${e.quote ? `<div style="font-family:var(--ff-serif);font-size:.88rem;font-style:italic;color:#f1f5f9;background:rgba(212,168,83,0.08);padding:8px 12px;border-radius:6px;border:1px solid rgba(212,168,83,0.2)">«${escHtml(e.quote)}»</div>` : ''}
+          ${e.quote ? `<div style="font-family:var(--font-sans);font-size:.88rem;font-style:italic;color:#f1f5f9;background:rgba(212,168,83,0.08);padding:8px 12px;border-radius:6px;border:1px solid rgba(212,168,83,0.2)">«${escHtml(e.quote)}»</div>` : ''}
         </div>
       </div>`;
     }).join('')}</div>`;
@@ -21867,7 +22009,7 @@ function renderBestiary() {
           </div>
           <div class="bst-term-title" style="margin-top:4px">📜 ${escHtml(e.title)}</div>
           <div style="font-size:.84rem;color:#94a3b8;margin-bottom:8px"><span style="background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:99px">${escHtml(e.dating)}</span></div>
-          <div style="font-family:var(--ff-serif);font-size:.92rem;line-height:1.55;color:#f1f5f9;background:rgba(20,28,52,0.6);padding:10px 12px;border-radius:6px;border:1px solid var(--border2);margin-bottom:8px;text-align:justify">
+          <div style="font-family:var(--font-sans);font-size:.92rem;line-height:1.55;color:#f1f5f9;background:rgba(20,28,52,0.6);padding:10px 12px;border-radius:6px;border:1px solid var(--border2);margin-bottom:8px;text-align:justify">
             ${escHtml(e.excerpt)}
           </div>
           <div class="bst-term-def" style="background:rgba(212,168,83,0.08);padding:6px 10px;border-left:3px solid var(--gold);border-radius:4px">
