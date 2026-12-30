@@ -2308,7 +2308,7 @@ body.zen-mode .section.active {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border2);
-  background: rgba(8, 12, 20, 0.75);
+  background: #070b14;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 20px var(--gold-glow);
   cursor: zoom-in;
   flex-shrink: 0;
@@ -2316,7 +2316,8 @@ body.zen-mode .section.active {
 .fc-culture-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #070b14;
   display: block;
   transition: transform .35s ease;
 }
@@ -2468,12 +2469,12 @@ body.zen-mode .section.active {
 .qz-media {
   display: none;
   margin: 0 auto 16px;
-  max-width: 420px;
-  height: 220px;
+  max-width: 460px;
+  height: 260px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border2);
-  background: rgba(8, 12, 20, 0.75);
+  background: #070b14;
   box-shadow: 0 6px 24px rgba(0,0,0,.45);
   position: relative;
   cursor: zoom-in;
@@ -2484,7 +2485,8 @@ body.zen-mode .section.active {
 .qz-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #070b14;
   display: block;
 }
 
@@ -2594,6 +2596,14 @@ body.zen-mode .section.active {
   margin-top: 10px;
   justify-content: center;
   align-items: center;
+}
+.lb-angle-counter {
+  margin-left: 6px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--gold2);
+  opacity: 0.85;
+  letter-spacing: .04em;
 }
 .lb-angle-btn {
   min-width: 34px;
@@ -3012,12 +3022,13 @@ body.zen-mode .section.active {
   border: 1px solid var(--border2);
   cursor: zoom-in;
   position: relative;
-  background: var(--bg1);
+  background: #070b14;
 }
 .bst-mon-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #070b14;
   display: block;
   transition: transform .3s ease;
 }
@@ -18685,15 +18696,46 @@ function generateQuiz(){
     document.getElementById('qz-label').textContent = `Вопрос ${quizCount} · ${qContext} · ${meta.label}`;
     document.getElementById('qz-text').textContent  = meta.q;
 
-    let poolDistractors = ALL_CULTURE
-      .filter(x => getCultureCategory(x) === cat && (cultureTarget !== 'author' || isAuthorQuizEligible(x)))
-      .map(x => x[cultureTarget])
-      .filter(v => v && v !== correctVal);
-    if (poolDistractors.length < 3) {
-      poolDistractors = [...poolDistractors, ...ALL_CULTURE.filter(x => cultureTarget !== 'author' || isAuthorQuizEligible(x)).map(x => x[cultureTarget]).filter(v => v && v !== correctVal)];
+    const targetEpoch = (currentEpoch && currentEpoch !== 'all') ? currentEpoch : target.epoch;
+    const isEligibleDistractor = x =>
+      x && x[cultureTarget] && x[cultureTarget] !== correctVal &&
+      (cultureTarget !== 'author' || isAuthorQuizEligible(x));
+    const isTrackOk = x => currentTrack !== 'ege' || x.level !== 'olymp';
+
+    const chosenWrong = [];
+    const usedVals = new Set([correctVal]);
+    const takeFromPool = candidates => {
+      if (chosenWrong.length >= 3) return;
+      const vals = [...new Set(candidates.map(x => x[cultureTarget]).filter(v => v && !usedVals.has(v)))];
+      for (const v of shuffle(vals)) {
+        if (chosenWrong.length >= 3) break;
+        usedVals.add(v);
+        chosenWrong.push(v);
+      }
+    };
+
+    // 1. Same epoch + same category (track-matched first, then any level)
+    takeFromPool(ALL_CULTURE.filter(x => x.epoch === targetEpoch && getCultureCategory(x) === cat && isTrackOk(x) && isEligibleDistractor(x)));
+    takeFromPool(ALL_CULTURE.filter(x => x.epoch === targetEpoch && getCultureCategory(x) === cat && isEligibleDistractor(x)));
+
+    // 2. Nearest neighboring epochs in chronological proximity + same category
+    const adjEpochs = getAdjacentEpochs(targetEpoch);
+    for (const adjEp of adjEpochs) {
+      if (chosenWrong.length >= 3) break;
+      takeFromPool(ALL_CULTURE.filter(x => x.epoch === adjEp && getCultureCategory(x) === cat && isTrackOk(x) && isEligibleDistractor(x)));
+      takeFromPool(ALL_CULTURE.filter(x => x.epoch === adjEp && getCultureCategory(x) === cat && isEligibleDistractor(x)));
     }
-    const uniqueWrong = [...new Set(poolDistractors)];
-    options = shuffle([...shuffle(uniqueWrong).slice(0, 3), correctVal]);
+
+    // 3. Final fallback across categories (same epoch first, then neighboring epochs)
+    if (chosenWrong.length < 3) {
+      takeFromPool(ALL_CULTURE.filter(x => x.epoch === targetEpoch && isEligibleDistractor(x)));
+      for (const adjEp of adjEpochs) {
+        if (chosenWrong.length >= 3) break;
+        takeFromPool(ALL_CULTURE.filter(x => x.epoch === adjEp && isEligibleDistractor(x)));
+      }
+    }
+
+    options = shuffle([...chosenWrong.slice(0, 3), correctVal]);
 
     quizQuestion = {
       correct: correctVal,
@@ -21101,8 +21143,9 @@ document.getElementById('learned-count').textContent = learnedKeys.size;
 let lightboxGallery = [];
 let lightboxCurrentIndex = 0;
 let lightboxTitle = '';
+let lightboxHideCaption = false;
 
-function openLightbox(srcOrList, title, startIndex = 0) {
+function openLightbox(srcOrList, title, startIndex = 0, options = {}) {
   let list = [];
   if (Array.isArray(srcOrList)) {
     list = srcOrList.filter(Boolean);
@@ -21113,7 +21156,8 @@ function openLightbox(srcOrList, title, startIndex = 0) {
 
   lightboxGallery = list;
   lightboxCurrentIndex = Math.min(Math.max(0, startIndex), list.length - 1);
-  lightboxTitle = title || '';
+  lightboxHideCaption = Boolean(options && options.hideCaption);
+  lightboxTitle = lightboxHideCaption ? '' : (title || '');
 
   soundClick();
   updateLightboxView();
@@ -21132,16 +21176,27 @@ function updateLightboxView() {
 
   const total = lightboxGallery.length;
   const countBadge = total > 1 ? ` <span style="font-size:0.95rem;opacity:0.8;font-weight:normal">(${lightboxCurrentIndex + 1}/${total})</span>` : '';
-  if (caption) caption.innerHTML = (lightboxTitle || '') + countBadge;
+  if (caption) {
+    if (lightboxHideCaption || !lightboxTitle) {
+      caption.innerHTML = '';
+      caption.style.display = 'none';
+    } else {
+      caption.style.display = '';
+      caption.innerHTML = escHtml(lightboxTitle) + countBadge;
+    }
+  }
 
   const showNav = total > 1;
   if (prevBtn) prevBtn.style.display = showNav ? 'flex' : 'none';
   if (nextBtn) nextBtn.style.display = showNav ? 'flex' : 'none';
   if (dots) {
     dots.style.display = showNav ? 'flex' : 'none';
+    const angleCounterHtml = (showNav && (lightboxHideCaption || !lightboxTitle))
+      ? `<span class="lb-angle-counter">${lightboxCurrentIndex + 1}/${total}</span>`
+      : '';
     dots.innerHTML = lightboxGallery.map((_, i) =>
       `<button type="button" class="lb-angle-btn ${i === lightboxCurrentIndex ? 'active' : ''}" onclick="setLightboxIndex(${i})">${i + 1}</button>`
-    ).join('');
+    ).join('') + angleCounterHtml;
   }
 }
 
@@ -21174,7 +21229,8 @@ function openLightboxFromCard(event) {
   const e = displayEvents[cardIdx];
   const gallery = getCultureGallery(e);
   if (gallery.length) {
-    openLightbox(gallery, `${e.title} (${e.year})`, activeCultureAngle);
+    const isFlipped = Boolean(document.getElementById('flashcard')?.classList.contains('flipped'));
+    openLightbox(gallery, `${e.title} (${e.year})`, activeCultureAngle, { hideCaption: !isFlipped });
   }
 }
 
@@ -21905,6 +21961,7 @@ function handleMapSlotClick(event, slotType) {
   let mapId = null;
   let title = '';
   let img = '';
+  let hideCaption = false;
 
   if (slotType === 'fc') {
     if (!displayEvents.length) return;
@@ -21912,20 +21969,25 @@ function handleMapSlotClick(event, slotType) {
     mapId = e.id;
     img = getMapImage(e);
     title = `${e.title} (${e.period})`;
+    hideCaption = !Boolean(document.getElementById('flashcard')?.classList.contains('flipped'));
   } else if (slotType === 'quiz') {
     if (!quizQuestion || !quizQuestion.target) return;
     mapId = quizQuestion.target.id;
     img = getMapImage(quizQuestion.target);
     title = `${quizQuestion.target.title} (${quizQuestion.target.period})`;
+    hideCaption = !quizAnswered;
   } else if (slotType === 'inp') {
     if (!inputQuestion || !inputQuestion.target) return;
     mapId = inputQuestion.target.id;
     img = getMapImage(inputQuestion.target);
     title = `${inputQuestion.target.title} (${inputQuestion.target.period})`;
+    hideCaption = !inputAnswered;
+  } else if (slotType === 'sniper') {
+    hideCaption = !sniperAnswered;
   }
 
   if (img) {
-    openLightbox(img, title);
+    openLightbox(img, title, 0, { hideCaption });
   } else if (mapId) {
     triggerMapPhotoUpload(mapId, event);
   }
@@ -21934,7 +21996,14 @@ function handleMapSlotClick(event, slotType) {
 function openMapLightbox(mapIdOrItem, event) {
   if (event) event.stopPropagation();
   let item = null;
+  let hideCaption = false;
   if (!mapIdOrItem) {
+    const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+    if (activeTab === 'quiz') hideCaption = !quizAnswered;
+    else if (activeTab === 'input') hideCaption = !inputAnswered;
+    else if (activeTab === 'sniper') hideCaption = !sniperAnswered;
+    else if (activeTab === 'cards') hideCaption = !Boolean(document.getElementById('flashcard')?.classList.contains('flipped'));
+
     if (currentMode === 'maps' && displayEvents && displayEvents[cardIdx]) {
       item = displayEvents[cardIdx];
     } else if (quizQuestion && quizQuestion.target) {
@@ -21950,7 +22019,7 @@ function openMapLightbox(mapIdOrItem, event) {
   if (!item) return;
   const img = getMapImage(item);
   if (img) {
-    openLightbox(img, `${item.title || 'Историческая карта'} (${item.period || ''})`);
+    openLightbox(img, `${item.title || 'Историческая карта'} (${item.period || ''})`, 0, { hideCaption });
   } else {
     triggerMapPhotoUpload(item.id, event);
   }
@@ -22820,6 +22889,7 @@ function handleCultureSlotClick(event, slotType) {
   let title = '';
   let gallery = [];
   let startIdx = 0;
+  let hideCaption = false;
 
   if (slotType === 'fc') {
     if (!displayEvents.length) return;
@@ -22828,22 +22898,27 @@ function handleCultureSlotClick(event, slotType) {
     gallery = getCultureGallery(e);
     startIdx = activeCultureAngle;
     title = `${e.title} (${e.year})`;
+    hideCaption = !Boolean(document.getElementById('flashcard')?.classList.contains('flipped'));
   } else if (slotType === 'quiz') {
     if (!quizQuestion || !quizQuestion.target) return;
     cultId = quizQuestion.target.id;
     gallery = getCultureGallery(quizQuestion.target);
     startIdx = quizQuestion.target._quizAngle || 0;
     title = `${quizQuestion.target.title} (${quizQuestion.target.year})`;
+    hideCaption = !quizAnswered;
   } else if (slotType === 'inp') {
     if (!inputQuestion || !inputQuestion.target) return;
     cultId = inputQuestion.target.id;
     gallery = getCultureGallery(inputQuestion.target);
     startIdx = inputQuestion.target._inpAngle || 0;
     title = `${inputQuestion.target.title} (${inputQuestion.target.year})`;
+    hideCaption = !inputAnswered;
+  } else if (slotType === 'sniper') {
+    hideCaption = !sniperAnswered;
   }
 
   if (gallery.length) {
-    openLightbox(gallery, title, startIdx);
+    openLightbox(gallery, title, startIdx, { hideCaption });
   } else if (cultId) {
     triggerCulturePhotoUploadSlot(cultId, 0, event);
   }
